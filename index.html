@@ -109,30 +109,62 @@ hr{border:0;border-top:1px solid #334155;margin:17px 0}
 <p class="status" id="passwordUpdateMessage"></p>
 </div>
 
-<!-- DASHBOARD -->
+ <!-- DASHBOARD -->
 <div id="dashboard" class="hidden">
+
+  <!-- MEMBER PROFILE -->
   <div id="memberProfileCard" class="card hidden">
     <div style="text-align:center;">
-      <img id="memberProfilePhoto" src="" alt="Profile Photo" style="width:100px;height:100px;border-radius:50%;object-fit:cover;border:3px solid #2563eb;">
+      <img id="memberProfilePhoto"
+        src="https://placehold.co/110x110/263750/ffffff?text=Photo"
+        alt="Profile Photo"
+        style="width:110px;height:110px;border-radius:50%;object-fit:cover;border:3px solid #2563eb;">
+
       <h2 id="memberProfileName" style="margin-top:12px;">Member Name</h2>
     </div>
+
     <hr style="margin:15px 0;">
-    <p><strong>Member Number:</strong> <span id="memberProfileNumber">-</span></p>
-    <p style="margin-top:10px;"><strong>Room Number:</strong> <span id="memberProfileRoom">-</span></p>
-    <p style="margin-top:10px;"><strong>Gmail:</strong> <span id="memberProfileEmail">-</span></p>
+
+    <p><strong>Member Number:</strong>
+      <span id="memberProfileNumber">-</span>
+    </p>
+
+    <p style="margin-top:10px;"><strong>Room Number:</strong>
+      <span id="memberProfileRoom">-</span>
+    </p>
+
+    <p style="margin-top:10px;"><strong>Gmail:</strong>
+      <span id="memberProfileEmail">-</span>
+    </p>
+
+    <!-- PROFILE PHOTO UPLOAD -->
+    <div id="photoUploadArea" style="margin-top:20px;">
+      <hr>
+      <h3>Update Profile Photo</h3>
+      <p class="muted">Upload your own profile photo.</p>
+
+      <input type="file" id="memberPhoto" accept="image/*">
+
+      <button onclick="uploadMemberPhoto()">Upload Photo</button>
+
+      <p class="status" id="photoMessage"></p>
+    </div>
   </div>
 
+  <!-- DASHBOARD HEADER -->
   <div class="card">
     <h2>Dashboard</h2>
     <p id="welcome" class="muted"></p>
     <p id="role" class="status"></p>
     <button class="danger" onclick="logout()">Logout</button>
   </div>
+
   <!-- MEMBER CONTACT -->
   <div class="card hidden" id="memberContactCard">
     <h2>Contact Admin</h2>
     <p class="muted">Send a message or complaint to Admin.</p>
     <hr>
+
     <label>Subject</label>
     <select id="contactSubject">
       <option value="General Enquiry">General Enquiry</option>
@@ -140,109 +172,179 @@ hr{border:0;border-top:1px solid #334155;margin:17px 0}
       <option value="Schedule Problem">Schedule Problem</option>
       <option value="Other">Other</option>
     </select>
+
     <label>Your Message</label>
-    <textarea id="contactMessage" rows="4" placeholder="Write your message here..."></textarea>
+    <textarea id="contactMessage" rows="4"
+      placeholder="Write your message here..."></textarea>
+
     <button onclick="sendContactMessage()">Send Message</button>
     <p id="contactMessageStatus" class="status"></p>
+
     <hr>
     <h3>My Messages &amp; Replies</h3>
-    <div id="myContactMessages"><p class="muted">Your messages will appear here.</p></div>
+    <div id="myContactMessages">
+      <p class="muted">Your messages will appear here.</p>
+    </div>
   </div>
 
-  <!-- ADMIN -->
+  <!-- ADMIN PANEL -->
   <div class="card hidden" id="adminPanel">
     <h2>Admin Control Panel</h2>
     <p class="muted">Manage your PG schedule and members.</p>
     <hr>
+
+    <!-- ADMIN MESSAGE INBOX -->
     <div class="card" id="adminMessageInbox">
       <h2>Member Messages</h2>
       <p class="muted">View messages and reply to members.</p>
       <hr>
-      <div id="adminContactMessages"><p class="muted">Loading messages...</p></div>
+      <div id="adminContactMessages">
+        <p class="muted">Loading messages...</p>
+      </div>
     </div>
 
+    <!-- ADD MEMBER -->
     <h3>Add New Member</h3>
-    <input type="text" id="newMemberName" placeholder="Enter Member Name">
-    <input type="text" id="newMemberRoom" placeholder="Enter Room Number">
+    <input type="text" id="newMemberName"
+      placeholder="Enter Member Name">
+
+    <input type="text" id="newMemberRoom"
+      placeholder="Enter Room Number">
+
     <button onclick="addNewMember()">Add Member</button>
     <p id="addMemberMessage" class="status"></p>
+
     <hr>
 
+    <!-- TIME MANAGEMENT -->
     <div class="card" id="timeManagementSettings">
       <h2>Time Management Settings</h2>
       <p class="muted">Manage session timing and scheduling.</p>
       <hr>
+
       <h3>Morning Session</h3>
+
       <label>Start Time</label>
       <input type="time" id="morningStartTime" value="06:00">
+
       <label>End Time</label>
       <input type="time" id="morningEndTime" value="08:40">
+
       <label>Total Time (Minutes)</label>
-      <input type="number" id="morningTotalMinutes" min="1" value="160">
+      <input type="number" id="morningTotalMinutes"
+        min="1" value="160">
+
       <label>Scheduling Mode</label>
       <select id="morningMode">
         <option value="lottery">Lottery Mode</option>
         <option value="automatic">Automatic Mode</option>
         <option value="manual">Manual Mode</option>
       </select>
+
       <hr>
+
       <h3>Evening Session</h3>
+
       <label>Start Time</label>
       <input type="time" id="eveningStartTime" value="18:00">
+
       <label>End Time</label>
       <input type="time" id="eveningEndTime" value="20:40">
+
       <label>Total Time (Minutes)</label>
-      <input type="number" id="eveningTotalMinutes" min="1" value="160">
+      <input type="number" id="eveningTotalMinutes"
+        min="1" value="160">
+
       <label>Scheduling Mode</label>
       <select id="eveningMode">
         <option value="lottery">Lottery Mode</option>
         <option value="automatic">Automatic Mode</option>
         <option value="manual">Manual Mode</option>
       </select>
-      <button onclick="saveTimeManagementSettings()">Save Time Settings</button>
+
+      <button onclick="saveTimeManagementSettings()">
+        Save Time Settings
+      </button>
+
       <p id="timeSettingsMessage" class="status"></p>
     </div>
 
-    <button id="morningGenerateButton" onclick="generateLottery('morning')">Generate Morning Lottery</button>
-    <button id="eveningGenerateButton" onclick="generateLottery('evening')">Generate Evening Lottery</button>
+    <!-- LOTTERY BUTTONS -->
+    <button id="morningGenerateButton"
+      onclick="generateLottery('morning')">
+      Generate Morning Lottery
+    </button>
+
+    <button id="eveningGenerateButton"
+      onclick="generateLottery('evening')">
+      Generate Evening Lottery
+    </button>
+
     <p class="status" id="adminMessage"></p>
+
     <hr>
+
+    <!-- REGISTRATION REQUESTS -->
     <h3>Member Registration Requests</h3>
-    <p class="muted">Approve or reject verified member registrations.</p>
-    <button class="secondary" onclick="loadRegistrations()">Refresh Requests</button>
+    <p class="muted">
+      Approve or reject verified member registrations.
+    </p>
+
+    <button class="secondary" onclick="loadRegistrations()">
+      Refresh Requests
+    </button>
+
     <div id="registrationList" class="muted">Loading...</div>
+
     <hr style="margin:20px 0;">
+
+    <!-- APPROVED MEMBERS -->
     <h3>Approved Members</h3>
-    <button onclick="loadApprovedMembers()">Refresh Approved Members</button>
-    <div id="approvedMembersList" style="margin-top:15px;">Loading approved members...</div>
+
+    <button onclick="loadApprovedMembers()">
+      Refresh Approved Members
+    </button>
+
+    <div id="approvedMembersList" style="margin-top:15px;">
+      Loading approved members...
+    </div>
   </div>
 
-  <!-- SHARED SETTINGS AND SCHEDULE: visible only after login -->
+  <!-- PG SETTINGS -->
   <div class="card">
     <h2>PG Settings</h2>
     <p id="settingsInfo" class="muted">Loading settings...</p>
   </div>
 
+  <!-- TODAY'S SCHEDULE -->
   <div class="card">
     <h2>Today's Schedule</h2>
+
     <div class="schedule">
       <div>
         <h3>Morning Session</h3>
         <div id="morningSchedule" class="muted">Loading...</div>
-        <button onclick="loadSession('morning','morningSchedule')">Refresh Morning</button>
+
+        <button onclick="loadSession('morning','morningSchedule')">
+          Refresh Morning
+        </button>
       </div>
+
       <div>
         <h3>Evening Session</h3>
         <div id="eveningSchedule" class="muted">Loading...</div>
-        <button onclick="loadSession('evening','eveningSchedule')">Refresh Evening</button>
+
+        <button onclick="loadSession('evening','eveningSchedule')">
+          Refresh Evening
+        </button>
       </div>
     </div>
   </div>
+
 </div>
 
 <footer>© 2026 Smart PG TimeMate</footer>
 </div>
-
 <script>
  // SUPABASE CONFIGURATION
 const SUPABASE_URL = "https://mxiouxwmerpnjxyrmzoo.supabase.co";
@@ -589,12 +691,15 @@ async function uploadMemberPhoto(){
   await showDashboard(currentUser);
 }
 
-// DASHBOARD / ROLE CHECK
+ // DASHBOARD / ROLE CHECK
 async function showDashboard(user){
+
   currentUser = user;
   hideAll();
 
-  document.getElementById("welcome").textContent = "Logged in as: " + user.email;
+  document.getElementById("welcome").textContent =
+    "Logged in as: " + user.email;
+
   document.getElementById("memberProfileCard").classList.add("hidden");
   document.getElementById("memberContactCard").classList.add("hidden");
   document.getElementById("photoUploadArea").classList.add("hidden");
@@ -613,18 +718,26 @@ async function showDashboard(user){
 
   currentIsAdmin = profile.is_admin === true;
 
+  // ADMIN DASHBOARD
   if(currentIsAdmin){
+
     document.getElementById("dashboard").classList.remove("hidden");
-    document.getElementById("role").textContent = "Account Type: Administrator";
+    document.getElementById("role").textContent =
+      "Account Type: Administrator";
+
     document.getElementById("adminPanel").classList.remove("hidden");
+
     await loadDashboard();
     await loadRegistrations();
     await loadApprovedMembers();
     await loadAdminContactMessages();
+
     return;
   }
 
-  const {data:registration,error:regError} = await db.from("member_registrations")
+  // MEMBER REGISTRATION CHECK
+  const {data:registration,error:regError} =
+    await db.from("member_registrations")
     .select("id,status,photo_url,full_name,room_number,email")
     .eq("user_id",user.id)
     .maybeSingle();
@@ -643,14 +756,15 @@ async function showDashboard(user){
     return;
   }
 
+  // PENDING REGISTRATION
   if(registration.status === "pending"){
     document.getElementById("pendingBox").classList.remove("hidden");
     document.getElementById("pendingMessage").textContent =
       "Your registration is waiting for Admin approval.";
-    document.getElementById("photoUploadArea").classList.remove("hidden");
     return;
   }
 
+  // REJECTED REGISTRATION
   if(registration.status === "rejected"){
     document.getElementById("pendingBox").classList.remove("hidden");
     document.getElementById("pendingMessage").textContent =
@@ -665,10 +779,14 @@ async function showDashboard(user){
     return;
   }
 
+  // APPROVED MEMBER DASHBOARD
   document.getElementById("dashboard").classList.remove("hidden");
-  document.getElementById("role").textContent = "Account Type: Member";
+  document.getElementById("role").textContent =
+    "Account Type: Member";
 
-  const {data:memberRecord,error:memberRecordError} = await db.from("members")
+  // MEMBER NUMBER
+  const {data:memberRecord,error:memberRecordError} =
+    await db.from("members")
     .select("member_number")
     .eq("user_id",user.id)
     .maybeSingle();
@@ -678,35 +796,51 @@ async function showDashboard(user){
       ? "Member " + memberRecord.member_number
       : "Not assigned";
 
+  // MEMBER PROFILE DETAILS
   document.getElementById("memberProfileCard").classList.remove("hidden");
+
   document.getElementById("memberProfileName").textContent =
     registration.full_name || "Name not available";
+
   document.getElementById("memberProfileRoom").textContent =
     registration.room_number || "Not provided";
+
   document.getElementById("memberProfileEmail").textContent =
     registration.email || user.email || "Not available";
 
+  // SHOW PHOTO UPLOAD
+  document.getElementById("photoUploadArea").classList.remove("hidden");
+
+  // LOAD PROFILE PHOTO
   const photo = document.getElementById("memberProfilePhoto");
+
+  photo.src =
+    "https://placehold.co/110x110/263750/ffffff?text=Photo";
+
   if(registration.photo_url){
+
     const {data:signed,error:signedError} = await db.storage
       .from("member-photos")
       .createSignedUrl(registration.photo_url,3600);
+
     if(!signedError && signed && signed.signedUrl){
       photo.src = signed.signedUrl;
-    }else{
-      photo.removeAttribute("src");
     }
-  }else{
-    photo.removeAttribute("src");
   }
 
+  // MEMBER CONTACT
   document.getElementById("memberContactCard").classList.remove("hidden");
+
   await loadDashboard();
   await loadMyContactMessages();
 }
- // ADMIN REGISTRATION LIST
+
+
+// ADMIN REGISTRATION LIST
 async function loadRegistrations(){
+
   if(!currentIsAdmin) return;
+
   const box = document.getElementById("registrationList");
   box.textContent = "Loading requests...";
 
@@ -719,6 +853,7 @@ async function loadRegistrations(){
     box.textContent = "Error loading requests: " + error.message;
     return;
   }
+
   if(!requests || requests.length === 0){
     box.textContent = "No pending registration requests.";
     return;
@@ -735,7 +870,9 @@ async function loadRegistrations(){
   }
 
   box.innerHTML = "";
+
   for(const request of requests){
+
     const item = document.createElement("div");
     item.className = "regItem";
 
@@ -748,49 +885,61 @@ async function loadRegistrations(){
     details.textContent =
       "Mobile: " + (request.mobile_number || "Not provided") +
       " | Room: " + (request.room_number || "Not provided");
+
     item.appendChild(details);
 
     if(request.photo_url){
+
       const {data:signed,error:signedError} = await db.storage
         .from("member-photos")
         .createSignedUrl(request.photo_url,3600);
+
       if(!signedError && signed && signed.signedUrl){
+
         const img = document.createElement("img");
         img.src = signed.signedUrl;
         img.className = "photo";
         img.style.marginTop = "10px";
+
         item.appendChild(img);
       }
     }
 
     const select = document.createElement("select");
+
     const placeholder = document.createElement("option");
     placeholder.value = "";
     placeholder.textContent = "Select existing PG member";
+
     select.appendChild(placeholder);
 
     (members || []).forEach(member=>{
+
       const option = document.createElement("option");
       option.value = member.id;
       option.textContent = member.name;
+
       select.appendChild(option);
     });
+
     item.appendChild(select);
 
     const approve = document.createElement("button");
     approve.textContent = "Approve & Link";
     approve.onclick = ()=>approveRegistration(request.id,select.value);
+
     item.appendChild(approve);
 
     const reject = document.createElement("button");
     reject.textContent = "Reject";
     reject.className = "danger";
     reject.onclick = ()=>rejectRegistration(request.id);
+
     item.appendChild(reject);
+
     box.appendChild(item);
   }
 }
-
 // APPROVE REGISTRATION
 async function approveRegistration(registrationId,memberId){
   if(!memberId){
