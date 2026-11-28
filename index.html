@@ -15,7 +15,8 @@ body{background:#0b1220;color:white;min-height:100vh;padding:15px}
 .card{background:#172338;border:1px solid #263750;border-radius:15px;padding:22px;margin-bottom:18px}
 h2{margin-bottom:15px;font-size:22px}
 h3{margin:12px 0}
-input,select{width:100%;padding:13px;margin:8px 0;border-radius:8px;border:1px solid #334155;background:#0f1b2e;color:white;font-size:15px}
+input,select,textarea{width:100%;padding:13px;margin:8px 0;border-radius:8px;border:1px solid #334155;background:#0f1b2e;color:white;font-size:15px}
+textarea{resize:vertical;min-height:90px}
 input[type=file]{padding:10px}
 button{padding:12px 17px;background:#2563eb;border:0;color:white;border-radius:8px;cursor:pointer;font-size:14px;margin:7px 5px 0 0}
 button:disabled{opacity:.5;cursor:not-allowed}
@@ -47,45 +48,35 @@ hr{border:0;border-top:1px solid #334155;margin:17px 0}
 <div class="card" id="loginBox">
 <h2>Welcome Back</h2>
 <p class="muted">Login with your own Gmail and password.</p>
-<input type="email" id="loginEmail" placeholder="Gmail Address">
-<input type="password" id="loginPassword" placeholder="Password">
+<input type="email" id="loginEmail" placeholder="Gmail Address" autocomplete="username">
+<input type="password" id="loginPassword" placeholder="Password" autocomplete="current-password">
 <button onclick="login()">Login</button>
 <button class="secondary" onclick="showRegister()">Create Account</button>
 <button class="secondary" onclick="forgotPassword()">Forgot Password?</button>
 <p class="status" id="loginMessage"></p>
 </div>
-
 <!-- REGISTRATION -->
 <div class="card hidden" id="registerBox">
 <h2>Create Member Account</h2>
 <p class="muted">Register with your own Gmail address.</p>
-
 <div class="photoWrap">
-<img id="registerPhotoPreview" class="photo"
-src="https://placehold.co/110x110/263750/ffffff?text=Photo">
-<label>Upload Profile Photo</label>
+<img id="registerPhotoPreview" class="photo" src="https://placehold.co/110x110/263750/ffffff?text=Photo" alt="Photo preview">
+<label>Profile Photo Preview (upload after login)</label>
 <input type="file" id="registerPhoto" accept="image/*">
-<p class="muted">Photo upload will be available after email verification and login.</p>
+<p class="muted">You can upload your profile photo after email verification and login.</p>
 </div>
-
 <label>Full Name *</label>
 <input id="regName" type="text" placeholder="Enter your full name">
-
 <label>Gmail Address *</label>
 <input id="regEmail" type="email" placeholder="Enter your Gmail address">
-
 <label>Mobile Number</label>
 <input id="regMobile" type="tel" placeholder="Enter mobile number">
-
 <label>Room Number</label>
 <input id="regRoom" type="text" placeholder="Enter room number">
-
 <label>Password *</label>
-<input id="regPassword" type="password" placeholder="Create password">
-
+<input id="regPassword" type="password" placeholder="Create password" autocomplete="new-password">
 <label>Confirm Password *</label>
-<input id="regConfirmPassword" type="password" placeholder="Confirm password">
-
+<input id="regConfirmPassword" type="password" placeholder="Confirm password" autocomplete="new-password">
 <button onclick="registerMember()">Register Account</button>
 <button class="secondary" onclick="showLogin()">Back to Login</button>
 <p class="status" id="registerMessage"></p>
@@ -95,7 +86,6 @@ src="https://placehold.co/110x110/263750/ffffff?text=Photo">
 <div class="card hidden" id="pendingBox">
 <h2>Registration Status</h2>
 <p id="pendingMessage" class="status"></p>
-
 <div id="photoUploadArea" class="hidden">
 <hr>
 <h3>Upload Profile Photo</h3>
@@ -104,64 +94,45 @@ src="https://placehold.co/110x110/263750/ffffff?text=Photo">
 <button onclick="uploadMemberPhoto()">Upload Photo</button>
 <p class="status" id="photoMessage"></p>
 </div>
-
-<button class="logout danger" onclick="logout()">Logout</button>
+<button class="danger" onclick="logout()">Logout</button>
 </div>
 
- <!-- DASHBOARD -->
+<!-- PASSWORD UPDATE: MUST STAY OUTSIDE SCRIPT -->
+<div class="card hidden" id="passwordUpdateBox">
+<h2>Create New Password</h2>
+<p class="muted">Enter your new password.</p>
+<label>New Password</label>
+<input type="password" id="newPassword" placeholder="Enter new password" autocomplete="new-password">
+<label>Confirm New Password</label>
+<input type="password" id="confirmNewPassword" placeholder="Confirm new password" autocomplete="new-password">
+<button onclick="updateNewPassword()">Update Password</button>
+<p class="status" id="passwordUpdateMessage"></p>
+</div>
+
+<!-- DASHBOARD -->
 <div id="dashboard" class="hidden">
-
-  <!-- MEMBER PROFILE CARD -->
   <div id="memberProfileCard" class="card hidden">
-
     <div style="text-align:center;">
-      <img
-        id="memberProfilePhoto"
-        src=""
-        alt="Profile Photo"
-        style="width:100px;height:100px;border-radius:50%;object-fit:cover;border:3px solid #2563eb;"
-      >
-
-      <h2 id="memberProfileName" style="margin-top:12px;">
-        Member Name
-      </h2>
+      <img id="memberProfilePhoto" src="" alt="Profile Photo" style="width:100px;height:100px;border-radius:50%;object-fit:cover;border:3px solid #2563eb;">
+      <h2 id="memberProfileName" style="margin-top:12px;">Member Name</h2>
     </div>
-
     <hr style="margin:15px 0;">
-
-    <p>
-      <strong>Member Number:</strong>
-      <span id="memberProfileNumber">-</span>
-    </p>
-
-    <p style="margin-top:10px;">
-      <strong>Room Number:</strong>
-      <span id="memberProfileRoom">-</span>
-    </p>
-
-    <p style="margin-top:10px;">
-      <strong>Gmail:</strong>
-      <span id="memberProfileEmail">-</span>
-    </p>
-
+    <p><strong>Member Number:</strong> <span id="memberProfileNumber">-</span></p>
+    <p style="margin-top:10px;"><strong>Room Number:</strong> <span id="memberProfileRoom">-</span></p>
+    <p style="margin-top:10px;"><strong>Gmail:</strong> <span id="memberProfileEmail">-</span></p>
   </div>
 
-  <!-- MAIN DASHBOARD CARD -->
   <div class="card">
     <h2>Dashboard</h2>
     <p id="welcome" class="muted"></p>
     <p id="role" class="status"></p>
-    <button class="danger"
-     onclick="logout()">Logout</button>
+    <button class="danger" onclick="logout()">Logout</button>
   </div>
-<!-- MEMBER CONTACT & MESSAGE SECTION -->
-  <div class="card" id="memberContactCard">
-
+  <!-- MEMBER CONTACT -->
+  <div class="card hidden" id="memberContactCard">
     <h2>Contact Admin</h2>
     <p class="muted">Send a message or complaint to Admin.</p>
-
     <hr>
-
     <label>Subject</label>
     <select id="contactSubject">
       <option value="General Enquiry">General Enquiry</option>
@@ -169,1021 +140,864 @@ src="https://placehold.co/110x110/263750/ffffff?text=Photo">
       <option value="Schedule Problem">Schedule Problem</option>
       <option value="Other">Other</option>
     </select>
-
     <label>Your Message</label>
-    <textarea
-      id="contactMessage"
-      rows="4"
-      placeholder="Write your message here..."
-    ></textarea>
-
-    <button onclick="sendContactMessage()">
-      Send Message
-    </button>
-
+    <textarea id="contactMessage" rows="4" placeholder="Write your message here..."></textarea>
+    <button onclick="sendContactMessage()">Send Message</button>
     <p id="contactMessageStatus" class="status"></p>
-
     <hr>
+    <h3>My Messages &amp; Replies</h3>
+    <div id="myContactMessages"><p class="muted">Your messages will appear here.</p></div>
+  </div>
 
-    <h3>My Messages & Replies</h3>
-    <div id="myContactMessages">
-      <p class="muted">Your messages will appear here.</p>
+  <!-- ADMIN -->
+  <div class="card hidden" id="adminPanel">
+    <h2>Admin Control Panel</h2>
+    <p class="muted">Manage your PG schedule and members.</p>
+    <hr>
+    <div class="card" id="adminMessageInbox">
+      <h2>Member Messages</h2>
+      <p class="muted">View messages and reply to members.</p>
+      <hr>
+      <div id="adminContactMessages"><p class="muted">Loading messages...</p></div>
     </div>
 
+    <h3>Add New Member</h3>
+    <input type="text" id="newMemberName" placeholder="Enter Member Name">
+    <input type="text" id="newMemberRoom" placeholder="Enter Room Number">
+    <button onclick="addNewMember()">Add Member</button>
+    <p id="addMemberMessage" class="status"></p>
+    <hr>
+
+    <div class="card" id="timeManagementSettings">
+      <h2>Time Management Settings</h2>
+      <p class="muted">Manage session timing and scheduling.</p>
+      <hr>
+      <h3>Morning Session</h3>
+      <label>Start Time</label>
+      <input type="time" id="morningStartTime" value="06:00">
+      <label>End Time</label>
+      <input type="time" id="morningEndTime" value="08:40">
+      <label>Total Time (Minutes)</label>
+      <input type="number" id="morningTotalMinutes" min="1" value="160">
+      <label>Scheduling Mode</label>
+      <select id="morningMode">
+        <option value="lottery">Lottery Mode</option>
+        <option value="automatic">Automatic Mode</option>
+        <option value="manual">Manual Mode</option>
+      </select>
+      <hr>
+      <h3>Evening Session</h3>
+      <label>Start Time</label>
+      <input type="time" id="eveningStartTime" value="18:00">
+      <label>End Time</label>
+      <input type="time" id="eveningEndTime" value="20:40">
+      <label>Total Time (Minutes)</label>
+      <input type="number" id="eveningTotalMinutes" min="1" value="160">
+      <label>Scheduling Mode</label>
+      <select id="eveningMode">
+        <option value="lottery">Lottery Mode</option>
+        <option value="automatic">Automatic Mode</option>
+        <option value="manual">Manual Mode</option>
+      </select>
+      <button onclick="saveTimeManagementSettings()">Save Time Settings</button>
+      <p id="timeSettingsMessage" class="status"></p>
+    </div>
+
+    <button id="morningGenerateButton" onclick="generateLottery('morning')">Generate Morning Lottery</button>
+    <button id="eveningGenerateButton" onclick="generateLottery('evening')">Generate Evening Lottery</button>
+    <p class="status" id="adminMessage"></p>
+    <hr>
+    <h3>Member Registration Requests</h3>
+    <p class="muted">Approve or reject verified member registrations.</p>
+    <button class="secondary" onclick="loadRegistrations()">Refresh Requests</button>
+    <div id="registrationList" class="muted">Loading...</div>
+    <hr style="margin:20px 0;">
+    <h3>Approved Members</h3>
+    <button onclick="loadApprovedMembers()">Refresh Approved Members</button>
+    <div id="approvedMembersList" style="margin-top:15px;">Loading approved members...</div>
   </div>
-</div>
 
-<!-- ADMIN -->
-<div class="card hidden" id="adminPanel">
-<h2>Admin Control Panel</h2>
-<p class="muted">Manage your PG schedule and members.</p>
- <hr>
- <!-- ADMIN MESSAGE INBOX -->
-<div class="card" id="adminMessageInbox">
-
-  <h2>Member Messages</h2>
-  <p class="muted">View messages and reply to members.</p>
-
-  <hr>
-
-  <div id="adminContactMessages">
-    <p class="muted">Loading messages...</p>
+  <!-- SHARED SETTINGS AND SCHEDULE: visible only after login -->
+  <div class="card">
+    <h2>PG Settings</h2>
+    <p id="settingsInfo" class="muted">Loading settings...</p>
   </div>
 
-</div>
-<h3>Add New Member</h3>
-
-<input
-  type="text"
-  id="newMemberName"
-  placeholder="Enter Member Name"
->
-
-<input
-  type="text"
-  id="newMemberRoom"
-  placeholder="Enter Room Number"
->
-
-<button onclick="addNewMember()">
-  Add Member
-</button>
-
-<p id="addMemberMessage" class="status"></p>
-
-<hr>
- <!-- TIME MANAGEMENT SETTINGS -->
-<div class="card" id="timeManagementSettings">
-
-  <h2>Time Management Settings</h2>
-  <p class="muted">Manage session timing and scheduling</p>
-
-  <hr>
-
-  <h3>Morning Session</h3>
-
-  <label>Start Time</label>
-  <input type="time" id="morningStartTime" value="06:00">
-
-  <label>End Time</label>
-  <input type="time" id="morningEndTime" value="08:40">
-
-  <label>Total Time (Minutes)</label>
-  <input type="number" id="morningTotalMinutes"
-         min="1" value="160">
-
-  <label>Scheduling Mode</label>
-  <select id="morningMode">
-    <option value="lottery">Lottery Mode</option>
-    <option value="automatic">Automatic Mode</option>
-    <option value="manual">Manual Mode</option>
-  </select>
-
-  <hr>
-
-  <h3>Evening Session</h3>
-
-  <label>Start Time</label>
-  <input type="time" id="eveningStartTime" value="18:00">
-
-  <label>End Time</label>
-  <input type="time" id="eveningEndTime" value="20:40">
-
-  <label>Total Time (Minutes)</label>
-  <input type="number" id="eveningTotalMinutes"
-         min="1" value="160">
-
-  <label>Scheduling Mode</label>
-  <select id="eveningMode">
-    <option value="lottery">Lottery Mode</option>
-    <option value="automatic">Automatic Mode</option>
-    <option value="manual">Manual Mode</option>
-  </select>
-
-  <button onclick="saveTimeManagementSettings()">
-    Save Time Settings
-  </button>
-
-  <p id="timeSettingsMessage" class="status"></p>
-
-</div>
-<!-- END TIME MANAGEMENT SETTINGS -->
- 
-<button id="morningGenerateButton" onclick="generateLottery('morning')">Generate Morning Lottery</button>
-<button id="eveningGenerateButton" onclick="generateLottery('evening')">Generate Evening Lottery</button>
-<p class="status" id="adminMessage"></p>
-<hr>
-<h3>Member Registration Requests</h3>
-<p class="muted">Approve or reject verified member registrations.</p>
-<button class="secondary" onclick="loadRegistrations()">Refresh Requests</button>
-<div id="registrationList" class="muted">Loading...</div>
- <hr style="margin:20px 0;">
-
-<h3>Approved Members</h3>
-
-<button onclick="loadApprovedMembers()">
-  Refresh Approved Members
-</button>
-
-<div id="approvedMembersList" style="margin-top:15px;">
-  Loading approved members...
-</div>
-</div>
-
-<div class="card">
-<h2>PG Settings</h2>
-<p id="settingsInfo" class="muted">Loading settings...</p>
-</div>
-
-<div class="card">
-<h2>Today's Schedule</h2>
-<div class="schedule">
-<div>
-<h3>Morning Session</h3>
-<div id="morningSchedule" class="muted">Loading...</div>
-<button onclick="loadSession('morning','morningSchedule')">Refresh Morning</button>
-</div>
-<div>
-<h3>Evening Session</h3>
-<div id="eveningSchedule" class="muted">Loading...</div>
-<button onclick="loadSession('evening','eveningSchedule')">Refresh Evening</button>
-</div>
-</div>
-</div>
+  <div class="card">
+    <h2>Today's Schedule</h2>
+    <div class="schedule">
+      <div>
+        <h3>Morning Session</h3>
+        <div id="morningSchedule" class="muted">Loading...</div>
+        <button onclick="loadSession('morning','morningSchedule')">Refresh Morning</button>
+      </div>
+      <div>
+        <h3>Evening Session</h3>
+        <div id="eveningSchedule" class="muted">Loading...</div>
+        <button onclick="loadSession('evening','eveningSchedule')">Refresh Evening</button>
+      </div>
+    </div>
+  </div>
 </div>
 
 <footer>© 2026 Smart PG TimeMate</footer>
 </div>
 
 <script>
-// Supabase configuration
+ // SUPABASE CONFIGURATION
 const SUPABASE_URL = "https://mxiouxwmerpnjxyrmzoo.supabase.co";
 const SUPABASE_KEY = "sb_publishable_r_lJ-CUj3ZRMcoiwRRIwMA_uJwjucYL";
-const db = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
 let currentUser = null;
 let currentIsAdmin = false;
 
 function getLocalDateISO(){
- const now=new Date();
- return now.getFullYear()+"-"+String(now.getMonth()+1).padStart(2,"0")+"-"+String(now.getDate()).padStart(2,"0");
-}
-
-function showLogin(){
- document.getElementById("loginBox").classList.remove("hidden");
- document.getElementById("registerBox").classList.add("hidden");
- document.getElementById("pendingBox").classList.add("hidden");
- document.getElementById("dashboard").classList.add("hidden");
-}
-
-function showRegister(){
- document.getElementById("loginBox").classList.add("hidden");
- document.getElementById("registerBox").classList.remove("hidden");
- document.getElementById("pendingBox").classList.add("hidden");
+  const now = new Date();
+  return now.getFullYear()+"-"+String(now.getMonth()+1).padStart(2,"0")+"-"+String(now.getDate()).padStart(2,"0");
 }
 
 function hideAll(){
- ["loginBox","registerBox","pendingBox","dashboard"].forEach(id=>
-  document.getElementById(id).classList.add("hidden")
- );
+  ["loginBox","registerBox","pendingBox","dashboard","adminPanel","passwordUpdateBox"].forEach(id=>{
+    const el = document.getElementById(id);
+    if(el) el.classList.add("hidden");
+  });
 }
 
-document.getElementById("registerPhoto").addEventListener("change",function(){
- const file=this.files[0];
- if(file){
-  document.getElementById("registerPhotoPreview").src=URL.createObjectURL(file);
- }
+function showLogin(){
+  hideAll();
+  document.getElementById("loginBox").classList.remove("hidden");
+}
+
+function showRegister(){
+  hideAll();
+  document.getElementById("registerBox").classList.remove("hidden");
+}
+
+document.getElementById("registerPhoto").addEventListener("change", function(){
+  const file = this.files[0];
+  if(file) document.getElementById("registerPhotoPreview").src = URL.createObjectURL(file);
 });
 
 // REGISTER
 async function registerMember(){
- const name=document.getElementById("regName").value.trim();
- const email=document.getElementById("regEmail").value.trim();
- const mobile=document.getElementById("regMobile").value.trim();
- const room=document.getElementById("regRoom").value.trim();
- const password=document.getElementById("regPassword").value;
- const confirm=document.getElementById("regConfirmPassword").value;
- const message=document.getElementById("registerMessage");
+  const name = document.getElementById("regName").value.trim();
+  const email = document.getElementById("regEmail").value.trim();
+  const mobile = document.getElementById("regMobile").value.trim();
+  const room = document.getElementById("regRoom").value.trim();
+  const password = document.getElementById("regPassword").value;
+  const confirmPassword = document.getElementById("regConfirmPassword").value;
+  const message = document.getElementById("registerMessage");
 
- if(!name||!email||!password||!confirm){
-  message.textContent="Please fill in all required fields.";
-  return;
- }
- if(password.length<8){
-  message.textContent="Password must contain at least 8 characters.";
-  return;
- }
- if(password!==confirm){
-  message.textContent="Passwords do not match.";
-  return;
- }
-
- message.textContent="Creating your account...";
-
- const {data,error}=await db.auth.signUp({
-  email,
-  password,
-  options:{
-   emailRedirectTo:window.location.origin,
-   data:{
-    full_name:name,
-    mobile_number:mobile,
-    room_number:room
-   }
+  if(!name || !email || !password || !confirmPassword){
+    message.textContent = "Please fill in all required fields.";
+    return;
   }
- });
+  if(password.length < 8){
+    message.textContent = "Password must contain at least 8 characters.";
+    return;
+  }
+  if(password !== confirmPassword){
+    message.textContent = "Passwords do not match.";
+    return;
+  }
 
- if(error){
-  message.textContent="Registration error: "+error.message;
-  return;
- }
+  message.textContent = "Creating your account...";
+  const {error} = await db.auth.signUp({
+    email,
+    password,
+    options:{
+      emailRedirectTo: window.location.origin,
+      data:{full_name:name, mobile_number:mobile, room_number:room}
+    }
+  });
 
- message.textContent=
-  "Registration submitted. Please check your Gmail and click the verification link. After verification, login to upload your photo and wait for Admin approval.";
+  if(error){
+    message.textContent = "Registration error: " + error.message;
+    return;
+  }
 
- document.getElementById("regPassword").value="";
- document.getElementById("regConfirmPassword").value="";
+  message.textContent = "Registration submitted. Please check your Gmail and click the verification link. After verification, login and wait for Admin approval.";
+  document.getElementById("regPassword").value = "";
+  document.getElementById("regConfirmPassword").value = "";
+}
+
+// FORGOT PASSWORD
+async function forgotPassword(){
+  const email = document.getElementById("loginEmail").value.trim();
+  const message = document.getElementById("loginMessage");
+  if(!email){
+    message.textContent = "Please enter your Gmail address first.";
+    return;
+  }
+  message.textContent = "Sending reset link...";
+  const {error} = await db.auth.resetPasswordForEmail(email, {
+    redirectTo: window.location.origin
+  });
+  message.textContent = error
+    ? "Password reset error: " + error.message
+    : "Reset request sent. Please check Inbox and Spam.";
 }
  // UPDATE NEW PASSWORD
-async function updateNewPassword() {
+async function updateNewPassword(){
   const password = document.getElementById("newPassword").value;
   const confirmPassword = document.getElementById("confirmNewPassword").value;
   const message = document.getElementById("passwordUpdateMessage");
 
-  if (password.length < 6) {
-    message.textContent = "Password must be at least 6 characters.";
+  if(password.length < 8){
+    message.textContent = "Password must be at least 8 characters.";
     return;
   }
-
-  if (password !== confirmPassword) {
+  if(password !== confirmPassword){
     message.textContent = "Passwords do not match.";
     return;
   }
 
   message.textContent = "Updating password...";
-
-  const { error } = await db.auth.updateUser({
-    password: password
-  });
-
-  if (error) {
+  const {error} = await db.auth.updateUser({password});
+  if(error){
     message.textContent = "Update error: " + error.message;
     return;
   }
 
   message.textContent = "Password updated successfully!";
-
   document.getElementById("newPassword").value = "";
   document.getElementById("confirmNewPassword").value = "";
-
   await db.auth.signOut();
-
   window.location.hash = "";
   showLogin();
-
-  document.getElementById("loginMessage").textContent =
-    "Password changed successfully. Please login.";
+  document.getElementById("loginMessage").textContent = "Password changed successfully. Please login.";
 }
- // SEND CONTACT MESSAGE
-async function sendContactMessage() {
+
+// SEND MEMBER CONTACT MESSAGE
+async function sendContactMessage(){
+  if(!currentUser) return;
   const subject = document.getElementById("contactSubject").value;
   const message = document.getElementById("contactMessage").value.trim();
   const status = document.getElementById("contactMessageStatus");
 
-  if (!message) {
+  if(!message){
     status.textContent = "Please write a message.";
     return;
   }
-
   status.textContent = "Sending message...";
+  const {error} = await db.from("contact_messages").insert({
+    sender_id: currentUser.id,
+    subject,
+    message
+  });
 
-  const { error } = await db
-    .from("contact_messages")
-    .insert({
-      sender_id: currentUser.id,
-      subject: subject,
-      message: message
-    });
-
-  if (error) {
+  if(error){
     status.textContent = "Error: " + error.message;
     return;
   }
-
   document.getElementById("contactMessage").value = "";
   status.textContent = "Message sent successfully!";
-
   await loadMyContactMessages();
 }
 
-
-// LOAD MEMBER MESSAGES AND ADMIN REPLIES
-async function loadMyContactMessages() {
+// LOAD MEMBER MESSAGES
+async function loadMyContactMessages(){
+  if(!currentUser) return;
   const container = document.getElementById("myContactMessages");
+  const {data,error} = await db.from("contact_messages")
+    .select("subject,message,status,admin_reply,created_at")
+    .eq("sender_id",currentUser.id)
+    .order("created_at",{ascending:false});
 
-  const { data, error } = await db
-    .from("contact_messages")
-    .select("subject, message, status, admin_reply, created_at")
-    .eq("sender_id", currentUser.id)
-    .order("created_at", { ascending: false });
-
-  if (error) {
-    container.textContent = "Could not load messages.";
+  if(error){
+    container.textContent = "Could not load messages: " + error.message;
     return;
   }
-
   container.innerHTML = "";
-
-  if (!data || data.length === 0) {
+  if(!data || data.length === 0){
     container.textContent = "No messages yet.";
     return;
   }
 
-  data.forEach(item => {
+  data.forEach(item=>{
     const card = document.createElement("div");
-    card.className = "card";
-
-    const subject = document.createElement("h3");
-    subject.textContent = item.subject;
-
+    card.className = "regItem";
+    const heading = document.createElement("h3");
+    heading.textContent = item.subject;
     const message = document.createElement("p");
     message.textContent = "Your Message: " + item.message;
-
     const status = document.createElement("p");
     status.textContent = "Status: " + item.status;
-
-    card.append(subject, message, status);
-
-    if (item.admin_reply) {
+    card.append(heading,message,status);
+    if(item.admin_reply){
       const reply = document.createElement("p");
       reply.textContent = "Admin Reply: " + item.admin_reply;
+      reply.style.marginTop = "8px";
       card.appendChild(reply);
     }
-
     container.appendChild(card);
   });
 }
-// LOAD ALL MEMBER MESSAGES - ADMIN
-async function loadAdminContactMessages() {
-  if (!currentIsAdmin) return;
 
+// LOAD ALL MESSAGES FOR ADMIN
+async function loadAdminContactMessages(){
+  if(!currentIsAdmin) return;
   const box = document.getElementById("adminContactMessages");
   box.textContent = "Loading messages...";
 
-  const { data: messages, error } = await db
-    .from("contact_messages")
+  const {data:messages,error} = await db.from("contact_messages")
     .select("*")
-    .order("created_at", { ascending: false });
+    .order("created_at",{ascending:false});
 
-  if (error) {
+  if(error){
     box.textContent = "Error: " + error.message;
     return;
   }
-
-  if (!messages || messages.length === 0) {
+  if(!messages || messages.length === 0){
     box.textContent = "No messages received yet.";
     return;
   }
 
-  const userIds = [...new Set(messages.map(m => m.sender_id))];
+  const userIds = [...new Set(messages.map(m=>m.sender_id))];
+  const {data:registrations,error:regError} = await db.from("member_registrations")
+    .select("user_id,full_name,room_number")
+    .in("user_id",userIds);
 
-  const { data: registrations, error: regError } = await db
-    .from("member_registrations")
-    .select("user_id, full_name, room_number")
-    .in("user_id", userIds);
-
-  if (regError) {
+  if(regError){
     box.textContent = "Member details error: " + regError.message;
     return;
   }
 
   const memberMap = {};
-  (registrations || []).forEach(r => {
-    memberMap[r.user_id] = r;
-  });
-
+  (registrations || []).forEach(r=>memberMap[r.user_id]=r);
   box.innerHTML = "";
 
-  messages.forEach(item => {
+  messages.forEach(item=>{
     const member = memberMap[item.sender_id] || {};
-
     const card = document.createElement("div");
-    card.className = "card";
+    card.className = "regItem";
 
     const heading = document.createElement("h3");
     heading.textContent = member.full_name || "Member";
-
-    const room = document.createElement("p");
-    room.textContent = "Room: " + (member.room_number || "Not available");
-
+    const details = document.createElement("p");
+    details.className = "muted";
+    details.textContent = "Room: " + (member.room_number || "Not available");
     const subject = document.createElement("p");
     subject.textContent = "Subject: " + item.subject;
-
-    const message = document.createElement("p");
-    message.textContent = "Message: " + item.message;
-
+    const body = document.createElement("p");
+    body.textContent = "Message: " + item.message;
     const status = document.createElement("p");
     status.textContent = "Status: " + item.status;
-
-    card.append(heading, room, subject, message, status);
-
-    if (item.admin_reply) {
-      const reply = document.createElement("p");
-      reply.textContent = "Your Reply: " + item.admin_reply;
-      card.appendChild(reply);
-    }
+    card.append(heading,details,subject,body,status);
 
     const replyInput = document.createElement("textarea");
     replyInput.rows = 3;
     replyInput.placeholder = "Write your reply...";
     replyInput.value = item.admin_reply || "";
-
     const replyButton = document.createElement("button");
     replyButton.textContent = "Send Reply";
-    replyButton.onclick = () =>
-      replyToContactMessage(item.id, replyInput.value);
-
-    card.append(replyInput, replyButton);
+    replyButton.onclick = ()=>replyToContactMessage(item.id,replyInput.value);
+    card.append(replyInput,replyButton);
     box.appendChild(card);
   });
 }
-
-
-// ADMIN REPLY
-async function replyToContactMessage(messageId, replyText) {
-  if (!currentIsAdmin) return;
-
+ // ADMIN REPLY
+async function replyToContactMessage(messageId,replyText){
+  if(!currentIsAdmin) return;
   const reply = replyText.trim();
-
-  if (!reply) {
+  if(!reply){
     alert("Please write a reply first.");
     return;
   }
-
-  const { error } = await db
-    .from("contact_messages")
+  const {error} = await db.from("contact_messages")
     .update({
-      admin_reply: reply,
-      status: "replied",
-      replied_at: new Date().toISOString()
+      admin_reply:reply,
+      status:"replied",
+      replied_at:new Date().toISOString()
     })
-    .eq("id", messageId);
+    .eq("id",messageId);
 
-  if (error) {
+  if(error){
     alert("Reply error: " + error.message);
     return;
   }
-
   alert("Reply sent successfully!");
   await loadAdminContactMessages();
 }
+
 // LOGIN
 async function login(){
- const email=document.getElementById("loginEmail").value.trim();
- const password=document.getElementById("loginPassword").value;
- const message=document.getElementById("loginMessage");
-
- message.textContent="Please wait...";
- const {data,error}=await db.auth.signInWithPassword({email,password});
-
- if(error){
-  message.textContent=error.message;
-  return;
- }
- await showDashboard(data.user);
-}
-
- // PASSWORD RESET
-async function forgotPassword() {
   const email = document.getElementById("loginEmail").value.trim();
+  const password = document.getElementById("loginPassword").value;
   const message = document.getElementById("loginMessage");
-
-  if (!email) {
-    message.textContent = "Please enter your Gmail address first.";
+  if(!email || !password){
+    message.textContent = "Enter your Gmail and password.";
     return;
   }
 
-  message.textContent = "Sending reset link...";
-
-  try {
-    const { data, error } = await db.auth.resetPasswordForEmail(email, {
-      redirectTo: window.location.origin
-    });
-
-    if (error) {
-      message.textContent = "Password reset error: " + error.message;
-      return;
-    }
-
-    message.textContent =
-      "Reset request sent. Please check Inbox and Spam.";
-  } catch (err) {
-    message.textContent = "Error: " + err.message;
+  message.textContent = "Please wait...";
+  const {data,error} = await db.auth.signInWithPassword({email,password});
+  if(error){
+    message.textContent = error.message;
+    return;
   }
+  await showDashboard(data.user);
 }
- <!-- UPDATE PASSWORD -->
-<div class="card hidden" id="passwordUpdateBox">
-  <h2>Create New Password</h2>
-  <p class="muted">Enter your new password.</p>
 
-  <label>New Password</label>
-  <input type="password" id="newPassword"
-    placeholder="Enter new password">
+// MEMBER PHOTO UPLOAD
+async function uploadMemberPhoto(){
+  if(!currentUser){
+    document.getElementById("photoMessage").textContent = "Please login again.";
+    return;
+  }
+  const fileInput = document.getElementById("memberPhoto");
+  const file = fileInput.files[0];
+  const message = document.getElementById("photoMessage");
 
-  <label>Confirm New Password</label>
-  <input type="password" id="confirmNewPassword"
-    placeholder="Confirm new password">
+  if(!file){
+    message.textContent = "Please choose a photo first.";
+    return;
+  }
+  if(!file.type.startsWith("image/")){
+    message.textContent = "Please select an image file.";
+    return;
+  }
+  if(file.size > 5 * 1024 * 1024){
+    message.textContent = "Photo must be smaller than 5 MB.";
+    return;
+  }
 
-  <button onclick="updateNewPassword()">
-    Update Password
-  </button>
+  message.textContent = "Uploading photo...";
+  const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
+  const filePath = currentUser.id + "/" + Date.now() + "_" + safeName;
 
-  <p class="status" id="passwordUpdateMessage"></p>
-</div>
- // DASHBOARD / ROLE CHECK
+  const {error:uploadError} = await db.storage.from("member-photos")
+    .upload(filePath,file,{upsert:true,contentType:file.type});
+
+  if(uploadError){
+    message.textContent = "Upload error: " + uploadError.message;
+    return;
+  }
+
+  const {error:updateError} = await db.from("member_registrations")
+    .update({photo_url:filePath})
+    .eq("user_id",currentUser.id);
+
+  if(updateError){
+    message.textContent = "Photo uploaded, but profile update failed: " + updateError.message;
+    return;
+  }
+
+  message.textContent = "Profile photo uploaded successfully!";
+  fileInput.value = "";
+  await showDashboard(currentUser);
+}
+
+// DASHBOARD / ROLE CHECK
 async function showDashboard(user){
- currentUser=user;
- hideAll();
+  currentUser = user;
+  hideAll();
 
- document.getElementById("welcome").textContent=
-  "Logged in as: "+user.email;
+  document.getElementById("welcome").textContent = "Logged in as: " + user.email;
+  document.getElementById("memberProfileCard").classList.add("hidden");
+  document.getElementById("memberContactCard").classList.add("hidden");
+  document.getElementById("photoUploadArea").classList.add("hidden");
 
- document.getElementById("memberProfileCard").classList.add("hidden");
- document.getElementById("memberContactCard").classList.add("hidden");
+  const {data:profile,error} = await db.from("profiles")
+    .select("is_admin")
+    .eq("id",user.id)
+    .single();
 
- const {data:profile,error}=await db.from("profiles")
-  .select("is_admin").eq("id",user.id).single();
+  if(error || !profile){
+    document.getElementById("pendingBox").classList.remove("hidden");
+    document.getElementById("pendingMessage").textContent =
+      "Profile error: " + (error ? error.message : "Profile not found.");
+    return;
+  }
 
- if(error){
-  document.getElementById("pendingBox").classList.remove("hidden");
-  document.getElementById("pendingMessage").textContent=
-   "Profile error: "+error.message;
-  return;
- }
+  currentIsAdmin = profile.is_admin === true;
 
- currentIsAdmin=profile.is_admin===true;
+  if(currentIsAdmin){
+    document.getElementById("dashboard").classList.remove("hidden");
+    document.getElementById("role").textContent = "Account Type: Administrator";
+    document.getElementById("adminPanel").classList.remove("hidden");
+    await loadDashboard();
+    await loadRegistrations();
+    await loadApprovedMembers();
+    await loadAdminContactMessages();
+    return;
+  }
 
- if(currentIsAdmin){
+  const {data:registration,error:regError} = await db.from("member_registrations")
+    .select("id,status,photo_url,full_name,room_number,email")
+    .eq("user_id",user.id)
+    .maybeSingle();
+
+  if(regError){
+    document.getElementById("pendingBox").classList.remove("hidden");
+    document.getElementById("pendingMessage").textContent =
+      "Registration status error: " + regError.message;
+    return;
+  }
+
+  if(!registration){
+    document.getElementById("pendingBox").classList.remove("hidden");
+    document.getElementById("pendingMessage").textContent =
+      "Please verify your Gmail and login again.";
+    return;
+  }
+
+  if(registration.status === "pending"){
+    document.getElementById("pendingBox").classList.remove("hidden");
+    document.getElementById("pendingMessage").textContent =
+      "Your registration is waiting for Admin approval.";
+    document.getElementById("photoUploadArea").classList.remove("hidden");
+    return;
+  }
+
+  if(registration.status === "rejected"){
+    document.getElementById("pendingBox").classList.remove("hidden");
+    document.getElementById("pendingMessage").textContent =
+      "Your registration was not approved. Please contact Admin.";
+    return;
+  }
+
+  if(registration.status !== "approved"){
+    document.getElementById("pendingBox").classList.remove("hidden");
+    document.getElementById("pendingMessage").textContent =
+      "Your account is not approved yet.";
+    return;
+  }
+
   document.getElementById("dashboard").classList.remove("hidden");
-  document.getElementById("role").textContent="Account Type: Administrator";
+  document.getElementById("role").textContent = "Account Type: Member";
+
+  const {data:memberRecord,error:memberRecordError} = await db.from("members")
+    .select("member_number")
+    .eq("user_id",user.id)
+    .maybeSingle();
+
+  document.getElementById("memberProfileNumber").textContent =
+    (!memberRecordError && memberRecord && memberRecord.member_number)
+      ? "Member " + memberRecord.member_number
+      : "Not assigned";
+
+  document.getElementById("memberProfileCard").classList.remove("hidden");
+  document.getElementById("memberProfileName").textContent =
+    registration.full_name || "Name not available";
+  document.getElementById("memberProfileRoom").textContent =
+    registration.room_number || "Not provided";
+  document.getElementById("memberProfileEmail").textContent =
+    registration.email || user.email || "Not available";
+
+  const photo = document.getElementById("memberProfilePhoto");
+  if(registration.photo_url){
+    const {data:signed,error:signedError} = await db.storage
+      .from("member-photos")
+      .createSignedUrl(registration.photo_url,3600);
+    if(!signedError && signed && signed.signedUrl){
+      photo.src = signed.signedUrl;
+    }else{
+      photo.removeAttribute("src");
+    }
+  }else{
+    photo.removeAttribute("src");
+  }
+
   document.getElementById("memberContactCard").classList.remove("hidden");
-  document.getElementById("adminPanel").classList.remove("hidden");
   await loadDashboard();
   await loadMyContactMessages();
+}
+ // ADMIN REGISTRATION LIST
+async function loadRegistrations(){
+  if(!currentIsAdmin) return;
+  const box = document.getElementById("registrationList");
+  box.textContent = "Loading requests...";
+
+  const {data:requests,error} = await db.from("member_registrations")
+    .select("id,user_id,full_name,mobile_number,room_number,photo_url,created_at")
+    .eq("status","pending")
+    .order("created_at",{ascending:true});
+
+  if(error){
+    box.textContent = "Error loading requests: " + error.message;
+    return;
+  }
+  if(!requests || requests.length === 0){
+    box.textContent = "No pending registration requests.";
+    return;
+  }
+
+  const {data:members,error:memberError} = await db.from("members")
+    .select("id,name,user_id")
+    .is("user_id",null)
+    .eq("active",true);
+
+  if(memberError){
+    box.textContent = "Member list error: " + memberError.message;
+    return;
+  }
+
+  box.innerHTML = "";
+  for(const request of requests){
+    const item = document.createElement("div");
+    item.className = "regItem";
+
+    const heading = document.createElement("h3");
+    heading.textContent = request.full_name || "New member";
+    item.appendChild(heading);
+
+    const details = document.createElement("p");
+    details.className = "muted";
+    details.textContent =
+      "Mobile: " + (request.mobile_number || "Not provided") +
+      " | Room: " + (request.room_number || "Not provided");
+    item.appendChild(details);
+
+    if(request.photo_url){
+      const {data:signed,error:signedError} = await db.storage
+        .from("member-photos")
+        .createSignedUrl(request.photo_url,3600);
+      if(!signedError && signed && signed.signedUrl){
+        const img = document.createElement("img");
+        img.src = signed.signedUrl;
+        img.className = "photo";
+        img.style.marginTop = "10px";
+        item.appendChild(img);
+      }
+    }
+
+    const select = document.createElement("select");
+    const placeholder = document.createElement("option");
+    placeholder.value = "";
+    placeholder.textContent = "Select existing PG member";
+    select.appendChild(placeholder);
+
+    (members || []).forEach(member=>{
+      const option = document.createElement("option");
+      option.value = member.id;
+      option.textContent = member.name;
+      select.appendChild(option);
+    });
+    item.appendChild(select);
+
+    const approve = document.createElement("button");
+    approve.textContent = "Approve & Link";
+    approve.onclick = ()=>approveRegistration(request.id,select.value);
+    item.appendChild(approve);
+
+    const reject = document.createElement("button");
+    reject.textContent = "Reject";
+    reject.className = "danger";
+    reject.onclick = ()=>rejectRegistration(request.id);
+    item.appendChild(reject);
+    box.appendChild(item);
+  }
+}
+
+// APPROVE REGISTRATION
+async function approveRegistration(registrationId,memberId){
+  if(!memberId){
+    alert("Please select an existing PG member first.");
+    return;
+  }
+  if(!confirm("Approve this registration and link the selected member?")) return;
+
+  const {error} = await db.rpc("admin_approve_registration",{
+    p_registration_id:registrationId,
+    p_member_id:memberId
+  });
+  if(error){
+    alert("Approval error: " + error.message);
+    return;
+  }
+  alert("Member approved and linked successfully!");
   await loadRegistrations();
   await loadApprovedMembers();
-  return;
- }
-
- const {data:registration,error:regError}=await db.from("member_registrations")
-  .select("id,status,photo_url,full_name,room_number,email")
-  .eq("user_id",user.id)
-  .maybeSingle();
-
- if(regError){
-  document.getElementById("pendingBox").classList.remove("hidden");
-  document.getElementById("pendingMessage").textContent=
-   "Registration status error: "+regError.message;
-  return;
- }
-
- if(!registration){
-  document.getElementById("pendingBox").classList.remove("hidden");
-  document.getElementById("pendingMessage").textContent=
-   "Please verify your Gmail and login again.";
-  return;
- }
-
- if(registration.status==="pending"){
-  document.getElementById("pendingBox").classList.remove("hidden");
-  document.getElementById("pendingMessage").textContent=
-   "Your registration is waiting for Admin approval.";
-  document.getElementById("photoUploadArea").classList.remove("hidden");
-  return;
- }
-
- if(registration.status==="rejected"){
-  document.getElementById("pendingBox").classList.remove("hidden");
-  document.getElementById("pendingMessage").textContent=
-   "Your registration was not approved. Please contact Admin.";
-  return;
- }
-
- if(registration.status!=="approved"){
-  document.getElementById("pendingBox").classList.remove("hidden");
-  document.getElementById("pendingMessage").textContent=
-   "Your account is not approved yet.";
-  return;
- }
-
- document.getElementById("dashboard").classList.remove("hidden");
- document.getElementById("role").textContent="Account Type: Member";
- document.getElementById("adminPanel").classList.add("hidden");
- // GET MEMBER NUMBER
- const {data:memberRecord,error:memberRecordError}=await db
-  .from("members")
-  .select("member_number")
-  .eq("user_id",user.id)
-  .maybeSingle();
-
- document.getElementById("memberProfileNumber").textContent=
-  (!memberRecordError && memberRecord?.member_number)
-   ? "Member "+memberRecord.member_number
-   : "Not assigned";
-
- // MEMBER PROFILE DETAILS
- document.getElementById("memberProfileCard").classList.remove("hidden");
-
- document.getElementById("memberProfileName").textContent=
-  registration.full_name||"Name not available";
-
- document.getElementById("memberProfileRoom").textContent=
-  registration.room_number||"Not provided";
-
- document.getElementById("memberProfileEmail").textContent=
-  registration.email||user.email||"Not available";
-
- const photo=document.getElementById("memberProfilePhoto");
-
- if(registration.photo_url){
-  const {data:signed,error:signedError}=await db.storage
-   .from("member-photos")
-   .createSignedUrl(registration.photo_url,3600);
-
-  if(!signedError&&signed?.signedUrl){
-   photo.src=signed.signedUrl;
-  }else{
-   photo.removeAttribute("src");
-  }
- }else{
-  photo.removeAttribute("src");
- }
-
- await loadDashboard();
-}
-// ADMIN REGISTRATION LIST
-async function loadRegistrations(){
- if(!currentIsAdmin)return;
-
- const box=document.getElementById("registrationList");
- box.textContent="Loading requests...";
-
- const {data:requests,error}=await db.from("member_registrations")
-  .select("id,user_id,full_name,mobile_number,room_number,photo_url,created_at")
-  .eq("status","pending")
-  .order("created_at",{ascending:true});
-
- if(error){
-  box.textContent="Error loading requests: "+error.message;
-  return;
- }
-
- if(!requests||requests.length===0){
-  box.textContent="No pending registration requests.";
-  return;
- }
-
- const {data:members,error:memberError}=await db.from("members")
-  .select("id,name,user_id")
-  .is("user_id",null)
-  .eq("active",true);
-
- if(memberError){
-  box.textContent="Member list error: "+memberError.message;
-  return;
- }
-
- box.innerHTML="";
-
- for(const request of requests){
-  const item=document.createElement("div");
-  item.className="regItem";
-
-  const heading=document.createElement("h3");
-  heading.textContent=request.full_name;
-  item.appendChild(heading);
-
-  const details=document.createElement("p");
-  details.className="muted";
-  details.textContent=
-   "Mobile: "+(request.mobile_number||"Not provided")+
-   " | Room: "+(request.room_number||"Not provided");
-  item.appendChild(details);
-
-  if(request.photo_url){
-   const {data:signed,error:signedError}=await db.storage
-    .from("member-photos")
-    .createSignedUrl(request.photo_url,3600);
-
-   if(!signedError&&signed?.signedUrl){
-    const img=document.createElement("img");
-    img.src=signed.signedUrl;
-    img.className="photo";
-    img.style.marginTop="10px";
-    item.appendChild(img);
-   }
-  }
-
-  const select=document.createElement("select");
-  const placeholder=document.createElement("option");
-  placeholder.value="";
-  placeholder.textContent="Select existing PG member";
-  select.appendChild(placeholder);
-
-  (members||[]).forEach(member=>{
-   const option=document.createElement("option");
-   option.value=member.id;
-   option.textContent=member.name;
-   select.appendChild(option);
-  });
-
-  item.appendChild(select);
-
-  const approve=document.createElement("button");
-  approve.textContent="Approve & Link";
-  approve.onclick=()=>approveRegistration(request.id,select.value);
-  item.appendChild(approve);
-
-  const reject=document.createElement("button");
-  reject.textContent="Reject";
-  reject.className="danger";
-  reject.onclick=()=>rejectRegistration(request.id);
-  item.appendChild(reject);
-
-  box.appendChild(item);
- }
 }
 
-// APPROVE
-async function approveRegistration(registrationId,memberId){
- if(!memberId){
-  alert("Please select an existing PG member first.");
-  return;
- }
-
- if(!confirm("Approve this registration and link the selected member?"))return;
-
- const {error}=await db.rpc("admin_approve_registration",{
-  p_registration_id:registrationId,
-  p_member_id:memberId
- });
-
- if(error){
-  alert("Approval error: "+error.message);
-  return;
- }
-
- alert("Member approved and linked successfully!");
-await loadRegistrations();
-await loadApprovedMembers();
-}
-
-// REJECT
+// REJECT REGISTRATION
 async function rejectRegistration(registrationId){
- if(!confirm("Are you sure you want to reject this request?"))return;
+  if(!confirm("Are you sure you want to reject this request?")) return;
+  const {error} = await db.from("member_registrations")
+    .update({
+      status:"rejected",
+      reviewed_at:new Date().toISOString(),
+      reviewed_by:currentUser.id
+    })
+    .eq("id",registrationId)
+    .eq("status","pending");
 
- const {error}=await db.from("member_registrations")
-  .update({
-   status:"rejected",
-   reviewed_at:new Date().toISOString(),
-   reviewed_by:currentUser.id
-  })
-  .eq("id",registrationId)
-  .eq("status","pending");
-
- if(error){
-  alert("Reject error: "+error.message);
-  return;
- }
-
- alert("Registration rejected.");
- await loadRegistrations();
+  if(error){
+    alert("Reject error: " + error.message);
+    return;
+  }
+  alert("Registration rejected.");
+  await loadRegistrations();
 }
- // ADD NEW MEMBER
+
+// ADD NEW MEMBER
 async function addNewMember(){
- if(!currentIsAdmin)return;
+  if(!currentIsAdmin) return;
+  const nameInput = document.getElementById("newMemberName");
+  const roomInput = document.getElementById("newMemberRoom");
+  const message = document.getElementById("addMemberMessage");
+  const name = nameInput.value.trim();
+  const room = roomInput.value.trim();
 
- const nameInput=document.getElementById("newMemberName");
- const roomInput=document.getElementById("newMemberRoom");
- const message=document.getElementById("addMemberMessage");
-
- const name=nameInput.value.trim();
- const room=roomInput.value.trim();
-
- if(!name){
-  message.textContent="Please enter member name.";
-  return;
- }
-
- message.textContent="Adding member...";
-
- const {data,error}=await db.rpc("add_new_member",{
-  p_name:name,
-  p_room_number:room
- });
-
- if(error){
-  message.textContent="Error: "+error.message;
-  return;
- }
-
- message.textContent="Member "+data+" added successfully!";
-
- nameInput.value="";
- roomInput.value="";
-
- await loadApprovedMembers();
+  if(!name){
+    message.textContent = "Please enter member name.";
+    return;
+  }
+  message.textContent = "Adding member...";
+  const {data,error} = await db.rpc("add_new_member",{
+    p_name:name,
+    p_room_number:room
+  });
+  if(error){
+    message.textContent = "Error: " + error.message;
+    return;
+  }
+  message.textContent = "Member " + data + " added successfully!";
+  nameInput.value = "";
+  roomInput.value = "";
+  await loadApprovedMembers();
 }
- // SAVE TIME MANAGEMENT SETTINGS
-async function saveTimeManagementSettings() {
-  if (!currentIsAdmin) return;
+
+// SAVE TIME MANAGEMENT SETTINGS
+async function saveTimeManagementSettings(){
+  if(!currentIsAdmin) return;
 
   const morningStart = document.getElementById("morningStartTime").value;
   const morningEnd = document.getElementById("morningEndTime").value;
   const eveningStart = document.getElementById("eveningStartTime").value;
   const eveningEnd = document.getElementById("eveningEndTime").value;
-
   const morningMode = document.getElementById("morningMode").value;
   const eveningMode = document.getElementById("eveningMode").value;
-
   const message = document.getElementById("timeSettingsMessage");
 
-  function getMinutes(start, end) {
-    const [sh, sm] = start.split(":").map(Number);
-    const [eh, em] = end.split(":").map(Number);
-    return (eh * 60 + em) - (sh * 60 + sm);
+  function getMinutes(start,end){
+    const [sh,sm] = start.split(":").map(Number);
+    const [eh,em] = end.split(":").map(Number);
+    return (eh*60+em)-(sh*60+sm);
   }
 
-  if (!morningStart || !morningEnd || !eveningStart || !eveningEnd) {
+  if(!morningStart || !morningEnd || !eveningStart || !eveningEnd){
     message.textContent = "Please enter all start and end times.";
     return;
   }
 
-  const morningTotal = getMinutes(morningStart, morningEnd);
-  const eveningTotal = getMinutes(eveningStart, eveningEnd);
-
-  if (morningTotal <= 0 || eveningTotal <= 0) {
+  const morningTotal = getMinutes(morningStart,morningEnd);
+  const eveningTotal = getMinutes(eveningStart,eveningEnd);
+  if(morningTotal <= 0 || eveningTotal <= 0){
     message.textContent = "End time must be after start time.";
     return;
   }
 
   message.textContent = "Saving settings...";
-
-  const { error } = await db.from("app_settings")
+  const {error} = await db.from("app_settings")
     .update({
-      morning_start: morningStart,
-      morning_end: morningEnd,
-      morning_total_minutes: morningTotal,
-      morning_mode: morningMode,
-
-      evening_start: eveningStart,
-      evening_end: eveningEnd,
-      evening_total_minutes: eveningTotal,
-      evening_mode: eveningMode
+      morning_start:morningStart,
+      morning_end:morningEnd,
+      morning_total_minutes:morningTotal,
+      morning_mode:morningMode,
+      evening_start:eveningStart,
+      evening_end:eveningEnd,
+      evening_total_minutes:eveningTotal,
+      evening_mode:eveningMode
     })
-    .eq("id", 1);
+    .eq("id",1);
 
-  if (error) {
+  if(error){
     message.textContent = "Save error: " + error.message;
     return;
   }
-
   message.textContent = "Time settings saved successfully!";
-
   await loadDashboard();
 }
- // LOAD APPROVED MEMBERS (ADMIN ONLY)
+
+// LOAD APPROVED MEMBERS
 async function loadApprovedMembers(){
- if(!currentIsAdmin)return;
+  if(!currentIsAdmin) return;
+  const box = document.getElementById("approvedMembersList");
+  box.textContent = "Loading approved members...";
 
- const box=document.getElementById("approvedMembersList");
- box.textContent="Loading approved members...";
+  const {data:rows,error} = await db.from("member_registrations")
+    .select("id,full_name,email,mobile_number,room_number,photo_url,status")
+    .eq("status","approved")
+    .order("created_at",{ascending:true});
 
- const {data:rows,error}=await db.from("member_registrations")
-  .select("id,full_name,email,mobile_number,room_number,photo_url,status")
-  .eq("status","approved")
-  .order("created_at",{ascending:true});
-
- if(error){
-  box.textContent="Error: "+error.message;
-  return;
- }
-
- if(!rows||rows.length===0){
-  box.textContent="No approved members found.";
-  return;
- }
-
- box.innerHTML="";
-
- for(const member of rows){
-  const card=document.createElement("div");
-  card.className="regItem";
-  card.style.marginBottom="15px";
-
-  if(member.photo_url){
-   const {data:signed,error:signedError}=await db.storage
-    .from("member-photos")
-    .createSignedUrl(member.photo_url,3600);
-
-   if(!signedError&&signed?.signedUrl){
-    const img=document.createElement("img");
-    img.src=signed.signedUrl;
-    img.alt="Member Photo";
-    img.className="photo";
-    card.appendChild(img);
-   }
+  if(error){
+    box.textContent = "Error: " + error.message;
+    return;
+  }
+  if(!rows || rows.length === 0){
+    box.textContent = "No approved members found.";
+    return;
   }
 
-  const name=document.createElement("h3");
-  name.textContent=member.full_name||"Name not available";
-  card.appendChild(name);
-
-  const details=document.createElement("p");
-  details.className="muted";
-  details.textContent=
-   "Gmail: "+(member.email||"Not available")+
-   "\nMobile: "+(member.mobile_number||"Not provided")+
-   "\nRoom: "+(member.room_number||"Not provided")+
-   "\nApproval Status: "+member.status.toUpperCase();
-
-  details.style.whiteSpace="pre-line";
-  card.appendChild(details);
-
-  box.appendChild(card);
- }
+  box.innerHTML = "";
+  for(const member of rows){
+    const card = document.createElement("div");
+    card.className = "regItem";
+    if(member.photo_url){
+      const {data:signed,error:signedError} = await db.storage
+        .from("member-photos")
+        .createSignedUrl(member.photo_url,3600);
+      if(!signedError && signed && signed.signedUrl){
+        const img = document.createElement("img");
+        img.src = signed.signedUrl;
+        img.alt = "Member Photo";
+        img.className = "photo";
+        card.appendChild(img);
+      }
+    }
+    const name = document.createElement("h3");
+    name.textContent = member.full_name || "Name not available";
+    const details = document.createElement("p");
+    details.className = "muted";
+    details.textContent =
+      "Gmail: " + (member.email || "Not available") +
+      "\nMobile: " + (member.mobile_number || "Not provided") +
+      "\nRoom: " + (member.room_number || "Not provided") +
+      "\nApproval Status: " + String(member.status || "").toUpperCase();
+    details.style.whiteSpace = "pre-line";
+    card.append(name,details);
+    box.appendChild(card);
+  }
 }
-
- // LOAD DASHBOARD
-async function loadDashboard() {
-  const { data: settings, error } = await db
-    .from("app_settings")
+ // LOAD DASHBOARD SETTINGS AND BOTH SESSIONS
+async function loadDashboard(){
+  const {data:settings,error} = await db.from("app_settings")
     .select("*")
-    .eq("id", 1)
+    .eq("id",1)
     .single();
-
   const info = document.getElementById("settingsInfo");
 
-  if (error) {
+  if(error){
     info.textContent = "Settings error: " + error.message;
     return;
   }
 
-  const { count: memberCount, error: memberError } = await db
-    .from("members")
-    .select("*", { count: "exact", head: true })
-    .eq("active", true);
+  const {count:memberCount,error:memberError} = await db.from("members")
+    .select("*",{count:"exact",head:true})
+    .eq("active",true);
 
-  if (memberError) {
+  if(memberError){
     info.textContent = "Member count error: " + memberError.message;
     return;
   }
 
-  const morningMinutes =
-    Number(settings.morning_total_minutes);
-
-  const eveningMinutes =
-    Number(settings.evening_total_minutes);
-
-  const morningDuration =
-    memberCount > 0 && morningMinutes % memberCount === 0
-      ? morningMinutes / memberCount
-      : "Not equally divisible";
-
-  const eveningDuration =
-    memberCount > 0 && eveningMinutes % memberCount === 0
-      ? eveningMinutes / memberCount
-      : "Not equally divisible";
+  const morningMinutes = Number(settings.morning_total_minutes);
+  const eveningMinutes = Number(settings.evening_total_minutes);
+  const morningDuration = memberCount > 0 && morningMinutes % memberCount === 0
+    ? morningMinutes/memberCount : "Not equally divisible";
+  const eveningDuration = memberCount > 0 && eveningMinutes % memberCount === 0
+    ? eveningMinutes/memberCount : "Not equally divisible";
 
   info.innerHTML = `
     <b>Active Members:</b> ${memberCount}<br><br>
-
     <b>Morning Session</b><br>
     Start: ${settings.morning_start}<br>
     End: ${settings.morning_end}<br>
     Total: ${morningMinutes} minutes<br>
     Each Member: ${morningDuration} minutes<br><br>
-
     <b>Evening Session</b><br>
     Start: ${settings.evening_start}<br>
     End: ${settings.evening_end}<br>
@@ -1192,165 +1006,146 @@ async function loadDashboard() {
   `;
 
   await Promise.all([
-    loadSession("morning", "morningSchedule"),
-    loadSession("evening", "eveningSchedule")
+    loadSession("morning","morningSchedule"),
+    loadSession("evening","eveningSchedule")
   ]);
 }
+
 // LOAD SESSION
 async function loadSession(session,elementId){
- const box=document.getElementById(elementId);
- box.textContent="Loading...";
- const today=getLocalDateISO();
+  const box = document.getElementById(elementId);
+  box.textContent = "Loading...";
+  const today = getLocalDateISO();
 
- const {data:draws,error}=await db.from("draws")
-  .select("id,session_type,draw_date,created_at")
-  .eq("draw_date",today)
-  .eq("session_type",session)
-  .order("created_at",{ascending:false})
-  .limit(1);
-
- if(error){
-  box.textContent="Draw loading error: "+error.message;
-  return;
- }
-
- if(!draws||draws.length===0){
-  box.textContent="No schedule generated yet.";
-  return;
- }
-
- if(draws[0].session_type!==session){
-  box.textContent="Session mismatch.";
-  return;
- }
-
- const {data:slots,error:slotError}=await db.from("draw_slots")
-  .select("position,start_time,end_time,member_id")
-  .eq("draw_id",draws[0].id)
-  .order("position");
-
- if(slotError){
-  box.textContent=slotError.message;
-  return;
- }
-
- if(!slots||slots.length===0){
-  box.textContent="No slots found.";
-  return;
- }
-
- const memberIds=[...new Set(slots.map(s=>s.member_id).filter(Boolean))];
-
- const {data:members,error:memberError}=await db.from("members")
-  .select("id,name")
-  .in("id",memberIds);
-
- if(memberError){
-  box.textContent="Member loading error: "+memberError.message;
-  return;
- }
-
- const memberMap={};
- (members||[]).forEach(m=>memberMap[m.id]=m.name);
-
- box.innerHTML="";
-
- slots.forEach(slot=>{
-  const item=document.createElement("div");
-  item.className="slot";
-
-  const title=document.createElement("strong");
-  title.textContent="Slot "+slot.position;
-
-  const details=document.createElement("div");
-  details.textContent=
-   (memberMap[slot.member_id]||"Member not found")+
-   " | "+slot.start_time+" - "+slot.end_time;
-
-  item.appendChild(title);
-  item.appendChild(details);
-  box.appendChild(item);
- });
-}
-
-// LOTTERY
-async function generateLottery(session){
- if(!currentIsAdmin)return;
-
- const message=document.getElementById("adminMessage");
- const morningButton=document.getElementById("morningGenerateButton");
- const eveningButton=document.getElementById("eveningGenerateButton");
- const button=session==="morning"?morningButton:eveningButton;
-
- message.textContent="Generating "+session+" lottery...";
- button.disabled=true;
-
- try{
-  const {error}=await db.rpc("generate_lottery",{
-   p_session:session,
-   p_draw_date:getLocalDateISO()
-  });
+  const {data:draws,error} = await db.from("draws")
+    .select("id,session_type,draw_date,created_at")
+    .eq("draw_date",today)
+    .eq("session_type",session)
+    .order("created_at",{ascending:false})
+    .limit(1);
 
   if(error){
-   message.textContent="Error: "+error.message;
-   return;
+    box.textContent = "Draw loading error: " + error.message;
+    return;
+  }
+  if(!draws || draws.length === 0){
+    box.textContent = "No schedule generated yet.";
+    return;
+  }
+  if(draws[0].session_type !== session){
+    box.textContent = "Session mismatch.";
+    return;
   }
 
-  message.textContent=session+" lottery generated successfully!";
-  await loadSession(session,session+"Schedule");
+  const {data:slots,error:slotError} = await db.from("draw_slots")
+    .select("position,start_time,end_time,member_id")
+    .eq("draw_id",draws[0].id)
+    .order("position");
 
- }catch(err){
-  message.textContent="Error: "+err.message;
- }finally{
-  button.disabled=false;
- }
+  if(slotError){
+    box.textContent = slotError.message;
+    return;
+  }
+  if(!slots || slots.length === 0){
+    box.textContent = "No slots found.";
+    return;
+  }
+
+  const memberIds = [...new Set(slots.map(s=>s.member_id).filter(Boolean))];
+  const {data:members,error:memberError} = await db.from("members")
+    .select("id,name")
+    .in("id",memberIds);
+
+  if(memberError){
+    box.textContent = "Member loading error: " + memberError.message;
+    return;
+  }
+
+  const memberMap = {};
+  (members || []).forEach(m=>memberMap[m.id]=m.name);
+  box.innerHTML = "";
+
+  slots.forEach(slot=>{
+    const item = document.createElement("div");
+    item.className = "slot";
+    const title = document.createElement("strong");
+    title.textContent = "Slot " + slot.position;
+    const details = document.createElement("div");
+    details.textContent =
+      (memberMap[slot.member_id] || "Member not found") +
+      " | " + slot.start_time + " - " + slot.end_time;
+    item.append(title,details);
+    box.appendChild(item);
+  });
+}
+
+// GENERATE LOTTERY
+async function generateLottery(session){
+  if(!currentIsAdmin) return;
+  const message = document.getElementById("adminMessage");
+  const morningButton = document.getElementById("morningGenerateButton");
+  const eveningButton = document.getElementById("eveningGenerateButton");
+  const button = session === "morning" ? morningButton : eveningButton;
+
+  message.textContent = "Generating " + session + " lottery...";
+  button.disabled = true;
+  try{
+    const {error} = await db.rpc("generate_lottery",{
+      p_session:session,
+      p_draw_date:getLocalDateISO()
+    });
+    if(error){
+      message.textContent = "Error: " + error.message;
+      return;
+    }
+    message.textContent = session + " lottery generated successfully!";
+    await loadSession(session,session + "Schedule");
+  }catch(err){
+    message.textContent = "Error: " + err.message;
+  }finally{
+    button.disabled = false;
+  }
 }
 
 // LOGOUT
 async function logout(){
- await db.auth.signOut();
- currentUser=null;
- currentIsAdmin = false;
- hideAll();
- showLogin();
- document.getElementById("loginMessage").textContent = "You have been logged out.";
-}
-
- // CHECK EXISTING LOGIN SESSION
-async function checkLogin(){
-
- if (window.location.hash.includes("type=recovery")) {
+  await db.auth.signOut();
+  currentUser = null;
+  currentIsAdmin = false;
   hideAll();
-  document.getElementById("passwordUpdateBox")
-    .classList.remove("hidden");
-  return;
- }
-
- const {data,error} = await db.auth.getSession();
-
- if(error){
   showLogin();
-  document.getElementById("loginMessage").textContent = error.message;
-  return;
- }
-
- if(data.session && data.session.user){
-  await showDashboard(data.session.user);
- }else{
-  showLogin();
- }
+  document.getElementById("loginMessage").textContent = "You have been logged out.";
 }
- // PASSWORD RECOVERY LISTENER
-db.auth.onAuthStateChange((event, session) => {
-  if (event === "PASSWORD_RECOVERY" && session) {
+
+// CHECK EXISTING SESSION / PASSWORD RECOVERY
+async function checkLogin(){
+  if(window.location.hash.includes("type=recovery")){
     hideAll();
-    document.getElementById("passwordUpdateBox")
-      .classList.remove("hidden");
+    document.getElementById("passwordUpdateBox").classList.remove("hidden");
+    return;
+  }
+
+  const {data,error} = await db.auth.getSession();
+  if(error){
+    showLogin();
+    document.getElementById("loginMessage").textContent = error.message;
+    return;
+  }
+  if(data.session && data.session.user){
+    await showDashboard(data.session.user);
+  }else{
+    showLogin();
+  }
+}
+
+db.auth.onAuthStateChange((event,session)=>{
+  if(event === "PASSWORD_RECOVERY" && session){
+    hideAll();
+    document.getElementById("passwordUpdateBox").classList.remove("hidden");
   }
 });
-// START APPLICATION
-checkLogin();
 
+checkLogin();
 </script>
 </body>
 </html>
