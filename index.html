@@ -146,8 +146,11 @@ hr{border:0;border-top:1px solid #334155;margin:17px 0}
       <input type="file" id="memberPhoto" accept="image/*">
 
   <button type="button"
-onclick="uploadMemberPhoto().catch(error => alert('Upload Error: ' + error.message))">
-  Upload Photo
+onclick="
+document.getElementById('photoMessage').textContent='BUTTON CLICKED';
+uploadMemberPhoto();
+">
+Upload Photo
 </button>
       <p class="status" id="photoMessage"></p>
     </div>
