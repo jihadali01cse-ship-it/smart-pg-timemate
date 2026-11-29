@@ -643,71 +643,75 @@ async function login(){
   }
   await showDashboard(data.user);
 }
-
-// MEMBER PHOTO UPLOAD
- async function uploadMemberPhoto(){
+ // MEMBER PHOTO UPLOAD
+async function uploadMemberPhoto(){
 
   const message = document.getElementById("photoMessage");
+  const fileInput = document.getElementById("memberPhoto");
 
-  if(!message){
-    alert("Photo Message element not found!");
+  if(!message || !fileInput){
+    alert("Photo upload elements not found!");
     return;
   }
-
-  message.textContent = "Upload Function is running...";
 
   if(!currentUser){
     message.textContent = "Please login again.";
-    alert("Current User is missing!");
     return;
   }
 
-  message.textContent = "Login detected. Checking photo...";
-  if(!currentUser){
-    document.getElementById("photoMessage").textContent = "Please login again.";
-    return;
-  }
-  const fileInput = document.getElementById("memberPhoto");
   const file = fileInput.files[0];
-  const message = document.getElementById("photoMessage");
 
   if(!file){
     message.textContent = "Please choose a photo first.";
     return;
   }
+
   if(!file.type.startsWith("image/")){
     message.textContent = "Please select an image file.";
     return;
   }
+
   if(file.size > 5 * 1024 * 1024){
     message.textContent = "Photo must be smaller than 5 MB.";
     return;
   }
 
   message.textContent = "Uploading photo...";
-  const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
-  const filePath = currentUser.id + "/" + Date.now() + "_" + safeName;
 
-  const {error:uploadError} = await db.storage.from("member-photos")
-    .upload(filePath,file,{upsert:true,contentType:file.type});
+  try {
+    const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
+    const filePath = currentUser.id + "/" + Date.now() + "_" + safeName;
 
-  if(uploadError){
-    message.textContent = "Upload error: " + uploadError.message;
-    return;
+    const {error:uploadError} = await db.storage
+      .from("member-photos")
+      .upload(filePath,file,{
+        upsert:true,
+        contentType:file.type
+      });
+
+    if(uploadError){
+      message.textContent = "Upload error: " + uploadError.message;
+      return;
+    }
+
+    const {error:updateError} = await db
+      .from("member_registrations")
+      .update({photo_url:filePath})
+      .eq("user_id",currentUser.id);
+
+    if(updateError){
+      message.textContent = "Profile update error: " + updateError.message;
+      return;
+    }
+
+    message.textContent = "Profile photo uploaded successfully!";
+    fileInput.value = "";
+
+    await showDashboard(currentUser);
+
+  } catch(error) {
+    message.textContent = "Error: " + error.message;
   }
-
-  const {error:updateError} = await db.from("member_registrations")
-    .update({photo_url:filePath})
-    .eq("user_id",currentUser.id);
-
-  if(updateError){
-    message.textContent = "Photo uploaded, but profile update failed: " + updateError.message;
-    return;
-  }
-
-  message.textContent = "Profile photo uploaded successfully!";
-  fileInput.value = "";
-  await showDashboard(currentUser);
 }
 
  // DASHBOARD / ROLE CHECK
