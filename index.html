@@ -646,6 +646,7 @@ async function login(){
 
 // MEMBER PHOTO UPLOAD
 async function uploadMemberPhoto(){
+ alert("Upload Function Started!");
   if(!currentUser){
     document.getElementById("photoMessage").textContent = "Please login again.";
     return;
