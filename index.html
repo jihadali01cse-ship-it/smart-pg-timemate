@@ -145,12 +145,9 @@ hr{border:0;border-top:1px solid #334155;margin:17px 0}
 
       <input type="file" id="memberPhoto" accept="image/*">
 
-  <button type="button"
-onclick="
-document.getElementById('photoMessage').textContent='Upload button clicked!';
-uploadMemberPhoto();
-">
-Upload Photo
+ <button type="button"
+onclick="alert(typeof uploadMemberPhoto)">
+  Upload Photo
 </button>
 
       <p class="status" id="photoMessage"></p>
