@@ -86,14 +86,6 @@ hr{border:0;border-top:1px solid #334155;margin:17px 0}
 <div class="card hidden" id="pendingBox">
 <h2>Registration Status</h2>
 <p id="pendingMessage" class="status"></p>
-<div id="photoUploadArea" class="hidden">
-<hr>
-<h3>Upload Profile Photo</h3>
-<p class="muted">Choose your profile photo. It will be visible to the Admin.</p>
-<input type="file" id="memberPhoto" accept="image/*">
-<button onclick="uploadMemberPhoto()">Upload Photo</button>
-<p class="status" id="photoMessage"></p>
-</div>
 <button class="danger" onclick="logout()">Logout</button>
 </div>
 
@@ -145,12 +137,8 @@ hr{border:0;border-top:1px solid #334155;margin:17px 0}
 
       <input type="file" id="memberPhoto" accept="image/*">
 
-  <button type="button"
-onclick="
-document.getElementById('photoMessage').textContent='BUTTON CLICKED';
-uploadMemberPhoto();
-">
-Upload Photo
+  <button type="button" onclick="uploadMemberPhoto()">
+  Upload Photo
 </button>
       <p class="status" id="photoMessage"></p>
     </div>
