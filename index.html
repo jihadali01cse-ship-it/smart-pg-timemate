@@ -1,9 +1,13 @@
- <!DOCTYPE html>
+  <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Smart PG TimeMate</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0b1220">
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-messaging-compat.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
@@ -24,6 +28,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .danger{background:#dc2626}
 .success{background:#15803d}
 .hidden{display:none!important}
+#dashboard.message-view > *:not(#memberMessagesPage){display:none!important}
 .status{color:#93c5fd;margin-top:12px;overflow-wrap:anywhere;line-height:1.6}
 .schedule{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:15px;margin-top:15px}
 .slot{background:#0f1b2e;border:1px solid #334155;border-radius:10px;padding:14px;margin:9px 0;line-height:1.8}
@@ -34,6 +39,43 @@ button:disabled{opacity:.5;cursor:not-allowed}
 footer{text-align:center;color:#64748b;padding:20px}
 label{display:block;color:#cbd5e1;margin-top:9px;font-size:14px}
 hr{border:0;border-top:1px solid #334155;margin:17px 0}
+
+/* Updated responsive glass dashboard */
+:root{--page:#0b1220;--panel:rgba(23,35,56,.82);--panel-border:rgba(148,163,184,.22);--field:#0f1b2e;--text:#f8fafc;--muted:#94a3b8;--accent:#60a5fa}
+body{background:var(--page);color:var(--text);transition:background .2s,color .2s}
+.card{background:var(--panel);border:1px solid var(--panel-border);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 12px 34px rgba(0,0,0,.16)}
+.admin-member-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-top:14px}
+.member-tile{background:linear-gradient(145deg,rgba(96,165,250,.15),rgba(148,163,184,.06));border:1px solid var(--panel-border);border-radius:16px;padding:16px;text-align:center;cursor:pointer;transition:transform .18s,border-color .18s;min-width:0}
+.member-tile:hover{transform:translateY(-3px);border-color:var(--accent)}
+.member-tile .photo{width:76px;height:76px;margin:0 auto 9px;display:block}
+.member-tile h3{margin:5px 0;overflow-wrap:anywhere}
+.member-tile p{font-size:13px;color:var(--muted)}
+.time-session-grid,.settings-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.time-session{background:rgba(96,165,250,.07);border:1px solid var(--panel-border);border-radius:14px;padding:14px;min-width:0}
+.time-session h3{margin:0 0 8px}
+.time-session input,.time-session select{margin:5px 0 9px}
+.time-save-row{text-align:center;margin-top:12px}
+.settings-box{border:1px solid var(--panel-border);border-radius:13px;padding:14px;background:rgba(96,165,250,.06);overflow-wrap:anywhere}
+#memberDetailModal{position:fixed;inset:0;z-index:9999;background:rgba(2,6,23,.78);display:flex;align-items:center;justify-content:center;padding:16px}
+#memberDetailModal.hidden{display:none!important}
+.member-detail-panel{width:min(680px,100%);max-height:90vh;overflow:auto;background:var(--panel);color:var(--text);border:1px solid var(--panel-border);border-radius:22px;padding:22px;backdrop-filter:blur(20px);box-shadow:0 25px 70px rgba(0,0,0,.4)}
+.member-detail-panel .photo{display:block;margin:0 auto 12px}
+body.light-mode{--page:#f1f5f9;--panel:rgba(255,255,255,.92);--panel-border:rgba(100,116,139,.24);--field:#fff;--text:#172033;--muted:#64748b;--accent:#2563eb;background:var(--page);color:var(--text)}
+body.light-mode .brand h1{color:#2563eb}
+body.light-mode .card,body.light-mode .regItem{background:var(--panel);color:var(--text);border-color:var(--panel-border);box-shadow:0 8px 26px rgba(15,23,42,.07)}
+body.light-mode input,body.light-mode select,body.light-mode textarea{background:var(--field);color:var(--text);border-color:#cbd5e1}
+body.light-mode label,body.light-mode h2,body.light-mode h3,body.light-mode p,body.light-mode strong{color:var(--text)}
+body.light-mode .muted,body.light-mode .brand p{color:var(--muted)}
+body.light-mode .slot,body.light-mode .time-session,body.light-mode .settings-box,body.light-mode .member-tile{background:rgba(219,234,254,.55);color:#172033;border-color:#cbd5e1}
+body.light-mode hr{border-color:#cbd5e1}
+@media(max-width:620px){.time-session-grid,.settings-grid{grid-template-columns:1fr 1fr;gap:8px}.time-session{padding:9px}.time-session input,.time-session select{padding:9px;font-size:13px}.time-session h3{font-size:15px}.member-detail-panel{padding:16px}}
+@media(max-width:390px){.time-session-grid,.settings-grid{grid-template-columns:1fr}}
+
+.bathroom-live{border:1px solid rgba(34,197,94,.35);background:rgba(34,197,94,.07);border-radius:16px;padding:16px;margin-bottom:18px}
+.bathroom-actions{display:flex;gap:10px;flex-wrap:wrap}.bathroom-actions button{flex:1;min-width:130px}
+.bathroom-status-item{padding:12px;border:1px solid var(--panel-border);border-radius:12px;margin:8px 0;background:rgba(148,163,184,.06)}
+.bathroom-status-item small{color:var(--muted)}
+
 </style>
 </head>
 <body>
@@ -100,7 +142,7 @@ hr{border:0;border-top:1px solid #334155;margin:17px 0}
 <button onclick="updateNewPassword()">Update Password</button>
 <p class="status" id="passwordUpdateMessage"></p>
 </div>
-        
+
  <!-- DASHBOARD -->
 <div id="dashboard" class="hidden">
 
@@ -129,6 +171,8 @@ hr{border:0;border-top:1px solid #334155;margin:17px 0}
       <span id="memberProfileEmail">-</span>
     </p>
 
+    <button type="button" class="secondary" onclick="openMemberMessages()" style="width:100%;margin-top:18px;">Messages &amp; Contact Admin</button>
+
     <!-- PROFILE PHOTO UPLOAD -->
     <div id="photoUploadArea" style="margin-top:20px;">
       <hr>
@@ -146,15 +190,51 @@ hr{border:0;border-top:1px solid #334155;margin:17px 0}
 
   <!-- DASHBOARD HEADER -->
   <div class="card">
-    <h2>Dashboard</h2>
-    <p id="welcome" class="muted"></p>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+      <h2 style="margin:0;">Dashboard</h2>
+      <button type="button" class="secondary" id="themeToggle" onclick="toggleTheme()">☀️ Light Mode</button>
+    </div>
+    <p id="welcome" class="muted" style="margin-top:12px;"></p>
     <p id="role" class="status"></p>
     <button class="danger" onclick="logout()">Logout</button>
   </div>
 
-  <!-- MEMBER CONTACT -->
-  <div class="card hidden" id="memberContactCard">
-    <h2>Contact Admin</h2>
+  <!-- LIVE BATHROOM STATUS + PUSH NOTIFICATIONS -->
+  <div class="card bathroom-live" id="bathroomLiveCard">
+    <h2>Live Bathroom Status</h2>
+    <p class="muted">Everyone can see whether the bathroom is available or occupied.</p>
+    <div id="bathroomCurrentStatus" class="bathroom-status-item" aria-live="polite">Loading bathroom status...</div>
+    <div id="memberBathroomActions" class="bathroom-actions">
+      <button id="bathroomGoingButton" class="success" onclick="startBathroomUse()">I'm Going</button>
+      <button id="bathroomDoneButton" class="secondary" onclick="finishBathroomUse()" disabled>I'm Done</button>
+    </div>
+    <p id="bathroomConnectionStatus" class="muted" style="margin-top:9px;">Connecting to live updates...</p>
+    <div id="adminBathroomControls" class="hidden" style="margin-top:14px;">
+      <hr>
+      <h3>Admin Attendance Control</h3>
+      <p class="muted">Admin can record bathroom entry for any active member.</p>
+      <select id="bathroomMemberSelect">
+        <option value="">Select member</option>
+      </select>
+      <div class="bathroom-actions">
+        <button class="success" onclick="adminStartBathroomUse()">Mark Entry</button>
+        <button class="secondary" onclick="adminFinishBathroomUse()">Mark Exit</button>
+      </div>
+    </div>
+    <hr>
+    <h3>Today's Bathroom History</h3>
+    <div id="bathroomHistory" class="muted">Loading today's history...</div>
+    <hr>
+    <h3>Phone Notifications</h3>
+    <p class="muted">Enable notifications once on this device to receive bathroom updates.</p>
+    <button class="secondary" onclick="enablePushNotifications()">Enable Notifications</button>
+    <p id="pushStatus" class="status" aria-live="polite"></p>
+  </div>
+
+  <!-- MEMBER MESSAGES PAGE -->
+  <div class="card hidden" id="memberMessagesPage">
+    <button type="button" class="secondary" onclick="closeMemberMessages()">← Back to Profile</button>
+    <h2 style="margin-top:16px;">Messages &amp; Contact Admin</h2>
     <p class="muted">Send a message or complaint to Admin.</p>
     <hr>
 
@@ -186,17 +266,7 @@ hr{border:0;border-top:1px solid #334155;margin:17px 0}
     <p class="muted">Manage your PG schedule and members.</p>
     <hr>
 
-    <!-- ADMIN MESSAGE INBOX -->
-    <div class="card" id="adminMessageInbox">
-      <h2>Member Messages</h2>
-      <p class="muted">View messages and reply to members.</p>
-      <hr>
-      <div id="adminContactMessages">
-        <p class="muted">Loading messages...</p>
-      </div>
-    </div>
-
-    <!-- ADD MEMBER -->
+    <!-- 1. ADD MEMBER -->
     <h3>Add New Member</h3>
     <input type="text" id="newMemberName"
       placeholder="Enter Member Name">
@@ -207,15 +277,45 @@ hr{border:0;border-top:1px solid #334155;margin:17px 0}
     <button onclick="addNewMember()">Add Member</button>
     <p id="addMemberMessage" class="status"></p>
 
+
     <hr>
 
-    <!-- TIME MANAGEMENT -->
+    <!-- 2. REGISTRATION REQUESTS -->
+    <h3>Member Registration Requests</h3>
+    <p class="muted">
+      Approve or reject verified member registrations.
+    </p>
+
+    <button class="secondary" onclick="loadRegistrations()">
+      Refresh Requests
+    </button>
+
+    <div id="registrationList" class="muted">Loading...</div>
+
+    <hr style="margin:20px 0;">
+
+    <!-- 3. APPROVED MEMBERS: click a profile to see its details and messages -->
+    <h3>Approved Members</h3>
+
+    <button onclick="loadApprovedMembers()">
+      Refresh Approved Members
+    </button>
+
+    <div id="approvedMembersList" class="admin-member-grid">
+      Loading approved members...
+    </div>
+
+    <hr>
+
+    <!-- 4. TIME MANAGEMENT -->
     <div class="card" id="timeManagementSettings">
       <h2>Time Management Settings</h2>
       <p class="muted">Manage session timing and scheduling.</p>
       <hr>
 
-      <h3>Morning Session</h3>
+      <div class="time-session-grid">
+      <section class="time-session">
+      <h3>☀️ Morning</h3>
 
       <label>Start Time</label>
       <input type="time" id="morningStartTime" value="06:00">
@@ -234,9 +334,9 @@ hr{border:0;border-top:1px solid #334155;margin:17px 0}
         <option value="manual">Manual Mode</option>
       </select>
 
-      <hr>
-
-      <h3>Evening Session</h3>
+      </section>
+      <section class="time-session">
+      <h3>🌙 Evening</h3>
 
       <label>Start Time</label>
       <input type="time" id="eveningStartTime" value="18:00">
@@ -255,14 +355,15 @@ hr{border:0;border-top:1px solid #334155;margin:17px 0}
         <option value="manual">Manual Mode</option>
       </select>
 
-      <button onclick="saveTimeManagementSettings()">
-        Save Time Settings
-      </button>
-
+      </section>
+      </div>
+      <div class="time-save-row">
+      <button onclick="saveTimeManagementSettings()">Save Time Settings</button>
+      </div>
       <p id="timeSettingsMessage" class="status"></p>
     </div>
 
-    <!-- LOTTERY BUTTONS -->
+    <!-- 5. GENERATE LOTTERY -->
     <button id="morningGenerateButton"
       onclick="generateLottery('morning')">
       Generate Morning Lottery
@@ -277,39 +378,42 @@ hr{border:0;border-top:1px solid #334155;margin:17px 0}
 
     <hr>
 
-    <!-- REGISTRATION REQUESTS -->
-    <h3>Member Registration Requests</h3>
-    <p class="muted">
-      Approve or reject verified member registrations.
-    </p>
 
-    <button class="secondary" onclick="loadRegistrations()">
-      Refresh Requests
-    </button>
-
-    <div id="registrationList" class="muted">Loading...</div>
-
-    <hr style="margin:20px 0;">
-
-    <!-- APPROVED MEMBERS -->
-    <h3>Approved Members</h3>
-
-    <button onclick="loadApprovedMembers()">
-      Refresh Approved Members
-    </button>
-
-    <div id="approvedMembersList" style="margin-top:15px;">
-      Loading approved members...
-    </div>
   </div>
 
-  <!-- PG SETTINGS -->
-  <div class="card">
-    <h2>PG Settings</h2>
+  <!-- 6. PG CONFIGURATION CENTER + PG PROFILE -->
+  <div class="card" id="pgConfigurationCenter">
+    <h2>PG Configuration Center</h2>
+    <section class="pg-profile-card" style="margin:14px 0 20px;padding:18px;border:1px solid var(--panel-border,rgba(148,163,184,.25));border-radius:18px;background:var(--panel,rgba(23,35,56,.82));">
+      <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;">
+        <img id="pgProfilePhoto" src="" alt="PG Cover Photo" style="width:124px;height:104px;object-fit:cover;border-radius:14px;background:#263750;border:1px solid #64748b;" onerror="this.style.display='none'">
+        <div style="flex:1;min-width:180px;">
+          <h3 id="pgProfileName" style="margin:0 0 7px;">Your PG Name</h3>
+          <p id="pgProfileAddress" class="muted">PG address will appear here.</p>
+          <p id="pgProfileContact" class="muted" style="margin-top:5px;">Contact number will appear here.</p>
+          <p id="pgProfileResidents" class="muted" style="margin-top:5px;">Active Residents: Loading...</p>
+        </div>
+      </div>
+      <div id="pgProfileAdminEditor" class="hidden" style="margin-top:18px;padding-top:15px;border-top:1px solid var(--panel-border,rgba(148,163,184,.25));">
+        <h3>Edit PG Profile</h3>
+        <label for="pgNameInput">PG Name</label>
+        <input id="pgNameInput" type="text" maxlength="100" placeholder="Enter PG name">
+        <label for="pgAddressInput">PG Address</label>
+        <textarea id="pgAddressInput" rows="2" maxlength="500" placeholder="Enter complete PG address"></textarea>
+        <label for="pgContactInput">Contact Number</label>
+        <input id="pgContactInput" type="tel" maxlength="30" placeholder="Enter contact number">
+        <label for="pgPhotoInput">PG Cover Photo</label>
+        <input id="pgPhotoInput" type="file" accept="image/*">
+        <p class="muted">Choose a clear photo of your PG. JPG, PNG or WEBP image is recommended.</p>
+        <button type="button" onclick="savePGProfile()">Save / Update PG Profile</button>
+        <p id="pgProfileStatus" class="status" aria-live="polite"></p>
+      </div>
+    </section>
+    <h3>PG Schedule Settings</h3>
     <p id="settingsInfo" class="muted">Loading settings...</p>
   </div>
 
-  <!-- TODAY'S SCHEDULE -->
+  <!-- 7. TODAY'S SCHEDULE -->
   <div class="card">
     <h2>Today's Schedule</h2>
 
@@ -336,6 +440,13 @@ hr{border:0;border-top:1px solid #334155;margin:17px 0}
 
 </div>
 
+<!-- ADMIN MEMBER DETAIL MODAL -->
+<div id="memberDetailModal" class="hidden" onclick="if(event.target===this)closeMemberDetails()">
+  <div class="member-detail-panel">
+    <button type="button" class="secondary" onclick="closeMemberDetails()">← Back to Members</button>
+    <div id="memberDetailContent" style="margin-top:16px;">Loading member details...</div>
+  </div>
+</div>
 <footer>© 2026 Smart PG TimeMate</footer>
 </div>
 <script>
@@ -344,8 +455,42 @@ const SUPABASE_URL = "https://mxiouxwmerpnjxyrmzoo.supabase.co";
 const SUPABASE_KEY = "sb_publishable_r_lJ-CUj3ZRMcoiwRRIwMA_uJwjucYL";
 const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
+// Firebase Web Push configuration: fill these values from Firebase Console > Project settings.
+// Do not put Firebase service-account private keys in this file.
+const FIREBASE_CONFIG = {
+  apiKey: "PASTE_FIREBASE_API_KEY",
+  authDomain: "PASTE_PROJECT_ID.firebaseapp.com",
+  projectId: "PASTE_PROJECT_ID",
+  messagingSenderId: "PASTE_SENDER_ID",
+  appId: "PASTE_APP_ID"
+};
+const FIREBASE_VAPID_KEY = "PASTE_FIREBASE_WEB_PUSH_CERTIFICATE_KEY";
+let firebaseMessaging = null;
+let bathroomRealtimeChannel = null;
+let currentBathroomSession = null;
+let currentMemberRecord = null;
+
+
 let currentUser = null;
 let currentIsAdmin = false;
+let cachedPGMembers = [];
+
+// LIGHT / DARK THEME
+function applyTheme(mode){
+  document.body.classList.toggle("light-mode",mode==="light");
+  const button=document.getElementById("themeToggle");
+  if(button) button.textContent=mode==="light" ? "🌙 Dark Mode" : "☀️ Light Mode";
+  try{localStorage.setItem("spg-theme",mode);}catch(e){}
+}
+function toggleTheme(){
+  const next=document.body.classList.contains("light-mode") ? "dark" : "light";
+  applyTheme(next);
+}
+(function initTheme(){
+  let mode="dark";
+  try{mode=localStorage.getItem("spg-theme")||"dark";}catch(e){}
+  applyTheme(mode);
+})();
 
 function getLocalDateISO(){
   const now = new Date();
@@ -353,7 +498,7 @@ function getLocalDateISO(){
 }
 
 function hideAll(){
-  ["loginBox","registerBox","pendingBox","dashboard","adminPanel","passwordUpdateBox"].forEach(id=>{
+  ["loginBox","registerBox","pendingBox","dashboard","adminPanel","passwordUpdateBox","memberMessagesPage"].forEach(id=>{
     const el = document.getElementById(id);
     if(el) el.classList.add("hidden");
   });
@@ -462,6 +607,20 @@ async function updateNewPassword(){
   window.location.hash = "";
   showLogin();
   document.getElementById("loginMessage").textContent = "Password changed successfully. Please login.";
+}
+
+// OPEN/CLOSE THE MEMBER MESSAGES PAGE
+function openMemberMessages(){
+  if(currentIsAdmin) return;
+  const dashboard = document.getElementById("dashboard");
+  dashboard.classList.add("message-view");
+  document.getElementById("memberMessagesPage").classList.remove("hidden");
+  loadMyContactMessages();
+}
+
+function closeMemberMessages(){
+  document.getElementById("memberMessagesPage").classList.add("hidden");
+  document.getElementById("dashboard").classList.remove("message-view");
 }
 
 // SEND MEMBER CONTACT MESSAGE
@@ -593,7 +752,7 @@ async function loadAdminContactMessages(){
   });
 }
  // ADMIN REPLY
-async function replyToContactMessage(messageId,replyText){
+async function replyToContactMessage(messageId,replyText,memberId){
   if(!currentIsAdmin) return;
   const reply = replyText.trim();
   if(!reply){
@@ -613,7 +772,159 @@ async function replyToContactMessage(messageId,replyText){
     return;
   }
   alert("Reply sent successfully!");
-  await loadAdminContactMessages();
+  if(memberId) await openMemberDetails(memberId);
+}
+
+// ---------------- LIVE BATHROOM + PUSH NOTIFICATIONS ----------------
+function firebaseConfigured(){
+  return window.firebase && FIREBASE_CONFIG.apiKey !== "PASTE_FIREBASE_API_KEY" &&
+    FIREBASE_CONFIG.projectId !== "PASTE_PROJECT_ID" && FIREBASE_VAPID_KEY !== "PASTE_FIREBASE_WEB_PUSH_CERTIFICATE_KEY";
+}
+
+async function setupBathroomFeatures(){
+  if(!currentUser) return;
+  document.getElementById("adminBathroomControls").classList.toggle("hidden",!currentIsAdmin);
+  document.getElementById("memberBathroomActions").classList.toggle("hidden",currentIsAdmin);
+  await loadCurrentMemberForBathroom();
+  await refreshBathroomStatus();
+  await loadBathroomHistory();
+  if(bathroomRealtimeChannel) await db.removeChannel(bathroomRealtimeChannel);
+  bathroomRealtimeChannel=db.channel("bathroom-live-status")
+    .on("postgres_changes",{event:"*",schema:"public",table:"bathroom_sessions"},async()=>{
+      await refreshBathroomStatus(); await loadBathroomHistory();
+    }).subscribe((state)=>{
+      document.getElementById("bathroomConnectionStatus").textContent=state==="SUBSCRIBED"?"● Live updates connected":"Reconnecting...";
+    });
+  await loadBathroomAdminMembers();
+  handlePendingBathroomAction();
+}
+
+async function loadCurrentMemberForBathroom(){
+  currentMemberRecord=null;
+  if(currentIsAdmin) return;
+  const {data,error}=await db.from("members").select("id,name,room_number,member_number,user_id,active").eq("user_id",currentUser.id).maybeSingle();
+  if(!error && data) currentMemberRecord=data;
+}
+
+function localTimeLabel(value){
+  if(!value) return "";
+  return new Date(value).toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"});
+}
+
+async function refreshBathroomStatus(){
+  const box=document.getElementById("bathroomCurrentStatus");
+  const {data,error}=await db.from("bathroom_sessions").select("id,member_id,member_name,room_number,started_at,status,user_id").eq("status","using").order("started_at",{ascending:false}).limit(1);
+  if(error){box.textContent="Bathroom status setup pending: "+error.message;return;}
+  currentBathroomSession=data&&data[0]?data[0]:null;
+  const going=document.getElementById("bathroomGoingButton");
+  const done=document.getElementById("bathroomDoneButton");
+  if(currentBathroomSession){
+    box.innerHTML="";
+    const title=document.createElement("strong");title.textContent="Bathroom is currently occupied";
+    const who=document.createElement("p");who.textContent=currentBathroomSession.member_name+" · Room "+(currentBathroomSession.room_number||"—");
+    const when=document.createElement("small");when.textContent="Entered at "+localTimeLabel(currentBathroomSession.started_at);
+    box.append(title,who,when);
+    const isMine=currentBathroomSession.user_id===currentUser?.id;
+    going.disabled=true;done.disabled=!(isMine||currentIsAdmin);
+  }else{
+    box.textContent="Bathroom is currently available.";
+    going.disabled=false;done.disabled=true;
+  }
+}
+
+async function callBathroomRPC(name,args){
+  const {data,error}=await db.rpc(name,args);
+  if(error){alert("Bathroom update failed: "+error.message+". Please run sql/bathroom_push_setup.sql in Supabase.");return null;}
+  return data;
+}
+
+async function startBathroomUse(memberIdOverride){
+  if(!currentUser)return;
+  let memberId=memberIdOverride||(currentMemberRecord&&currentMemberRecord.id);
+  if(currentIsAdmin&&!memberId){alert("Admin: select a member first in Admin Attendance Control.");return;}
+  if(!memberId){alert("Your PG member account is not linked. Please contact Admin.");return;}
+  const result=await callBathroomRPC("bathroom_start",{p_member_id:memberId});
+  if(!result)return;
+  await refreshBathroomStatus();await loadBathroomHistory();
+  await sendBathroomPush("entered",result);
+}
+
+async function finishBathroomUse(sessionIdOverride){
+  if(!currentUser)return;
+  const sessionId=sessionIdOverride||(currentBathroomSession&&currentBathroomSession.id);
+  if(!sessionId){alert("No active bathroom session found.");return;}
+  const result=await callBathroomRPC("bathroom_finish",{p_session_id:sessionId});
+  if(!result)return;
+  await refreshBathroomStatus();await loadBathroomHistory();
+  await sendBathroomPush("exited",result);
+}
+
+async function loadBathroomAdminMembers(){
+  if(!currentIsAdmin)return;
+  const select=document.getElementById("bathroomMemberSelect");
+  const {data,error}=await db.from("members").select("id,name,room_number,member_number").eq("active",true).order("member_number");
+  if(error){select.innerHTML="<option value=''>Could not load members</option>";return;}
+  select.innerHTML="<option value=''>Select member</option>";
+  (data||[]).forEach(m=>{const o=document.createElement("option");o.value=m.id;o.textContent="Member "+(m.member_number??"-")+" · "+m.name+" · Room "+(m.room_number||"-");select.appendChild(o);});
+}
+async function adminStartBathroomUse(){const id=document.getElementById("bathroomMemberSelect").value;if(!id){alert("Select a member.");return;}await startBathroomUse(id);}
+async function adminFinishBathroomUse(){if(!currentBathroomSession){alert("Bathroom is not currently occupied.");return;}await finishBathroomUse(currentBathroomSession.id);}
+
+async function loadBathroomHistory(){
+  const box=document.getElementById("bathroomHistory");
+  const start=new Date();start.setHours(0,0,0,0);
+  const {data,error}=await db.from("bathroom_sessions").select("member_name,room_number,started_at,ended_at,status").gte("started_at",start.toISOString()).order("started_at",{ascending:false}).limit(30);
+  if(error){box.textContent="History setup pending: "+error.message;return;}
+  box.innerHTML="";
+  if(!data||!data.length){box.textContent="No bathroom activity recorded today.";return;}
+  data.forEach(row=>{const item=document.createElement("div");item.className="bathroom-status-item";const name=document.createElement("b");name.textContent=row.member_name+" · Room "+(row.room_number||"—");const times=document.createElement("p");times.textContent="Entry: "+localTimeLabel(row.started_at)+(row.ended_at?" | Exit: "+localTimeLabel(row.ended_at):" | Still using");const state=document.createElement("small");state.textContent=row.status==="using"?"Currently using":"Completed";item.append(name,times,state);box.appendChild(item);});
+}
+
+async function enablePushNotifications(){
+  const status=document.getElementById("pushStatus");
+  if(!currentUser){status.textContent="Please login first.";return;}
+  if(!firebaseConfigured()){status.textContent="Firebase setup is not complete. Follow README_SETUP.md and add Firebase web config + VAPID key first.";return;}
+  if(!("serviceWorker" in navigator)||!("Notification" in window)){status.textContent="This browser does not support web push notifications.";return;}
+  try{
+    const permission=await Notification.requestPermission();
+    if(permission!=="granted"){status.textContent="Notification permission was not granted.";return;}
+    await navigator.serviceWorker.register("/firebase-messaging-sw.js");
+    if(!firebase.apps.length)firebase.initializeApp(FIREBASE_CONFIG);
+    firebaseMessaging=firebase.messaging();
+    const token=await firebaseMessaging.getToken({vapidKey:FIREBASE_VAPID_KEY,serviceWorkerRegistration:await navigator.serviceWorker.ready});
+    if(!token)throw new Error("Firebase did not return a device token.");
+    const {error}=await db.from("push_subscriptions").upsert({user_id:currentUser.id,fcm_token:token,updated_at:new Date().toISOString()},{onConflict:"fcm_token"});
+    if(error)throw error;
+    status.textContent="Notifications enabled on this device.";
+    firebaseMessaging.onMessage(payload=>{const n=payload.notification||{};if(Notification.permission==="granted")new Notification(n.title||"Smart PG TimeMate",{body:n.body||"Bathroom status updated."});});
+  }catch(err){status.textContent="Notification setup error: "+(err.message||String(err));}
+}
+
+async function sendBathroomPush(eventType,session){
+  try{
+    const {data:{session:authSession}}=await db.auth.getSession();
+    if(!authSession)return;
+    const response=await fetch(SUPABASE_URL+"/functions/v1/bathroom-push",{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+authSession.access_token,"apikey":SUPABASE_KEY},body:JSON.stringify({event:eventType,session_id:session})});
+    if(!response.ok){const body=await response.text();console.warn("Push dispatch not ready:",body);}
+  }catch(err){console.warn("Push dispatch error:",err);}
+}
+
+function handlePendingBathroomAction(){
+  const params=new URLSearchParams(location.search);const action=params.get("bathroomAction");
+  if(!action)return;
+  history.replaceState({},document.title,location.pathname);
+  if(action==="going")startBathroomUse();
+  if(action==="done")finishBathroomUse();
+}
+
+if("serviceWorker" in navigator){
+  window.addEventListener("load",()=>navigator.serviceWorker.register("/service-worker.js").catch(err=>console.warn("PWA worker:",err)));
+  navigator.serviceWorker.addEventListener("message",event=>{
+    if(event.data?.type==="BATHROOM_ACTION"){
+      if(event.data.action==="going")startBathroomUse();
+      if(event.data.action==="done")finishBathroomUse();
+    }
+  });
 }
 
 // LOGIN
@@ -685,13 +996,18 @@ async function uploadMemberPhoto(){
       return;
     }
 
-    const {error:updateError} = await db
+    const {data:updatedRows,error:updateError} = await db
       .from("member_registrations")
       .update({photo_url:filePath})
-      .eq("user_id",currentUser.id);
+      .eq("user_id",currentUser.id)
+      .select("id,photo_url");
 
     if(updateError){
       message.textContent = "Profile update error: " + updateError.message;
+      return;
+    }
+    if(!updatedRows || updatedRows.length === 0){
+      message.textContent = "Photo uploaded, but profile record was not updated. Please contact Admin.";
       return;
     }
 
@@ -715,7 +1031,7 @@ async function showDashboard(user){
     "Logged in as: " + user.email;
 
   document.getElementById("memberProfileCard").classList.add("hidden");
-  document.getElementById("memberContactCard").classList.add("hidden");
+  document.getElementById("memberMessagesPage").classList.add("hidden");
   document.getElementById("photoUploadArea").classList.add("hidden");
 
   const {data:profile,error} = await db.from("profiles")
@@ -731,11 +1047,13 @@ async function showDashboard(user){
   }
 
   currentIsAdmin = profile.is_admin === true;
+  await loadPGProfile();
 
   // ADMIN DASHBOARD
   if(currentIsAdmin){
 
     document.getElementById("dashboard").classList.remove("hidden");
+    applyTheme((()=>{try{return localStorage.getItem("spg-theme")||"dark";}catch(e){return "dark";}})());
     document.getElementById("role").textContent =
       "Account Type: Administrator";
 
@@ -744,7 +1062,7 @@ async function showDashboard(user){
     await loadDashboard();
     await loadRegistrations();
     await loadApprovedMembers();
-    await loadAdminContactMessages();
+    await setupBathroomFeatures();
 
     return;
   }
@@ -795,6 +1113,7 @@ async function showDashboard(user){
 
   // APPROVED MEMBER DASHBOARD
   document.getElementById("dashboard").classList.remove("hidden");
+  applyTheme((()=>{try{return localStorage.getItem("spg-theme")||"dark";}catch(e){return "dark";}})());
   document.getElementById("role").textContent =
     "Account Type: Member";
 
@@ -842,11 +1161,12 @@ async function showDashboard(user){
     }
   }
 
-  // MEMBER CONTACT
-  document.getElementById("memberContactCard").classList.remove("hidden");
+  // Member messages are opened only from the profile button.
+  document.getElementById("memberMessagesPage").classList.add("hidden");
 
   await loadDashboard();
   await loadMyContactMessages();
+  await setupBathroomFeatures();
 }
 
 
@@ -1075,57 +1395,200 @@ async function saveTimeManagementSettings(){
   await loadDashboard();
 }
 
-// LOAD APPROVED MEMBERS
+// LOAD ALL PG MEMBERS AS CLICKABLE GRID TILES
 async function loadApprovedMembers(){
   if(!currentIsAdmin) return;
-  const box = document.getElementById("approvedMembersList");
-  box.textContent = "Loading approved members...";
-
-  const {data:rows,error} = await db.from("member_registrations")
-    .select("id,full_name,email,mobile_number,room_number,photo_url,status")
-    .eq("status","approved")
-    .order("created_at",{ascending:true});
-
-  if(error){
-    box.textContent = "Error: " + error.message;
-    return;
+  const box=document.getElementById("approvedMembersList");
+  box.textContent="Loading members...";
+  const {data:members,error}=await db.from("members")
+    .select("id,name,member_number,room_number,user_id,active")
+    .order("member_number",{ascending:true});
+  if(error){box.textContent="Members loading error: "+error.message;return;}
+  cachedPGMembers=members||[];
+  if(!cachedPGMembers.length){box.textContent="No PG members found.";return;}
+  const userIds=cachedPGMembers.map(m=>m.user_id).filter(Boolean);
+  let registrations=[];
+  if(userIds.length){
+    const {data:regs,error:regError}=await db.from("member_registrations")
+      .select("user_id,full_name,email,mobile_number,photo_url,status,room_number")
+      .in("user_id",userIds);
+    if(regError){box.textContent="Registration details error: "+regError.message;return;}
+    registrations=regs||[];
   }
-  if(!rows || rows.length === 0){
-    box.textContent = "No approved members found.";
-    return;
-  }
-
-  box.innerHTML = "";
-  for(const member of rows){
-    const card = document.createElement("div");
-    card.className = "regItem";
-    if(member.photo_url){
-      const {data:signed,error:signedError} = await db.storage
-        .from("member-photos")
-        .createSignedUrl(member.photo_url,3600);
-      if(!signedError && signed && signed.signedUrl){
-        const img = document.createElement("img");
-        img.src = signed.signedUrl;
-        img.alt = "Member Photo";
-        img.className = "photo";
-        card.appendChild(img);
-      }
+  const regMap={}; registrations.forEach(r=>regMap[r.user_id]=r);
+  box.innerHTML="";
+  for(const member of cachedPGMembers){
+    const registration=member.user_id?regMap[member.user_id]:null;
+    member._registration=registration||null;
+    const tile=document.createElement("div");
+    tile.className="member-tile";
+    tile.setAttribute("role","button");
+    tile.tabIndex=0;
+    const name=member.name||(registration&&registration.full_name)||"Name not available";
+    const img=document.createElement("img");
+    img.className="photo";
+    img.src="https://placehold.co/110x110/263750/ffffff?text=Member";
+    if(registration&&registration.photo_url){
+      const {data:signed}=await db.storage.from("member-photos").createSignedUrl(registration.photo_url,3600);
+      if(signed&&signed.signedUrl) img.src=signed.signedUrl;
     }
-    const name = document.createElement("h3");
-    name.textContent = member.full_name || "Name not available";
-    const details = document.createElement("p");
-    details.className = "muted";
-    details.textContent =
-      "Gmail: " + (member.email || "Not available") +
-      "\nMobile: " + (member.mobile_number || "Not provided") +
-      "\nRoom: " + (member.room_number || "Not provided") +
-      "\nApproval Status: " + String(member.status || "").toUpperCase();
-    details.style.whiteSpace = "pre-line";
-    card.append(name,details);
-    box.appendChild(card);
+    const heading=document.createElement("h3"); heading.textContent=name;
+    const status=document.createElement("p"); status.textContent=member.active?"● ACTIVE":"● INACTIVE";
+    status.style.color=member.active?"#22c55e":"#f87171";
+    const number=document.createElement("p"); number.textContent="Member "+(member.member_number??"—");
+    tile.append(img,heading,number,status);
+    tile.addEventListener("click",()=>openMemberDetails(member.id));
+    tile.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openMemberDetails(member.id);}});
+    box.appendChild(tile);
   }
 }
- // LOAD DASHBOARD SETTINGS AND BOTH SESSIONS
+
+// OPEN A MEMBER'S GLASS PROFILE WITH DETAILS, MESSAGES AND REMOVE CONTROL
+async function openMemberDetails(memberId){
+  const member=cachedPGMembers.find(m=>String(m.id)===String(memberId));
+  if(!member) return;
+  const modal=document.getElementById("memberDetailModal");
+  const content=document.getElementById("memberDetailContent");
+  modal.classList.remove("hidden");
+  content.textContent="Loading member profile...";
+  const r=member._registration||{};
+  let photoUrl="https://placehold.co/110x110/263750/ffffff?text=Member";
+  if(r.photo_url){
+    const {data:signed}=await db.storage.from("member-photos").createSignedUrl(r.photo_url,3600);
+    if(signed&&signed.signedUrl) photoUrl=signed.signedUrl;
+  }
+  content.innerHTML="";
+  const img=document.createElement("img");img.className="photo";img.src=photoUrl;
+  const heading=document.createElement("h2");heading.style.textAlign="center";heading.textContent=member.name||(r.full_name||"Member");
+  const detail=document.createElement("div");detail.className="settings-grid";
+  const fields=[
+    ["Member Number",member.member_number??"Not assigned"],
+    ["Room Number",member.room_number||r.room_number||"Not provided"],
+    ["Gmail",r.email||"Not linked"],
+    ["Mobile",r.mobile_number||"Not provided"],
+    ["Account Status",member.active?"ACTIVE":"INACTIVE"],
+    ["Registration",r.status||"PG member entry"]
+  ];
+  fields.forEach(([label,value])=>{
+    const box=document.createElement("div");box.className="settings-box";
+    const b=document.createElement("b");b.textContent=label;
+    const p=document.createElement("p");p.textContent=String(value);
+    box.append(b,p);detail.appendChild(box);
+  });
+  const messageHeading=document.createElement("h3");messageHeading.textContent="Messages & Contact Admin";messageHeading.style.marginTop="18px";
+  const messages=document.createElement("div");messages.className="regItem";messages.textContent="Loading messages...";
+  content.append(img,heading,detail,messageHeading,messages);
+  if(member.user_id){
+    const {data:items,error}=await db.from("contact_messages")
+      .select("subject,message,status,admin_reply,created_at")
+      .eq("sender_id",member.user_id).order("created_at",{ascending:false});
+    messages.innerHTML="";
+    if(error){messages.textContent="Messages loading error: "+error.message;}
+    else if(!items||!items.length){messages.textContent="No messages from this member.";}
+    else items.forEach(item=>{
+      const card=document.createElement("div");card.className="slot";
+      const h=document.createElement("b");h.textContent=item.subject||"Message";
+      const body=document.createElement("p");body.textContent="Message: "+item.message;
+      const status=document.createElement("p");status.textContent="Status: "+(item.status||"open");
+      card.append(h,body,status);
+      if(item.admin_reply){const reply=document.createElement("p");reply.textContent="Admin Reply: "+item.admin_reply;card.appendChild(reply);}
+      if(currentIsAdmin){
+        const replyInput=document.createElement("textarea");
+        replyInput.rows=3;replyInput.placeholder="Write admin reply...";
+        replyInput.value=item.admin_reply||"";
+        const replyButton=document.createElement("button");
+        replyButton.textContent="Send Reply";
+        replyButton.onclick=()=>replyToContactMessage(item.id,replyInput.value,member.id);
+        card.append(replyInput,replyButton);
+      }
+      messages.appendChild(card);
+    });
+  }else messages.textContent="This PG member has not linked a login account, so no account messages are available.";
+  const action=document.createElement("button");
+  action.className=member.active?"danger":"success";
+  action.textContent=member.active?"Deactivate Member":"Activate Member";
+  action.onclick=async()=>{closeMemberDetails();await setMemberActive(member.id,!member.active,heading.textContent);};
+  content.appendChild(action);
+}
+function closeMemberDetails(){document.getElementById("memberDetailModal").classList.add("hidden");}
+
+// ACTIVATE / DEACTIVATE A PG MEMBER WITHOUT DELETING HISTORY
+async function setMemberActive(memberId,active,memberName){
+  if(!currentIsAdmin) return;
+  const action = active ? "activate" : "deactivate";
+  if(!confirm("Are you sure you want to " + action + " " + memberName + "?")) return;
+
+  const {error} = await db.rpc("admin_set_member_active",{
+    p_member_id:memberId,
+    p_active:active
+  });
+  if(error){
+    alert("Member status update error: " + error.message + "\nPlease run the SQL function provided with this update in Supabase SQL Editor.");
+    return;
+  }
+  alert(memberName + " is now " + (active ? "ACTIVE" : "INACTIVE") + ".");
+  await loadApprovedMembers();
+  await loadDashboard();
+}
+
+// PG PROFILE: stored in Supabase table pg_profile and Storage bucket pg-assets
+async function loadPGProfile(){
+  const editor=document.getElementById("pgProfileAdminEditor");
+  if(editor) editor.classList.toggle("hidden",!currentIsAdmin);
+  const {data,error}=await db.from("pg_profile").select("id,pg_name,address,contact_number,photo_url").eq("id",1).maybeSingle();
+  if(error){
+    document.getElementById("pgProfileStatus")?.replaceChildren(document.createTextNode("PG Profile setup is pending. Please run the PG Profile SQL and create the pg-assets storage bucket in Supabase. Details: "+error.message));
+    return;
+  }
+  const profile=data||{};
+  document.getElementById("pgProfileName").textContent=profile.pg_name||"Your PG Name";
+  document.getElementById("pgProfileAddress").textContent=profile.address||"PG address will appear here.";
+  document.getElementById("pgProfileContact").textContent=profile.contact_number?"Contact: "+profile.contact_number:"Contact number will appear here.";
+  const photo=document.getElementById("pgProfilePhoto");
+  if(profile.photo_url){photo.src=profile.photo_url;photo.style.display="block";}else{photo.removeAttribute("src");photo.style.display="none";}
+  if(currentIsAdmin){
+    document.getElementById("pgNameInput").value=profile.pg_name||"";
+    document.getElementById("pgAddressInput").value=profile.address||"";
+    document.getElementById("pgContactInput").value=profile.contact_number||"";
+  }
+  const {count,error:countError}=await db.from("members").select("id",{count:"exact",head:true}).eq("active",true);
+  document.getElementById("pgProfileResidents").textContent=countError?"Active Residents: unavailable":"Active Residents: "+Number(count||0);
+}
+
+async function savePGProfile(){
+  if(!currentIsAdmin){alert("Only the Admin can edit the PG Profile.");return;}
+  const status=document.getElementById("pgProfileStatus");
+  const saveButton=document.querySelector('#pgProfileAdminEditor button');
+  const pgName=document.getElementById("pgNameInput").value.trim();
+  const address=document.getElementById("pgAddressInput").value.trim();
+  const contact=document.getElementById("pgContactInput").value.trim();
+  const file=document.getElementById("pgPhotoInput").files[0];
+  if(!pgName){status.textContent="Please enter the PG name.";return;}
+  if(file && !file.type.startsWith("image/")){status.textContent="Please select a valid image file.";return;}
+  if(file && file.size>5*1024*1024){status.textContent="Image must be 5 MB or smaller.";return;}
+  saveButton.disabled=true;status.textContent="Saving PG Profile...";
+  try{
+    let photoUrl=document.getElementById("pgProfilePhoto").getAttribute("src")||null;
+    if(file){
+      const ext=(file.name.split('.').pop()||'jpg').toLowerCase().replace(/[^a-z0-9]/g,'')||'jpg';
+      const path='pg-profile/cover-'+Date.now()+'.'+ext;
+      const {error:uploadError}=await db.storage.from("pg-assets").upload(path,file,{upsert:true,contentType:file.type});
+      if(uploadError) throw new Error("Photo upload failed: "+uploadError.message);
+      const {data:urlData}=db.storage.from("pg-assets").getPublicUrl(path);
+      photoUrl=urlData.publicUrl;
+    }
+    const payload={id:1,pg_name:pgName,address,contact_number:contact,photo_url:photoUrl,updated_at:new Date().toISOString()};
+    const {error}=await db.from("pg_profile").upsert(payload,{onConflict:"id"});
+    if(error) throw error;
+    status.textContent="PG Profile saved successfully.";
+    document.getElementById("pgPhotoInput").value="";
+    await loadPGProfile();
+  }catch(err){
+    status.textContent="Could not save PG Profile: "+(err.message||String(err))+". Check the PG Profile SQL and pg-assets Storage policies in Supabase.";
+  }finally{saveButton.disabled=false;}
+}
+
+// LOAD DASHBOARD SETTINGS AND BOTH SESSIONS
 async function loadDashboard(){
   const {data:settings,error} = await db.from("app_settings")
     .select("*")
@@ -1155,17 +1618,11 @@ async function loadDashboard(){
     ? eveningMinutes/memberCount : "Not equally divisible";
 
   info.innerHTML = `
-    <b>Active Members:</b> ${memberCount}<br><br>
-    <b>Morning Session</b><br>
-    Start: ${settings.morning_start}<br>
-    End: ${settings.morning_end}<br>
-    Total: ${morningMinutes} minutes<br>
-    Each Member: ${morningDuration} minutes<br><br>
-    <b>Evening Session</b><br>
-    Start: ${settings.evening_start}<br>
-    End: ${settings.evening_end}<br>
-    Total: ${eveningMinutes} minutes<br>
-    Each Member: ${eveningDuration} minutes
+    <div class="settings-box" style="margin-bottom:12px"><b>Active Residents</b><div style="font-size:28px;font-weight:700;margin-top:5px">${Number(memberCount||0)}</div><small>Live count from active PG member records</small></div>
+    <div class="settings-grid">
+      <div class="settings-box"><b>☀️ Morning Session</b><br>Start: ${settings.morning_start}<br>End: ${settings.morning_end}<br>Total: ${morningMinutes} minutes<br>Each Member: ${morningDuration} minutes</div>
+      <div class="settings-box"><b>🌙 Evening Session</b><br>Start: ${settings.evening_start}<br>End: ${settings.evening_end}<br>Total: ${eveningMinutes} minutes<br>Each Member: ${eveningDuration} minutes</div>
+    </div>
   `;
 
   await Promise.all([
@@ -1272,6 +1729,7 @@ async function generateLottery(session){
 
 // LOGOUT
 async function logout(){
+  if(bathroomRealtimeChannel){await db.removeChannel(bathroomRealtimeChannel);bathroomRealtimeChannel=null;}
   await db.auth.signOut();
   currentUser = null;
   currentIsAdmin = false;
