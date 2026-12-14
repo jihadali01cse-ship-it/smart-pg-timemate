@@ -458,13 +458,15 @@ const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 // Firebase Web Push configuration: fill these values from Firebase Console > Project settings.
 // Do not put Firebase service-account private keys in this file.
 const FIREBASE_CONFIG = {
-  apiKey: "PASTE_FIREBASE_API_KEY",
-  authDomain: "PASTE_PROJECT_ID.firebaseapp.com",
-  projectId: "PASTE_PROJECT_ID",
-  messagingSenderId: "PASTE_SENDER_ID",
-  appId: "PASTE_APP_ID"
+  apiKey: "AIzaSyC0rCbCKcm4YXKTD2ga0Ff-7rqXoW1cfC8",
+  authDomain: "smart-pg-timemate.firebaseapp.com",
+  projectId: "smart-pg-timemate",
+  storageBucket: "smart-pg-timemate.firebasestorage.app",
+  messagingSenderId: "583356848501",
+  appId: "1:583356848501:web:e03511c030ce4d59ca5b3c",
+  measurementId: "G-FKD47ZG3MT"
 };
-const FIREBASE_VAPID_KEY = "PASTE_FIREBASE_WEB_PUSH_CERTIFICATE_KEY";
+const FIREBASE_VAPID_KEY = "BFd9Rfy15XGcptFIlaDl8wDpbRKTR-mYdyVsVu_N7La-MGPCdqx3bbkV-zvnlttSQ79vlIHraIBmPiFsxDHSfHc";
 let firebaseMessaging = null;
 let bathroomRealtimeChannel = null;
 let currentBathroomSession = null;
@@ -896,7 +898,7 @@ async function enablePushNotifications(){
     const {error}=await db.from("push_subscriptions").upsert({user_id:currentUser.id,fcm_token:token,updated_at:new Date().toISOString()},{onConflict:"fcm_token"});
     if(error)throw error;
     status.textContent="Notifications enabled on this device.";
-    firebaseMessaging.onMessage(payload=>{const n=payload.notification||{};if(Notification.permission==="granted")new Notification(n.title||"Smart PG TimeMate",{body:n.body||"Bathroom status updated."});});
+    firebaseMessaging.onMessage(payload=>{const n=payload.notification||payload.data||{};if(Notification.permission==="granted")new Notification(n.title||"Smart PG TimeMate",{body:n.body||"Bathroom status updated."});});
   }catch(err){status.textContent="Notification setup error: "+(err.message||String(err));}
 }
 
