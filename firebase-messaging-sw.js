@@ -1,9 +1,9 @@
  importScripts(
-  "https://www.gstatic.com/firebasejs/10.13.2/firebase-app-compat.js"
+  "https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"
 );
 
 importScripts(
-  "https://www.gstatic.com/firebasejs/10.13.2/firebase-messaging-compat.js"
+  "https://www.gstatic.com/firebasejs/10.14.1/firebase-messaging-compat.js"
 );
 
 firebase.initializeApp({
@@ -17,6 +17,16 @@ firebase.initializeApp({
 
 const messaging = firebase.messaging();
 
+// Activate the new service worker immediately
+self.addEventListener("install", (event) => {
+  self.skipWaiting();
+});
+
+self.addEventListener("activate", (event) => {
+  event.waitUntil(self.clients.claim());
+});
+
+// Background push notification
 messaging.onBackgroundMessage((payload) => {
   const title =
     payload.data?.title || "Smart PG TimeMate";
@@ -34,18 +44,43 @@ messaging.onBackgroundMessage((payload) => {
   return self.registration.showNotification(title, options);
 });
 
+// Notification click handling
 self.addEventListener("notificationclick", (event) => {
   event.notification.close();
 
-  let url = "/";
+  let action = "";
 
   if (event.action === "going") {
-    url = "/?bathroomAction=going";
+    action = "going";
   } else if (event.action === "done") {
-    url = "/?bathroomAction=done";
+    action = "done";
   }
 
+  const url = action
+    ? "/?bathroomAction=" + action
+    : "/";
+
   event.waitUntil(
-    self.clients.openWindow(url)
+    self.clients.matchAll({
+      type: "window",
+      includeUncontrolled: true
+    }).then((clients) => {
+
+      for (const client of clients) {
+        if ("focus" in client) {
+
+          if (action) {
+            client.postMessage({
+              type: "BATHROOM_ACTION",
+              action: action
+            });
+          }
+
+          return client.focus();
+        }
+      }
+
+      return self.clients.openWindow(url);
+    })
   );
 });
