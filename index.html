@@ -471,7 +471,20 @@ body.light-mode .member-welcome-card{background:linear-gradient(135deg,rgba(219,
       <div class="card" style="background:rgba(255,255,255,.045);border:1px solid rgba(148,163,184,.25);backdrop-filter:blur(18px);">
         <h3>PG Photo &amp; Details</h3>
         <p class="muted">The PG photo and information are visible to logged-in residents. Only Admin can update them.</p>
-        <button type="button" onclick="openPGProfileEditor()">Open PG Profile Editor</button>
+        <div class="pg-admin-editor" style="display:block;margin-top:18px;padding:18px;border:1px solid rgba(148,163,184,.28);border-radius:18px;background:rgba(255,255,255,.06);backdrop-filter:blur(18px);">
+          <h3>⚙️ Edit PG Details</h3>
+          <label for="adminPgNameInput">PG Name</label>
+          <input id="adminPgNameInput" type="text" maxlength="100" placeholder="Enter PG name">
+          <label for="adminPgAddressInput">PG Address</label>
+          <textarea id="adminPgAddressInput" rows="2" maxlength="500" placeholder="Enter complete PG address"></textarea>
+          <label for="adminPgContactInput">Contact Number</label>
+          <input id="adminPgContactInput" type="tel" maxlength="30" placeholder="Enter contact number">
+          <label for="adminPgPhotoInput">PG Photo</label>
+          <input id="adminPgPhotoInput" type="file" accept="image/*">
+          <p class="muted" style="font-size:12px">Choose a PG photo (maximum 5 MB). Only Admin can update these details.</p>
+          <button type="button" id="adminSavePGProfileButton" onclick="savePGProfile()">Save PG Profile</button>
+          <p id="adminPgProfileStatus" class="status" aria-live="polite"></p>
+        </div>
       </div>
     </section>
 
@@ -1759,9 +1772,9 @@ async function loadPGProfile(){
     photo.removeAttribute("src");photo.style.display="none";if(placeholder)placeholder.style.display="grid";
   }
   if(currentIsAdmin){
-    document.getElementById("pgNameInput").value=profile.pg_name||"";
-    document.getElementById("pgAddressInput").value=profile.address||"";
-    document.getElementById("pgContactInput").value=profile.contact_number||"";
+    ["pgNameInput","adminPgNameInput"].forEach(id=>{const el=document.getElementById(id);if(el)el.value=profile.pg_name||"";});
+    ["pgAddressInput","adminPgAddressInput"].forEach(id=>{const el=document.getElementById(id);if(el)el.value=profile.address||"";});
+    ["pgContactInput","adminPgContactInput"].forEach(id=>{const el=document.getElementById(id);if(el)el.value=profile.contact_number||"";});
   }
   const {count,error:countError}=await db.from("members").select("id",{count:"exact",head:true}).eq("active",true);
   document.getElementById("pgProfileResidents").textContent=countError?"Active Residents: unavailable":"Active Residents: "+Number(count||0);
@@ -1769,36 +1782,42 @@ async function loadPGProfile(){
 
 async function savePGProfile(){
   if(!currentIsAdmin){alert("Only the Admin can edit the PG Profile.");return;}
-  const status=document.getElementById("pgProfileStatus");
-  const saveButton=document.querySelector('#pgProfileAdminEditor button');
-  const pgName=document.getElementById("pgNameInput").value.trim();
-  const address=document.getElementById("pgAddressInput").value.trim();
-  const contact=document.getElementById("pgContactInput").value.trim();
-  const file=document.getElementById("pgPhotoInput").files[0];
+  const status=document.getElementById("adminPgProfileStatus")||document.getElementById("pgProfileStatus");
+  const saveButton=document.getElementById("adminSavePGProfileButton")||document.querySelector('#pgProfileAdminEditor button');
+  const nameInput=document.getElementById("adminPgNameInput")||document.getElementById("pgNameInput");
+  const addressInput=document.getElementById("adminPgAddressInput")||document.getElementById("pgAddressInput");
+  const contactInput=document.getElementById("adminPgContactInput")||document.getElementById("pgContactInput");
+  const photoInput=document.getElementById("adminPgPhotoInput")||document.getElementById("pgPhotoInput");
+  const pgName=nameInput?.value.trim()||"";
+  const address=addressInput?.value.trim()||"";
+  const contact=contactInput?.value.trim()||"";
+  const file=photoInput?.files?.[0]||null;
   if(!pgName){status.textContent="Please enter the PG name.";return;}
   if(file && !file.type.startsWith("image/")){status.textContent="Please select a valid image file.";return;}
   if(file && file.size>5*1024*1024){status.textContent="Image must be 5 MB or smaller.";return;}
-  saveButton.disabled=true;status.textContent="Saving PG Profile...";
+  if(saveButton)saveButton.disabled=true;
+  status.textContent="Saving PG Profile...";
   try{
-    let photoUrl=document.getElementById("pgProfilePhoto").getAttribute("src")||null;
-    if(photoUrl){photoUrl=photoUrl.split("?")[0];}
+    let photoUrl=null;
+    const existingPhoto=document.getElementById("pgProfilePhoto");
+    if(existingPhoto){photoUrl=existingPhoto.getAttribute("src")||null;if(photoUrl)photoUrl=photoUrl.split("?")[0];}
     if(file){
       const ext=(file.name.split('.').pop()||'jpg').toLowerCase().replace(/[^a-z0-9]/g,'')||'jpg';
       const path='pg-profile/cover-'+Date.now()+'.'+ext;
       const {error:uploadError}=await db.storage.from("pg-assets").upload(path,file,{upsert:true,contentType:file.type});
-      if(uploadError) throw new Error("PG photo upload failed: "+uploadError.message+". Check the pg-assets bucket and Admin-only upload policy in Supabase.");
+      if(uploadError)throw new Error("PG photo upload failed: "+uploadError.message+". Check the pg-assets bucket and Admin upload policy in Supabase.");
       const {data:urlData}=db.storage.from("pg-assets").getPublicUrl(path);
       photoUrl=urlData.publicUrl;
     }
     const payload={id:1,pg_name:pgName,address,contact_number:contact,photo_url:photoUrl,updated_at:new Date().toISOString()};
     const {error}=await db.from("pg_profile").upsert(payload,{onConflict:"id"});
-    if(error) throw new Error("PG details could not be saved: "+error.message+". Check the pg_profile table policies in Supabase.");
-    status.textContent="PG Profile saved successfully. All logged-in residents can view this PG photo; only Admin can replace it.";
-    document.getElementById("pgPhotoInput").value="";
+    if(error)throw new Error("PG details could not be saved: "+error.message+". Check pg_profile table policies in Supabase.");
+    status.textContent="PG Profile saved successfully.";
+    if(photoInput)photoInput.value="";
     await loadPGProfile();
   }catch(err){
-    status.textContent="Could not save PG Profile: "+(err.message||String(err))+". Check the PG Profile SQL and pg-assets Storage policies in Supabase.";
-  }finally{saveButton.disabled=false;}
+    status.textContent="Could not save PG Profile: "+(err.message||String(err));
+  }finally{if(saveButton)saveButton.disabled=false;}
 }
 
 // LOAD DASHBOARD SETTINGS AND BOTH SESSIONS
