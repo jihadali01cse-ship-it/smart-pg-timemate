@@ -1089,9 +1089,31 @@ async function sendBathroomPush(eventType,session){
   try{
     const {data:{session:authSession}}=await db.auth.getSession();
     if(!authSession)return;
-    const response=await fetch(SUPABASE_URL+"/functions/v1/bathroom-push",{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+authSession.access_token,"apikey":SUPABASE_KEY},body:JSON.stringify({event:eventType,session_id:session})});
-    if(!response.ok){const body=await response.text();console.warn("Push dispatch not ready:",body);}
-  }catch(err){console.warn("Push dispatch error:",err);}
+
+    // The deployed bathroom-push Edge Function expects title and body.
+    // Keep the event/session fields as additional context for future routing.
+    const isEntry = eventType === "entered";
+    const title = isEntry ? "Bathroom is in use" : "Bathroom is available";
+    const message = isEntry
+      ? "A PG member has started using the bathroom."
+      : "The bathroom is now available.";
+
+    const response=await fetch(SUPABASE_URL+"/functions/v1/bathroom-push",{
+      method:"POST",
+      headers:{
+        "Content-Type":"application/json",
+        "Authorization":"Bearer "+authSession.access_token,
+        "apikey":SUPABASE_KEY
+      },
+      body:JSON.stringify({title:title,body:message,event:eventType,session_id:session})
+    });
+    if(!response.ok){
+      const responseBody=await response.text();
+      console.warn("Push dispatch not ready:",responseBody);
+    }
+  }catch(err){
+    console.warn("Push dispatch error:",err);
+  }
 }
 
 function handlePendingBathroomAction(){
