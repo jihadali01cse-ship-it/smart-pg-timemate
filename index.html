@@ -1,4 +1,4 @@
-  <!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -101,12 +101,7 @@ body.light-mode hr{border-color:#cbd5e1}
 <div class="card hidden" id="registerBox">
 <h2>Create Member Account</h2>
 <p class="muted">Register with your own Gmail address.</p>
-<div class="photoWrap">
-<img id="registerPhotoPreview" class="photo" src="https://placehold.co/110x110/263750/ffffff?text=Photo" alt="Photo preview">
-<label>Profile Photo Preview (upload after login)</label>
-<input type="file" id="registerPhoto" accept="image/*">
-<p class="muted">You can upload your profile photo after email verification and login.</p>
-</div>
+<p class="muted" style="margin:12px 0;">After Admin approval, upload your profile photo from your Member Dashboard. Only Admin can view it.</p>
 <label>Full Name *</label>
 <input id="regName" type="text" placeholder="Enter your full name">
 <label>Gmail Address *</label>
@@ -149,11 +144,6 @@ body.light-mode hr{border-color:#cbd5e1}
   <!-- MEMBER PROFILE -->
   <div id="memberProfileCard" class="card hidden">
     <div style="text-align:center;">
-      <img id="memberProfilePhoto"
-        src="https://placehold.co/110x110/263750/ffffff?text=Photo"
-        alt="Profile Photo"
-        style="width:110px;height:110px;border-radius:50%;object-fit:cover;border:3px solid #2563eb;">
-
       <h2 id="memberProfileName" style="margin-top:12px;">Member Name</h2>
     </div>
 
@@ -177,7 +167,7 @@ body.light-mode hr{border-color:#cbd5e1}
     <div id="photoUploadArea" style="margin-top:20px;">
       <hr>
       <h3>Update Profile Photo</h3>
-      <p class="muted">Upload your own profile photo.</p>
+      <p class="muted">Upload your own profile photo. This photo is private and only the Admin can view it.</p>
 
       <input type="file" id="memberPhoto" accept="image/*">
 
@@ -404,7 +394,7 @@ body.light-mode hr{border-color:#cbd5e1}
         <input id="pgContactInput" type="tel" maxlength="30" placeholder="Enter contact number">
         <label for="pgPhotoInput">PG Cover Photo</label>
         <input id="pgPhotoInput" type="file" accept="image/*">
-        <p class="muted">Choose a clear photo of your PG. JPG, PNG or WEBP image is recommended.</p>
+        <p class="muted">This PG photo is visible to all logged-in residents. Only Admin can upload or replace it.</p>
         <button type="button" onclick="savePGProfile()">Save / Update PG Profile</button>
         <p id="pgProfileStatus" class="status" aria-live="polite"></p>
       </div>
@@ -515,11 +505,6 @@ function showRegister(){
   hideAll();
   document.getElementById("registerBox").classList.remove("hidden");
 }
-
-document.getElementById("registerPhoto").addEventListener("change", function(){
-  const file = this.files[0];
-  if(file) document.getElementById("registerPhotoPreview").src = URL.createObjectURL(file);
-});
 
 // REGISTER
 async function registerMember(){
@@ -947,79 +932,41 @@ async function login(){
   }
   await showDashboard(data.user);
 }
- // MEMBER PHOTO UPLOAD
+ // MEMBER PHOTO UPLOAD — private Storage + secure RPC updates only this member's photo field
 async function uploadMemberPhoto(){
-
   const message = document.getElementById("photoMessage");
   const fileInput = document.getElementById("memberPhoto");
+  if(!message || !fileInput) return;
+  if(!currentUser){ message.textContent = "Please login again."; return; }
+  if(currentIsAdmin){ message.textContent = "Admin does not need a Member profile photo."; return; }
+  const file = fileInput.files && fileInput.files[0];
+  if(!file){ message.textContent = "Please choose a photo first."; return; }
+  if(!file.type || !file.type.startsWith("image/")){ message.textContent = "Please select a valid image file."; return; }
+  if(file.size > 5 * 1024 * 1024){ message.textContent = "Photo must be 5 MB or smaller."; return; }
 
-  if(!message || !fileInput){
-    alert("Photo upload elements not found!");
-    return;
-  }
-
-  if(!currentUser){
-    message.textContent = "Please login again.";
-    return;
-  }
-
-  const file = fileInput.files[0];
-
-  if(!file){
-    message.textContent = "Please choose a photo first.";
-    return;
-  }
-
-  if(!file.type.startsWith("image/")){
-    message.textContent = "Please select an image file.";
-    return;
-  }
-
-  if(file.size > 5 * 1024 * 1024){
-    message.textContent = "Photo must be smaller than 5 MB.";
-    return;
-  }
-
-  message.textContent = "Uploading photo...";
-
+  const uploadButton = document.querySelector('#photoUploadArea button');
+  if(uploadButton) uploadButton.disabled = true;
+  message.textContent = "Uploading your private photo...";
+  let uploadedPath = null;
   try {
-    const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
-    const filePath = currentUser.id + "/" + Date.now() + "_" + safeName;
+    const ext = (file.name.split('.').pop() || 'jpg').toLowerCase().replace(/[^a-z0-9]/g,'') || 'jpg';
+    const filePath = currentUser.id + "/" + Date.now() + "_profile." + ext;
+    const {error:uploadError} = await db.storage.from("member-photos").upload(filePath,file,{
+      upsert:false, contentType:file.type
+    });
+    if(uploadError) throw new Error("Photo upload failed: " + uploadError.message);
+    uploadedPath = filePath;
 
-    const {error:uploadError} = await db.storage
-      .from("member-photos")
-      .upload(filePath,file,{
-        upsert:true,
-        contentType:file.type
-      });
+    const {data:updateData,error:updateError} = await db.rpc("member_update_own_photo",{p_photo_url:filePath});
+    if(updateError) throw new Error("Photo file uploaded, but profile save failed: " + updateError.message + ". Please run the Member Photo SQL setup in Supabase.");
+    if(updateData === false) throw new Error("No registration record was found for this account. Please contact Admin.");
 
-    if(uploadError){
-      message.textContent = "Upload error: " + uploadError.message;
-      return;
-    }
-
-    const {data:updatedRows,error:updateError} = await db
-      .from("member_registrations")
-      .update({photo_url:filePath})
-      .eq("user_id",currentUser.id)
-      .select("id,photo_url");
-
-    if(updateError){
-      message.textContent = "Profile update error: " + updateError.message;
-      return;
-    }
-    if(!updatedRows || updatedRows.length === 0){
-      message.textContent = "Photo uploaded, but profile record was not updated. Please contact Admin.";
-      return;
-    }
-
-    message.textContent = "Profile photo uploaded successfully!";
+    message.textContent = "Profile photo saved. Only Admin can view it.";
     fileInput.value = "";
-
-    await showDashboard(currentUser);
-
   } catch(error) {
-    message.textContent = "Error: " + error.message;
+    message.textContent = error.message || String(error);
+  } finally {
+    if(uploadButton) uploadButton.disabled = false;
   }
 }
 
@@ -1146,22 +1093,7 @@ async function showDashboard(user){
   // SHOW PHOTO UPLOAD
   document.getElementById("photoUploadArea").classList.remove("hidden");
 
-  // LOAD PROFILE PHOTO
-  const photo = document.getElementById("memberProfilePhoto");
-
-  photo.src =
-    "https://placehold.co/110x110/263750/ffffff?text=Photo";
-
-  if(registration.photo_url){
-
-    const {data:signed,error:signedError} = await db.storage
-      .from("member-photos")
-      .createSignedUrl(registration.photo_url,3600);
-
-    if(!signedError && signed && signed.signedUrl){
-      photo.src = signed.signedUrl;
-    }
-  }
+  // Member photos are intentionally not displayed in Member accounts; Admin-only views load them.
 
   // Member messages are opened only from the profile button.
   document.getElementById("memberMessagesPage").classList.add("hidden");
@@ -1547,7 +1479,7 @@ async function loadPGProfile(){
   document.getElementById("pgProfileAddress").textContent=profile.address||"PG address will appear here.";
   document.getElementById("pgProfileContact").textContent=profile.contact_number?"Contact: "+profile.contact_number:"Contact number will appear here.";
   const photo=document.getElementById("pgProfilePhoto");
-  if(profile.photo_url){photo.src=profile.photo_url;photo.style.display="block";}else{photo.removeAttribute("src");photo.style.display="none";}
+  if(profile.photo_url){photo.src=profile.photo_url+(profile.photo_url.includes("?")?"&":"?")+"v="+encodeURIComponent(profile.updated_at||Date.now());photo.style.display="block";}else{photo.removeAttribute("src");photo.style.display="none";}
   if(currentIsAdmin){
     document.getElementById("pgNameInput").value=profile.pg_name||"";
     document.getElementById("pgAddressInput").value=profile.address||"";
@@ -1575,14 +1507,14 @@ async function savePGProfile(){
       const ext=(file.name.split('.').pop()||'jpg').toLowerCase().replace(/[^a-z0-9]/g,'')||'jpg';
       const path='pg-profile/cover-'+Date.now()+'.'+ext;
       const {error:uploadError}=await db.storage.from("pg-assets").upload(path,file,{upsert:true,contentType:file.type});
-      if(uploadError) throw new Error("Photo upload failed: "+uploadError.message);
+      if(uploadError) throw new Error("PG photo upload failed: "+uploadError.message+". Check the pg-assets bucket and Admin-only upload policy in Supabase.");
       const {data:urlData}=db.storage.from("pg-assets").getPublicUrl(path);
       photoUrl=urlData.publicUrl;
     }
     const payload={id:1,pg_name:pgName,address,contact_number:contact,photo_url:photoUrl,updated_at:new Date().toISOString()};
     const {error}=await db.from("pg_profile").upsert(payload,{onConflict:"id"});
-    if(error) throw error;
-    status.textContent="PG Profile saved successfully.";
+    if(error) throw new Error("PG details could not be saved: "+error.message+". Check the pg_profile table policies in Supabase.");
+    status.textContent="PG Profile saved successfully. All logged-in residents can view this PG photo; only Admin can replace it.";
     document.getElementById("pgPhotoInput").value="";
     await loadPGProfile();
   }catch(err){
