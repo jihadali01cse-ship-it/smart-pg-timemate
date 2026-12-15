@@ -1,4 +1,4 @@
-importScripts(
+ importScripts(
   "https://www.gstatic.com/firebasejs/10.13.2/firebase-app-compat.js"
 );
 
@@ -6,15 +6,13 @@ importScripts(
   "https://www.gstatic.com/firebasejs/10.13.2/firebase-messaging-compat.js"
 );
 
-// Firebase configuration
-// এখানে পরে তোমার Firebase-এর আসল তথ্য বসাতে হবে।
 firebase.initializeApp({
-  apiKey: "YOUR_API_KEY",
-  authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
-  projectId: "YOUR_PROJECT_ID",
-  storageBucket: "YOUR_PROJECT_ID.firebasestorage.app",
-  messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
-  appId: "YOUR_APP_ID"
+  apiKey: "AIzaSyC0rCbCKcm4YXKTD2ga0Ff-7rqXoW1cfC8",
+  authDomain: "smart-pg-timemate.firebaseapp.com",
+  projectId: "smart-pg-timemate",
+  storageBucket: "smart-pg-timemate.firebasestorage.app",
+  messagingSenderId: "583356848501",
+  appId: "1:583356848501:web:e03511c030ce4d59ca5b3c"
 });
 
 const messaging = firebase.messaging();
@@ -24,37 +22,26 @@ messaging.onBackgroundMessage((payload) => {
     payload.data?.title || "Smart PG TimeMate";
 
   const options = {
-    body:
-      payload.data?.body || "Bathroom status update",
+    body: payload.data?.body || "Bathroom status update",
     icon: "/icons/icon-192.png",
-    data: {
-      url: "/"
-    },
+    data: { url: "/" },
     actions: [
-      {
-        action: "going",
-        title: "I'm Going"
-      },
-      {
-        action: "done",
-        title: "I'm Done"
-      }
+      { action: "going", title: "I'm Going" },
+      { action: "done", title: "I'm Done" }
     ]
   };
 
-  self.registration.showNotification(title, options);
+  return self.registration.showNotification(title, options);
 });
 
 self.addEventListener("notificationclick", (event) => {
   event.notification.close();
 
-  const action = event.action;
-
   let url = "/";
 
-  if (action === "going") {
+  if (event.action === "going") {
     url = "/?bathroomAction=going";
-  } else if (action === "done") {
+  } else if (event.action === "done") {
     url = "/?bathroomAction=done";
   }
 
