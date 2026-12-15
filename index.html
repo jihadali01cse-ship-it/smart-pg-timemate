@@ -76,6 +76,61 @@ body.light-mode hr{border-color:#cbd5e1}
 .bathroom-status-item{padding:12px;border:1px solid var(--panel-border);border-radius:12px;margin:8px 0;background:rgba(148,163,184,.06)}
 .bathroom-status-item small{color:var(--muted)}
 
+
+/* Compact PG identity card integrated into the dashboard */
+.pg-dashboard-section{margin:0 0 18px;padding:17px 18px;border:1px solid var(--panel-border);border-radius:17px;background:var(--panel);backdrop-filter:blur(16px);box-shadow:0 10px 28px rgba(0,0,0,.12)}
+.pg-dashboard-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:13px}
+.pg-dashboard-heading h2{font-size:19px;margin:3px 0 0}
+.pg-eyebrow{font-size:10px;letter-spacing:1.6px;color:var(--muted);font-weight:700}
+.pg-live-badge{font-size:11px;color:var(--muted);border:1px solid var(--panel-border);border-radius:30px;padding:6px 10px;white-space:nowrap}
+.pg-live-badge span{display:inline-block;width:7px;height:7px;border-radius:50%;background:#22c55e;margin-right:5px}
+.pg-profile-card{border:1px solid var(--panel-border);border-radius:14px;padding:13px;background:rgba(96,165,250,.045)}
+.pg-profile-main{display:flex;align-items:center;gap:14px;min-width:0}
+.pg-photo-frame{width:88px;height:82px;flex:0 0 88px;border-radius:12px;overflow:hidden;background:rgba(96,165,250,.1);border:1px solid var(--panel-border)}
+.pg-photo-frame img{width:100%;height:100%;display:none;object-fit:cover}
+.pg-photo-placeholder{width:100%;height:100%;display:grid;place-content:center;text-align:center;gap:2px;color:var(--muted);font-size:10px;letter-spacing:.4px}
+.pg-photo-placeholder-icon{font-size:29px;line-height:1;color:var(--accent)}
+.pg-profile-details{flex:1;min-width:0}
+.pg-profile-details h3{font-size:17px;margin:0 0 5px;overflow-wrap:anywhere}
+.pg-profile-details>p{font-size:12px;line-height:1.45;margin:0;overflow-wrap:anywhere}
+.pg-meta-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}
+.pg-meta-chip{font-size:10px;color:var(--muted);border:1px solid var(--panel-border);border-radius:20px;padding:5px 8px;overflow-wrap:anywhere}
+.pg-admin-editor{margin-top:12px}
+.pg-edit-details{border-top:1px solid var(--panel-border);padding-top:10px}
+.pg-edit-details summary{cursor:pointer;color:var(--accent);font-size:12px;font-weight:700;list-style:none}
+.pg-edit-details summary::-webkit-details-marker{display:none}
+.pg-edit-fields{padding-top:8px}
+.pg-edit-fields label{font-size:12px}
+.pg-edit-fields input,.pg-edit-fields textarea{padding:10px;margin:5px 0;font-size:13px}
+.pg-edit-fields button{font-size:12px;padding:10px 14px}
+.pg-photo-help{font-size:11px;margin:5px 0}
+.pg-schedule-info{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;padding:10px 2px 0}
+.pg-schedule-info>span{font-size:11px;font-weight:700;color:var(--muted)}
+.pg-schedule-info p{font-size:11px;margin:0}
+@media(max-width:480px){.pg-dashboard-section{padding:13px}.pg-profile-card{padding:10px}.pg-photo-frame{width:75px;height:72px;flex-basis:75px}.pg-profile-details h3{font-size:15px}.pg-meta-chip{font-size:9px}}
+
+
+/* Premium Admin Glass Dashboard */
+.admin-welcome-card{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;padding:22px;margin-bottom:18px;border:1px solid rgba(148,163,184,.25);border-radius:22px;background:linear-gradient(135deg,rgba(37,99,235,.20),rgba(124,58,237,.12),rgba(15,23,42,.35));backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);box-shadow:0 18px 45px rgba(0,0,0,.22)}
+.admin-welcome-card h2{font-size:25px;margin:5px 0}.admin-eyebrow{font-size:10px;letter-spacing:2px;font-weight:800;color:#93c5fd}.admin-home-actions{display:flex;gap:7px;flex-wrap:wrap}.admin-tile-grid{display:grid;grid-template-columns:repeat( auto-fit,minmax(145px,1fr));gap:14px}
+.admin-glass-tile{min-height:148px;margin:0;padding:17px 13px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:9px;text-align:left;white-space:normal;border:1px solid rgba(148,163,184,.25);border-radius:20px;background:linear-gradient(145deg,rgba(51,85,140,.32),rgba(30,41,59,.46) 55%,rgba(88,55,130,.22));backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:inset 0 1px 0 rgba(255,255,255,.09),0 12px 30px rgba(0,0,0,.18);transition:transform .2s,border-color .2s,box-shadow .2s;color:#f8fafc}
+.admin-glass-tile:hover{transform:translateY(-4px);border-color:rgba(147,197,253,.7);box-shadow:0 18px 36px rgba(37,99,235,.16)}.admin-tile-icon{width:38px;height:38px;display:grid;place-items:center;border-radius:12px;background:rgba(96,165,250,.17);border:1px solid rgba(147,197,253,.25);font-size:22px;color:#bfdbfe}.admin-glass-tile strong{font-size:14px;line-height:1.35}.admin-glass-tile small{font-size:11px;line-height:1.45;color:#b6c5da;font-weight:400}
+.admin-subpage{padding:18px;border:1px solid var(--panel-border);border-radius:22px;background:var(--panel);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 16px 40px rgba(0,0,0,.2)}.admin-back-button{background:rgba(71,85,105,.55);border:1px solid var(--panel-border);border-radius:12px;margin:0 0 18px}.admin-page-heading{margin-bottom:16px}.admin-page-heading h2{font-size:23px;margin:5px 0}.admin-subpage .card{margin:12px 0}.admin-subpage hr{border-color:var(--panel-border)}
+#dashboard.admin-mode > .admin-shared-header-hidden{display:none!important}
+#dashboard.member-mode > #dashboardHeader{display:none!important}
+body.light-mode .admin-welcome-card{background:linear-gradient(135deg,rgba(219,234,254,.95),rgba(237,233,254,.9))}body.light-mode .admin-glass-tile{color:#172033;background:linear-gradient(145deg,rgba(219,234,254,.9),rgba(255,255,255,.94));border-color:rgba(100,116,139,.25)}body.light-mode .admin-glass-tile small{color:#64748b}body.light-mode .admin-tile-icon{color:#1d4ed8;background:rgba(59,130,246,.12)}
+@media(max-width:480px){.admin-tile-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.admin-glass-tile{min-height:132px;padding:13px 11px;border-radius:16px}.admin-glass-tile strong{font-size:12px}.admin-glass-tile small{font-size:10px}.admin-subpage{padding:13px}.admin-welcome-card{padding:17px}.admin-welcome-card h2{font-size:22px}}
+
+
+/* Member glass dashboard and independent full-screen sections */
+.member-welcome-card{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;padding:22px;margin-bottom:18px;border:1px solid rgba(148,163,184,.25);border-radius:22px;background:linear-gradient(135deg,rgba(14,165,233,.19),rgba(124,58,237,.16),rgba(15,23,42,.35));backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);box-shadow:0 18px 45px rgba(0,0,0,.22)}
+.member-welcome-card h2{font-size:25px;margin:5px 0}.member-eyebrow{font-size:10px;letter-spacing:2px;font-weight:800;color:#93c5fd}.member-home-actions{display:flex;gap:7px;flex-wrap:wrap}.member-tile-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:14px}
+.member-glass-tile{min-height:148px;margin:0;padding:17px 13px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:9px;text-align:left;white-space:normal;border:1px solid rgba(148,163,184,.25);border-radius:20px;background:linear-gradient(145deg,rgba(14,116,144,.28),rgba(30,41,59,.46) 55%,rgba(88,55,130,.22));backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:inset 0 1px 0 rgba(255,255,255,.09),0 12px 30px rgba(0,0,0,.18);transition:transform .2s,border-color .2s,box-shadow .2s;color:#f8fafc}
+.member-glass-tile:hover{transform:translateY(-4px);border-color:rgba(147,197,253,.7);box-shadow:0 18px 36px rgba(37,99,235,.16)}.member-tile-icon{width:38px;height:38px;display:grid;place-items:center;border-radius:12px;background:rgba(96,165,250,.17);border:1px solid rgba(147,197,253,.25);font-size:22px;color:#bfdbfe}.member-glass-tile strong{font-size:14px;line-height:1.35}.member-glass-tile small{font-size:11px;line-height:1.45;color:#b6c5da;font-weight:400}
+.member-back-button{background:rgba(71,85,105,.55);border:1px solid var(--panel-border);border-radius:12px;margin:0 0 16px}.member-page-card{min-height:220px}.member-page-card.hidden{display:none!important}
+body.light-mode .member-welcome-card{background:linear-gradient(135deg,rgba(219,234,254,.95),rgba(237,233,254,.9))}body.light-mode .member-glass-tile{color:#172033;background:linear-gradient(145deg,rgba(219,234,254,.9),rgba(255,255,255,.94));border-color:rgba(100,116,139,.25)}body.light-mode .member-glass-tile small{color:#64748b}body.light-mode .member-tile-icon{color:#1d4ed8;background:rgba(59,130,246,.12)}
+@media(max-width:480px){.member-tile-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.member-glass-tile{min-height:132px;padding:13px 11px;border-radius:16px}.member-glass-tile strong{font-size:12px}.member-glass-tile small{font-size:10px}.member-welcome-card{padding:17px}.member-welcome-card h2{font-size:22px}}
+
 </style>
 </head>
 <body>
@@ -101,7 +156,7 @@ body.light-mode hr{border-color:#cbd5e1}
 <div class="card hidden" id="registerBox">
 <h2>Create Member Account</h2>
 <p class="muted">Register with your own Gmail address.</p>
-<p class="muted" style="margin:12px 0;">After Admin approval, upload your profile photo from your Member Dashboard. Only Admin can view it.</p>
+<p class="muted" style="margin:12px 0;">After Admin approval, upload your profile photo from your Member Dashboard. You and Admin can view it.</p>
 <label>Full Name *</label>
 <input id="regName" type="text" placeholder="Enter your full name">
 <label>Gmail Address *</label>
@@ -141,8 +196,27 @@ body.light-mode hr{border-color:#cbd5e1}
  <!-- DASHBOARD -->
 <div id="dashboard" class="hidden">
 
+  <!-- MEMBER GLASS HOME DASHBOARD -->
+  <section id="memberHomePage" class="member-home-page hidden">
+    <div class="member-welcome-card">
+      <div><span class="member-eyebrow">SMART PG TIMEMATE</span><h2>Member Dashboard</h2><p id="memberHomeWelcome" class="muted">Welcome to your personal space.</p></div>
+      <div class="member-home-actions"><button type="button" class="secondary" onclick="toggleTheme()">☀️ Theme</button><button type="button" class="danger" onclick="logout()">Logout</button></div>
+    </div>
+    <div class="member-tile-grid">
+      <button type="button" class="member-glass-tile" onclick="showMemberPage('profile')"><span class="member-tile-icon">♙</span><strong>My Profile</strong><small>Your personal details and photo</small></button>
+      <button type="button" class="member-glass-tile" onclick="showMemberPage('schedule')"><span class="member-tile-icon">◷</span><strong>My Schedule</strong><small>View today's morning and evening plan</small></button>
+      <button type="button" class="member-glass-tile" onclick="showMemberPage('bathroom')"><span class="member-tile-icon">🚿</span><strong>Live Bathroom</strong><small>Availability and live status</small></button>
+      <button type="button" class="member-glass-tile" onclick="showMemberPage('notifications')"><span class="member-tile-icon">♧</span><strong>Notifications</strong><small>Enable phone notifications and updates</small></button>
+      <button type="button" class="member-glass-tile" onclick="showMemberPage('messages')"><span class="member-tile-icon">✉</span><strong>My Messages</strong><small>Contact Admin and view replies</small></button>
+      <button type="button" class="member-glass-tile" onclick="showMemberPage('pg')"><span class="member-tile-icon">⌂</span><strong>PG Profile</strong><small>View PG photo and information</small></button>
+      <button type="button" class="member-glass-tile" onclick="showMemberPage('history')"><span class="member-tile-icon">◴</span><strong>Bathroom History</strong><small>View today's bathroom activity</small></button>
+      <button type="button" class="member-glass-tile" onclick="showMemberPage('messages')"><span class="member-tile-icon">☏</span><strong>Complaints</strong><small>Send a complaint to Admin</small></button>
+    </div>
+  </section>
+
   <!-- MEMBER PROFILE -->
-  <div id="memberProfileCard" class="card hidden">
+  <div id="memberProfileCard" class="card hidden member-page-card">
+    <button type="button" class="member-back-button" onclick="showMemberPage('home')">← Back to Dashboard</button>
     <div style="text-align:center;">
       <h2 id="memberProfileName" style="margin-top:12px;">Member Name</h2>
     </div>
@@ -163,26 +237,29 @@ body.light-mode hr{border-color:#cbd5e1}
 
     <button type="button" class="secondary" onclick="openMemberMessages()" style="width:100%;margin-top:18px;">Messages &amp; Contact Admin</button>
 
+    <!-- MY PRIVATE PROFILE PHOTO -->
+    <div id="myProfilePhotoArea" style="margin:18px 0;text-align:center;">
+      <h3>My Profile Photo</h3>
+      <img id="myProfilePhoto" alt="My profile photo" style="display:none;width:125px;height:125px;object-fit:cover;border-radius:50%;border:3px solid var(--border,#64748b);margin:8px auto;">
+      <p id="myProfilePhotoStatus" class="muted" style="margin:8px 0;">Loading your photo...</p>
+    </div>
+
     <!-- PROFILE PHOTO UPLOAD -->
     <div id="photoUploadArea" style="margin-top:20px;">
       <hr>
       <h3>Update Profile Photo</h3>
-      <p class="muted">Upload your own profile photo. This photo is private and only the Admin can view it.</p>
-
+      <p class="muted">You can view your own photo. Other members cannot view it; Admin can view all member photos.</p>
       <input type="file" id="memberPhoto" accept="image/*">
-
-  <button type="button" onclick="uploadMemberPhoto()">
-  Upload Photo
-</button>
+      <button type="button" onclick="uploadMemberPhoto()">Upload Photo</button>
       <p class="status" id="photoMessage"></p>
     </div>
   </div>
 
   <!-- DASHBOARD HEADER -->
-  <div class="card">
+  <div class="card" id="dashboardHeader">
     <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
       <h2 style="margin:0;">Dashboard</h2>
-      <button type="button" class="secondary" id="themeToggle" onclick="toggleTheme()">☀️ Light Mode</button>
+      <button type="button" class="secondary" onclick="toggleTheme()">☀️ Light / Dark</button>
     </div>
     <p id="welcome" class="muted" style="margin-top:12px;"></p>
     <p id="role" class="status"></p>
@@ -190,7 +267,8 @@ body.light-mode hr{border-color:#cbd5e1}
   </div>
 
   <!-- LIVE BATHROOM STATUS + PUSH NOTIFICATIONS -->
-  <div class="card bathroom-live" id="bathroomLiveCard">
+  <div class="card bathroom-live hidden member-page-card" id="bathroomLiveCard">
+    <button type="button" class="member-back-button" onclick="showMemberPage('home')">← Back to Dashboard</button>
     <h2>Live Bathroom Status</h2>
     <p class="muted">Everyone can see whether the bathroom is available or occupied.</p>
     <div id="bathroomCurrentStatus" class="bathroom-status-item" aria-live="polite">Loading bathroom status...</div>
@@ -222,8 +300,8 @@ body.light-mode hr{border-color:#cbd5e1}
   </div>
 
   <!-- MEMBER MESSAGES PAGE -->
-  <div class="card hidden" id="memberMessagesPage">
-    <button type="button" class="secondary" onclick="closeMemberMessages()">← Back to Profile</button>
+  <div class="card hidden member-page-card" id="memberMessagesPage">
+    <button type="button" class="member-back-button" onclick="showMemberPage('home')">← Back to Dashboard</button>
     <h2 style="margin-top:16px;">Messages &amp; Contact Admin</h2>
     <p class="muted">Send a message or complaint to Admin.</p>
     <hr>
@@ -250,12 +328,27 @@ body.light-mode hr{border-color:#cbd5e1}
     </div>
   </div>
 
-  <!-- ADMIN PANEL -->
-  <div class="card hidden" id="adminPanel">
-    <h2>Admin Control Panel</h2>
-    <p class="muted">Manage your PG schedule and members.</p>
-    <hr>
+  <!-- ADMIN PANEL: GLASSMORPHISM SECTION DASHBOARD -->
+  <div class="hidden" id="adminPanel">
+    <section class="admin-home-page" id="adminHomePage">
+      <div class="admin-welcome-card">
+        <div><span class="admin-eyebrow">SMART PG TIMEMATE</span><h2>Admin Dashboard</h2><p class="muted">Manage your PG from one place.</p></div>
+        <div class="admin-home-actions"><button type="button" class="secondary" id="themeToggle" onclick="toggleTheme()">☀️ Light Mode</button><button type="button" class="danger" onclick="logout()">Logout</button></div>
+      </div>
+      <div class="admin-tile-grid">
+        <button type="button" class="admin-glass-tile" onclick="showAdminPage('members')"><span class="admin-tile-icon">♙</span><strong>Member Management</strong><small>Add, view and manage residents</small></button>
+        <button type="button" class="admin-glass-tile" onclick="showAdminPage('registrations')"><span class="admin-tile-icon">✓</span><strong>Registration Approval</strong><small>Review new member requests</small></button>
+        <button type="button" class="admin-glass-tile" onclick="showAdminPage('schedule')"><span class="admin-tile-icon">◷</span><strong>Schedule Management</strong><small>Time settings and lottery</small></button>
+        <button type="button" class="admin-glass-tile" onclick="showAdminPage('messages')"><span class="admin-tile-icon">✉</span><strong>Messages &amp; Complaints</strong><small>Read and reply to members</small></button>
+        <button type="button" class="admin-glass-tile" onclick="showAdminPage('pg')"><span class="admin-tile-icon">⌂</span><strong>PG Profile Settings</strong><small>PG photo and information</small></button>
+        <button type="button" class="admin-glass-tile" onclick="showAdminPage('history')"><span class="admin-tile-icon">◴</span><strong>Daily Schedule</strong><small>View today's morning and evening plan</small></button>
+        <button type="button" class="admin-glass-tile" onclick="showAdminPage('settings')"><span class="admin-tile-icon">⚙</span><strong>App Settings</strong><small>Theme and application controls</small></button>
+      </div>
+    </section>
 
+    <section class="admin-subpage hidden" id="adminPageMembers">
+      <button type="button" class="admin-back-button" onclick="showAdminPage('home')">← Back to Dashboard</button>
+      <div class="admin-page-heading"><span class="admin-eyebrow">RESIDENTS</span><h2>Member Management</h2><p class="muted">Add new residents and manage approved members.</p></div>
     <!-- 1. ADD MEMBER -->
     <h3>Add New Member</h3>
     <input type="text" id="newMemberName"
@@ -270,20 +363,6 @@ body.light-mode hr{border-color:#cbd5e1}
 
     <hr>
 
-    <!-- 2. REGISTRATION REQUESTS -->
-    <h3>Member Registration Requests</h3>
-    <p class="muted">
-      Approve or reject verified member registrations.
-    </p>
-
-    <button class="secondary" onclick="loadRegistrations()">
-      Refresh Requests
-    </button>
-
-    <div id="registrationList" class="muted">Loading...</div>
-
-    <hr style="margin:20px 0;">
-
     <!-- 3. APPROVED MEMBERS: click a profile to see its details and messages -->
     <h3>Approved Members</h3>
 
@@ -294,7 +373,18 @@ body.light-mode hr{border-color:#cbd5e1}
     <div id="approvedMembersList" class="admin-member-grid">
       Loading approved members...
     </div>
+    </section>
 
+    <section class="admin-subpage hidden" id="adminPageRegistrations">
+      <button type="button" class="admin-back-button" onclick="showAdminPage('home')">← Back to Dashboard</button>
+      <div class="admin-page-heading"><span class="admin-eyebrow">NEW ACCOUNTS</span><h2>Registration Approval</h2><p class="muted">Approve or reject verified member registrations.</p></div>
+      <button class="secondary" onclick="loadRegistrations()">Refresh Requests</button>
+      <div id="registrationList" class="muted">Loading...</div>
+    </section>
+
+    <section class="admin-subpage hidden" id="adminPageSchedule">
+      <button type="button" class="admin-back-button" onclick="showAdminPage('home')">← Back to Dashboard</button>
+      <div class="admin-page-heading"><span class="admin-eyebrow">TIME &amp; ROUTINE</span><h2>Schedule Management</h2><p class="muted">Time Settings and Lottery Management are kept together.</p></div>
     <hr>
 
     <!-- 4. TIME MANAGEMENT -->
@@ -365,46 +455,92 @@ body.light-mode hr{border-color:#cbd5e1}
     </button>
 
     <p class="status" id="adminMessage"></p>
+    </section>
 
-    <hr>
+    <section class="admin-subpage hidden" id="adminPageMessages">
+      <button type="button" class="admin-back-button" onclick="showAdminPage('home')">← Back to Dashboard</button>
+      <div class="admin-page-heading"><span class="admin-eyebrow">RESIDENT SUPPORT</span><h2>Messages &amp; Complaints</h2><p class="muted">Member enquiries and complaints will appear here.</p></div>
+      <button type="button" class="secondary" onclick="loadAdminContactMessages()">Refresh Messages</button>
+      <div id="adminContactMessages" class="muted">Tap Refresh Messages to load member messages.</div>
+    </section>
 
+    <section class="admin-subpage hidden" id="adminPagePG">
+      <button type="button" class="admin-back-button" onclick="showAdminPage('home')">← Back to Dashboard</button>
+      <div class="admin-page-heading"><span class="admin-eyebrow">RESIDENCE DETAILS</span><h2>PG Profile Settings</h2><p class="muted">Update PG information and photo below.</p></div>
+      <p class="muted">Use the PG Profile section on the dashboard below to edit details.</p>
+      <button type="button" onclick="document.getElementById('pgConfigurationCenter').scrollIntoView({behavior:'smooth',block:'start'})">Open PG Profile Editor</button>
+    </section>
 
+    <section class="admin-subpage hidden" id="adminPageHistory">
+      <button type="button" class="admin-back-button" onclick="showAdminPage('home')">← Back to Dashboard</button>
+      <div class="admin-page-heading"><span class="admin-eyebrow">DAILY OVERVIEW</span><h2>Today's Schedule</h2><p class="muted">Review the current morning and evening schedule.</p></div>
+      <div class="schedule"><div><h3>Morning Session</h3><div id="adminMorningSchedule" class="muted">Use the dashboard schedule below.</div><button type="button" onclick="loadSession('morning','morningSchedule')">Refresh Morning</button></div><div><h3>Evening Session</h3><div id="adminEveningSchedule" class="muted">Use the dashboard schedule below.</div><button type="button" onclick="loadSession('evening','eveningSchedule')">Refresh Evening</button></div></div>
+      <p class="muted" style="margin-top:12px">Full schedule is also available in the dashboard's Today's Schedule section.</p>
+    </section>
+
+    <section class="admin-subpage hidden" id="adminPageSettings">
+      <button type="button" class="admin-back-button" onclick="showAdminPage('home')">← Back to Dashboard</button>
+      <div class="admin-page-heading"><span class="admin-eyebrow">PREFERENCES</span><h2>App Settings</h2><p class="muted">Change dashboard appearance.</p></div>
+      <button type="button" class="secondary" onclick="toggleTheme()">Toggle Light / Dark Theme</button>
+    </section>
   </div>
 
-  <!-- 6. PG CONFIGURATION CENTER + PG PROFILE -->
-  <div class="card" id="pgConfigurationCenter">
-    <h2>PG Configuration Center</h2>
-    <section class="pg-profile-card" style="margin:14px 0 20px;padding:18px;border:1px solid var(--panel-border,rgba(148,163,184,.25));border-radius:18px;background:var(--panel,rgba(23,35,56,.82));">
-      <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;">
-        <img id="pgProfilePhoto" src="" alt="PG Cover Photo" style="width:124px;height:104px;object-fit:cover;border-radius:14px;background:#263750;border:1px solid #64748b;" onerror="this.style.display='none'">
-        <div style="flex:1;min-width:180px;">
-          <h3 id="pgProfileName" style="margin:0 0 7px;">Your PG Name</h3>
+  <!-- 6. COMPACT PG PROFILE, ATTACHED TO THE MAIN DASHBOARD -->
+  <section class="pg-dashboard-section hidden member-page-card" id="pgConfigurationCenter" aria-label="PG profile and configuration">
+    <button type="button" class="member-back-button" onclick="showMemberPage('home')">← Back to Dashboard</button>
+    <div class="pg-dashboard-heading">
+      <div>
+        <span class="pg-eyebrow">YOUR RESIDENCE</span>
+        <h2>PG Profile</h2>
+      </div>
+      <span class="pg-live-badge"><span></span> Dashboard</span>
+    </div>
+    <div class="pg-profile-card">
+      <div class="pg-profile-main">
+        <div class="pg-photo-frame">
+          <img id="pgProfilePhoto" src="" alt="PG photo" onerror="this.style.display='none';document.getElementById('pgPhotoPlaceholder').style.display='grid'">
+          <div id="pgPhotoPlaceholder" class="pg-photo-placeholder" aria-label="PG photo not added">
+            <span class="pg-photo-placeholder-icon">⌂</span>
+            <span>PG Photo</span>
+          </div>
+        </div>
+        <div class="pg-profile-details">
+          <h3 id="pgProfileName">Your PG Name</h3>
           <p id="pgProfileAddress" class="muted">PG address will appear here.</p>
-          <p id="pgProfileContact" class="muted" style="margin-top:5px;">Contact number will appear here.</p>
-          <p id="pgProfileResidents" class="muted" style="margin-top:5px;">Active Residents: Loading...</p>
+          <div class="pg-meta-row">
+            <span id="pgProfileContact" class="pg-meta-chip">Contact number not added</span>
+            <span id="pgProfileResidents" class="pg-meta-chip">Active Residents: Loading...</span>
+          </div>
         </div>
       </div>
-      <div id="pgProfileAdminEditor" class="hidden" style="margin-top:18px;padding-top:15px;border-top:1px solid var(--panel-border,rgba(148,163,184,.25));">
-        <h3>Edit PG Profile</h3>
-        <label for="pgNameInput">PG Name</label>
-        <input id="pgNameInput" type="text" maxlength="100" placeholder="Enter PG name">
-        <label for="pgAddressInput">PG Address</label>
-        <textarea id="pgAddressInput" rows="2" maxlength="500" placeholder="Enter complete PG address"></textarea>
-        <label for="pgContactInput">Contact Number</label>
-        <input id="pgContactInput" type="tel" maxlength="30" placeholder="Enter contact number">
-        <label for="pgPhotoInput">PG Cover Photo</label>
-        <input id="pgPhotoInput" type="file" accept="image/*">
-        <p class="muted">This PG photo is visible to all logged-in residents. Only Admin can upload or replace it.</p>
-        <button type="button" onclick="savePGProfile()">Save / Update PG Profile</button>
-        <p id="pgProfileStatus" class="status" aria-live="polite"></p>
+      <div id="pgProfileAdminEditor" class="hidden pg-admin-editor">
+        <details class="pg-edit-details" id="pgEditDetails">
+          <summary>⚙️ Edit PG details &amp; upload PG photo</summary>
+          <div class="pg-edit-fields">
+            <label for="pgNameInput">PG Name</label>
+            <input id="pgNameInput" type="text" maxlength="100" placeholder="Enter PG name">
+            <label for="pgAddressInput">PG Address</label>
+            <textarea id="pgAddressInput" rows="2" maxlength="500" placeholder="Enter complete PG address"></textarea>
+            <label for="pgContactInput">Contact Number</label>
+            <input id="pgContactInput" type="tel" maxlength="30" placeholder="Enter contact number">
+            <label for="pgPhotoInput">PG Photo</label>
+            <input id="pgPhotoInput" type="file" accept="image/*">
+            <p class="muted pg-photo-help">Add a clear photo of your PG. All logged-in residents can view it; only Admin can change it.</p>
+            <button type="button" onclick="savePGProfile()">Save PG Profile</button>
+            <p id="pgProfileStatus" class="status" aria-live="polite"></p>
+          </div>
+        </details>
       </div>
-    </section>
-    <h3>PG Schedule Settings</h3>
-    <p id="settingsInfo" class="muted">Loading settings...</p>
-  </div>
+    </div>
+    <div class="pg-schedule-info">
+      <span>PG Schedule Settings</span>
+      <p id="settingsInfo" class="muted">Loading settings...</p>
+    </div>
+  </section>
 
   <!-- 7. TODAY'S SCHEDULE -->
-  <div class="card">
+  <div class="card hidden member-page-card" id="memberSchedulePage">
+    <button type="button" class="member-back-button" onclick="showMemberPage('home')">← Back to Dashboard</button>
     <h2>Today's Schedule</h2>
 
     <div class="schedule">
@@ -440,6 +576,42 @@ body.light-mode hr{border-color:#cbd5e1}
 <footer>© 2026 Smart PG TimeMate</footer>
 </div>
 <script>
+// MEMBER DASHBOARD PAGE NAVIGATION
+function showMemberPage(page){
+  if(currentIsAdmin || !currentUser) return;
+  const home=document.getElementById("memberHomePage");
+  const header=document.getElementById("dashboardHeader");
+  if(home) home.classList.toggle("hidden",page!=="home");
+  if(header) header.classList.add("admin-shared-header-hidden");
+  const targets={profile:"memberProfileCard",schedule:"memberSchedulePage",bathroom:"bathroomLiveCard",notifications:"bathroomLiveCard",messages:"memberMessagesPage",pg:"pgConfigurationCenter",history:"bathroomLiveCard"};
+  const ids=["memberProfileCard","memberSchedulePage","bathroomLiveCard","memberMessagesPage","pgConfigurationCenter"];
+  ids.forEach(id=>{const el=document.getElementById(id);if(el) el.classList.toggle("hidden",page==="home" || targets[page]!==id);});
+  if(page==="messages") loadMyContactMessages();
+  if(page==="bathroom" || page==="notifications" || page==="history") setupBathroomFeatures();
+  if(page==="schedule" || page==="history"){loadSession("morning","morningSchedule");loadSession("evening","eveningSchedule");}
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+// ADMIN DASHBOARD PAGE NAVIGATION
+function showAdminPage(page){
+  if(!currentIsAdmin) return;
+  const home=document.getElementById("adminHomePage");
+  if(home) home.classList.toggle("hidden",page!=="home");
+  const pages={members:"adminPageMembers",registrations:"adminPageRegistrations",schedule:"adminPageSchedule",messages:"adminPageMessages",pg:"adminPagePG",history:"adminPageHistory",settings:"adminPageSettings"};
+  Object.entries(pages).forEach(([key,id])=>{
+    const el=document.getElementById(id);
+    if(el) el.classList.toggle("hidden",page!==key);
+  });
+  if(page==="registrations") loadRegistrations();
+  if(page==="messages") loadAdminContactMessages();
+  const pg=document.getElementById("pgConfigurationCenter");
+  if(pg) pg.classList.toggle("hidden",page!=="pg");
+  if(page==="pg"){
+    if(pg) pg.scrollIntoView({behavior:"smooth",block:"start"});
+  }
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
  // SUPABASE CONFIGURATION
 const SUPABASE_URL = "https://mxiouxwmerpnjxyrmzoo.supabase.co";
 const SUPABASE_KEY = "sb_publishable_r_lJ-CUj3ZRMcoiwRRIwMA_uJwjucYL";
@@ -599,15 +771,12 @@ async function updateNewPassword(){
 // OPEN/CLOSE THE MEMBER MESSAGES PAGE
 function openMemberMessages(){
   if(currentIsAdmin) return;
-  const dashboard = document.getElementById("dashboard");
-  dashboard.classList.add("message-view");
-  document.getElementById("memberMessagesPage").classList.remove("hidden");
-  loadMyContactMessages();
+  showMemberPage("messages");
 }
 
 function closeMemberMessages(){
-  document.getElementById("memberMessagesPage").classList.add("hidden");
-  document.getElementById("dashboard").classList.remove("message-view");
+  if(currentIsAdmin) return;
+  showMemberPage("home");
 }
 
 // SEND MEMBER CONTACT MESSAGE
@@ -932,6 +1101,34 @@ async function login(){
   }
   await showDashboard(data.user);
 }
+ // Load only the logged-in member's own private profile photo.
+async function loadMyProfilePhoto(photoPath){
+  const img = document.getElementById("myProfilePhoto");
+  const status = document.getElementById("myProfilePhotoStatus");
+  if(!img || !status || !currentUser || currentIsAdmin) return;
+
+  img.style.display = "none";
+  img.removeAttribute("src");
+  if(!photoPath){
+    status.textContent = "You have not uploaded a profile photo yet.";
+    return;
+  }
+
+  status.textContent = "Loading your private photo...";
+  try{
+    const {data,error} = await db.storage
+      .from("member-photos")
+      .createSignedUrl(photoPath, 3600);
+    if(error) throw error;
+    if(!data || !data.signedUrl) throw new Error("Could not create a private photo link.");
+    img.onload = ()=>{ status.textContent = "Your profile photo"; img.style.display = "block"; };
+    img.onerror = ()=>{ img.style.display = "none"; status.textContent = "Photo could not be displayed. Please upload it again."; };
+    img.src = data.signedUrl;
+  }catch(error){
+    status.textContent = "Photo loading error: " + (error.message || String(error));
+  }
+}
+
  // MEMBER PHOTO UPLOAD — private Storage + secure RPC updates only this member's photo field
 async function uploadMemberPhoto(){
   const message = document.getElementById("photoMessage");
@@ -961,8 +1158,9 @@ async function uploadMemberPhoto(){
     if(updateError) throw new Error("Photo file uploaded, but profile save failed: " + updateError.message + ". Please run the Member Photo SQL setup in Supabase.");
     if(updateData === false) throw new Error("No registration record was found for this account. Please contact Admin.");
 
-    message.textContent = "Profile photo saved. Only Admin can view it.";
+    message.textContent = "Profile photo saved successfully. You and Admin can view it.";
     fileInput.value = "";
+    await loadMyProfilePhoto(filePath);
   } catch(error) {
     message.textContent = error.message || String(error);
   } finally {
@@ -980,7 +1178,9 @@ async function showDashboard(user){
     "Logged in as: " + user.email;
 
   document.getElementById("memberProfileCard").classList.add("hidden");
+  document.getElementById("memberHomePage").classList.add("hidden");
   document.getElementById("memberMessagesPage").classList.add("hidden");
+  document.getElementById("dashboard").classList.remove("member-mode");
   document.getElementById("photoUploadArea").classList.add("hidden");
 
   const {data:profile,error} = await db.from("profiles")
@@ -1007,6 +1207,12 @@ async function showDashboard(user){
       "Account Type: Administrator";
 
     document.getElementById("adminPanel").classList.remove("hidden");
+    document.getElementById("memberHomePage").classList.add("hidden");
+    document.getElementById("dashboard").classList.add("admin-mode");
+    document.getElementById("dashboard").classList.remove("member-mode");
+    showAdminPage("home");
+    const sharedHeader=document.getElementById("dashboardHeader");
+    if(sharedHeader) sharedHeader.classList.add("admin-shared-header-hidden");
 
     await loadDashboard();
     await loadRegistrations();
@@ -1017,6 +1223,10 @@ async function showDashboard(user){
   }
 
   // MEMBER REGISTRATION CHECK
+  document.getElementById("dashboard").classList.remove("admin-mode");
+  document.getElementById("dashboard").classList.add("member-mode");
+  const sharedHeader=document.getElementById("dashboardHeader");
+  if(sharedHeader) sharedHeader.classList.remove("admin-shared-header-hidden");
   const {data:registration,error:regError} =
     await db.from("member_registrations")
     .select("id,status,photo_url,full_name,room_number,email")
@@ -1093,10 +1303,12 @@ async function showDashboard(user){
   // SHOW PHOTO UPLOAD
   document.getElementById("photoUploadArea").classList.remove("hidden");
 
-  // Member photos are intentionally not displayed in Member accounts; Admin-only views load them.
+  // Show only this member's own photo. Other members' photos remain private.
+  await loadMyProfilePhoto(registration.photo_url);
 
-  // Member messages are opened only from the profile button.
-  document.getElementById("memberMessagesPage").classList.add("hidden");
+  // Start approved members on the new glass tile dashboard.
+  document.getElementById("memberHomeWelcome").textContent = "Welcome, " + (registration.full_name || user.email || "Member");
+  showMemberPage("home");
 
   await loadDashboard();
   await loadMyContactMessages();
@@ -1469,7 +1681,7 @@ async function setMemberActive(memberId,active,memberName){
 async function loadPGProfile(){
   const editor=document.getElementById("pgProfileAdminEditor");
   if(editor) editor.classList.toggle("hidden",!currentIsAdmin);
-  const {data,error}=await db.from("pg_profile").select("id,pg_name,address,contact_number,photo_url").eq("id",1).maybeSingle();
+  const {data,error}=await db.from("pg_profile").select("id,pg_name,address,contact_number,photo_url,updated_at").eq("id",1).maybeSingle();
   if(error){
     document.getElementById("pgProfileStatus")?.replaceChildren(document.createTextNode("PG Profile setup is pending. Please run the PG Profile SQL and create the pg-assets storage bucket in Supabase. Details: "+error.message));
     return;
@@ -1479,7 +1691,14 @@ async function loadPGProfile(){
   document.getElementById("pgProfileAddress").textContent=profile.address||"PG address will appear here.";
   document.getElementById("pgProfileContact").textContent=profile.contact_number?"Contact: "+profile.contact_number:"Contact number will appear here.";
   const photo=document.getElementById("pgProfilePhoto");
-  if(profile.photo_url){photo.src=profile.photo_url+(profile.photo_url.includes("?")?"&":"?")+"v="+encodeURIComponent(profile.updated_at||Date.now());photo.style.display="block";}else{photo.removeAttribute("src");photo.style.display="none";}
+  const placeholder=document.getElementById("pgPhotoPlaceholder");
+  if(profile.photo_url){
+    photo.onerror=()=>{photo.style.display="none";if(placeholder)placeholder.style.display="grid";};
+    photo.onload=()=>{photo.style.display="block";if(placeholder)placeholder.style.display="none";};
+    photo.src=profile.photo_url+(profile.photo_url.includes("?")?"&":"?")+"v="+encodeURIComponent(profile.updated_at||Date.now());
+  }else{
+    photo.removeAttribute("src");photo.style.display="none";if(placeholder)placeholder.style.display="grid";
+  }
   if(currentIsAdmin){
     document.getElementById("pgNameInput").value=profile.pg_name||"";
     document.getElementById("pgAddressInput").value=profile.address||"";
@@ -1503,6 +1722,7 @@ async function savePGProfile(){
   saveButton.disabled=true;status.textContent="Saving PG Profile...";
   try{
     let photoUrl=document.getElementById("pgProfilePhoto").getAttribute("src")||null;
+    if(photoUrl){photoUrl=photoUrl.split("?")[0];}
     if(file){
       const ext=(file.name.split('.').pop()||'jpg').toLowerCase().replace(/[^a-z0-9]/g,'')||'jpg';
       const path='pg-profile/cover-'+Date.now()+'.'+ext;
