@@ -131,15 +131,6 @@ body.light-mode .admin-welcome-card{background:linear-gradient(135deg,rgba(219,2
 body.light-mode .member-welcome-card{background:linear-gradient(135deg,rgba(219,234,254,.95),rgba(237,233,254,.9))}body.light-mode .member-glass-tile{color:#172033;background:linear-gradient(145deg,rgba(219,234,254,.9),rgba(255,255,255,.94));border-color:rgba(100,116,139,.25)}body.light-mode .member-glass-tile small{color:#64748b}body.light-mode .member-tile-icon{color:#1d4ed8;background:rgba(59,130,246,.12)}
 @media(max-width:480px){.member-tile-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.member-glass-tile{min-height:132px;padding:13px 11px;border-radius:16px}.member-glass-tile strong{font-size:12px}.member-glass-tile small{font-size:10px}.member-welcome-card{padding:17px}.member-welcome-card h2{font-size:22px}}
 
-
-/* Shared PG photo hero shown on both dashboards */
-.pg-dashboard-hero{display:flex;align-items:center;justify-content:center;gap:16px;text-align:left;max-width:520px;margin:0 auto 20px;padding:14px 22px;border:1px solid rgba(148,163,184,.28);border-radius:20px;background:linear-gradient(135deg,rgba(14,165,233,.13),rgba(124,58,237,.13),rgba(15,23,42,.32));backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 12px 32px rgba(0,0,0,.17)}
-.pg-dashboard-hero-photo{width:76px;height:76px;flex:0 0 76px;border-radius:16px;object-fit:cover;border:2px solid rgba(147,197,253,.65);background:rgba(96,165,250,.12)}
-.pg-dashboard-hero-placeholder{width:76px;height:76px;flex:0 0 76px;display:grid;place-items:center;border-radius:16px;border:1px solid rgba(147,197,253,.35);background:rgba(96,165,250,.12);font-size:34px;color:#93c5fd}
-.pg-dashboard-hero-copy{min-width:0}.pg-dashboard-hero-copy span{font-size:10px;letter-spacing:2px;font-weight:800;color:#93c5fd}.pg-dashboard-hero-copy h3{font-size:18px;margin:5px 0 3px;overflow-wrap:anywhere}.pg-dashboard-hero-copy p{font-size:12px;color:var(--muted);margin:0;line-height:1.45}
-body.light-mode .pg-dashboard-hero{background:linear-gradient(135deg,rgba(219,234,254,.9),rgba(237,233,254,.85));border-color:rgba(100,116,139,.25)}
-@media(max-width:480px){.pg-dashboard-hero{padding:12px 14px;gap:12px;margin-bottom:14px}.pg-dashboard-hero-photo,.pg-dashboard-hero-placeholder{width:64px;height:64px;flex-basis:64px;border-radius:13px}.pg-dashboard-hero-copy h3{font-size:16px}}
-
 </style>
 </head>
 <body>
@@ -210,11 +201,6 @@ body.light-mode .pg-dashboard-hero{background:linear-gradient(135deg,rgba(219,23
     <div class="member-welcome-card">
       <div><span class="member-eyebrow">SMART PG TIMEMATE</span><h2>Member Dashboard</h2><p id="memberHomeWelcome" class="muted">Welcome to your personal space.</p></div>
       <div class="member-home-actions"><button type="button" class="secondary" onclick="toggleTheme()">☀️ Theme</button><button type="button" class="danger" onclick="logout()">Logout</button></div>
-    </div>
-    <div class="pg-dashboard-hero" aria-label="PG identity">
-      <img id="memberDashboardPGPhoto" class="pg-dashboard-hero-photo hidden" alt="PG photo">
-      <div id="memberDashboardPGPlaceholder" class="pg-dashboard-hero-placeholder">⌂</div>
-      <div class="pg-dashboard-hero-copy"><span>YOUR RESIDENCE</span><h3 id="memberDashboardPGName">Smart PG</h3><p id="memberDashboardPGAddress">Welcome to your PG community</p></div>
     </div>
     <div class="member-tile-grid">
       <button type="button" class="member-glass-tile" onclick="showMemberPage('profile')"><span class="member-tile-icon">♙</span><strong>My Profile</strong><small>Your personal details and photo</small></button>
@@ -303,23 +289,14 @@ body.light-mode .pg-dashboard-hero{background:linear-gradient(135deg,rgba(219,23
         <button class="secondary" onclick="adminFinishBathroomUse()">Mark Exit</button>
       </div>
     </div>
-  </div>
-
-  <!-- MEMBER NOTIFICATIONS PAGE -->
-  <div class="card hidden member-page-card" id="memberNotificationsPage">
-    <button type="button" class="member-back-button" onclick="showMemberPage('home')">← Back to Dashboard</button>
-    <h2>Phone Notifications</h2>
-    <p class="muted">Enable notifications on this device to receive bathroom updates, even when you are not checking the app.</p>
+    <hr>
+    <h3>Today's Bathroom History</h3>
+    <div id="bathroomHistory" class="muted">Loading today's history...</div>
+    <hr>
+    <h3>Phone Notifications</h3>
+    <p class="muted">Enable notifications once on this device to receive bathroom updates.</p>
     <button class="secondary" onclick="enablePushNotifications()">Enable Notifications</button>
     <p id="pushStatus" class="status" aria-live="polite"></p>
-  </div>
-
-  <!-- MEMBER BATHROOM HISTORY PAGE -->
-  <div class="card hidden member-page-card" id="memberBathroomHistoryPage">
-    <button type="button" class="member-back-button" onclick="showMemberPage('home')">← Back to Dashboard</button>
-    <h2>Bathroom History</h2>
-    <p class="muted">Today's recorded bathroom entry and exit activity.</p>
-    <div id="bathroomHistory" class="muted">Loading today's history...</div>
   </div>
 
   <!-- MEMBER MESSAGES PAGE -->
@@ -358,17 +335,13 @@ body.light-mode .pg-dashboard-hero{background:linear-gradient(135deg,rgba(219,23
         <div><span class="admin-eyebrow">SMART PG TIMEMATE</span><h2>Admin Dashboard</h2><p class="muted">Manage your PG from one place.</p></div>
         <div class="admin-home-actions"><button type="button" class="secondary" id="themeToggle" onclick="toggleTheme()">☀️ Light Mode</button><button type="button" class="danger" onclick="logout()">Logout</button></div>
       </div>
-      <div class="pg-dashboard-hero" aria-label="PG identity">
-        <img id="adminDashboardPGPhoto" class="pg-dashboard-hero-photo hidden" alt="PG photo">
-        <div id="adminDashboardPGPlaceholder" class="pg-dashboard-hero-placeholder">⌂</div>
-        <div class="pg-dashboard-hero-copy"><span>YOUR RESIDENCE</span><h3 id="adminDashboardPGName">Smart PG</h3><p id="adminDashboardPGAddress">Manage your PG community</p></div>
-      </div>
       <div class="admin-tile-grid">
         <button type="button" class="admin-glass-tile" onclick="showAdminPage('members')"><span class="admin-tile-icon">♙</span><strong>Member Management</strong><small>Add, view and manage residents</small></button>
         <button type="button" class="admin-glass-tile" onclick="showAdminPage('registrations')"><span class="admin-tile-icon">✓</span><strong>Registration Approval</strong><small>Review new member requests</small></button>
         <button type="button" class="admin-glass-tile" onclick="showAdminPage('schedule')"><span class="admin-tile-icon">◷</span><strong>Schedule Management</strong><small>Time settings and lottery</small></button>
         <button type="button" class="admin-glass-tile" onclick="showAdminPage('messages')"><span class="admin-tile-icon">✉</span><strong>Messages &amp; Complaints</strong><small>Read and reply to members</small></button>
-        <button type="button" class="admin-glass-tile" onclick="showAdminPage('pg')"><span class="admin-tile-icon">⌂</span><strong>PG Profile Settings</strong><small>PG photo and information</small></button>
+        <button type="button" class="admin-glass-tile" onclick="showAdminPage('pg')"><span class="admin-tile-icon">⌂</span><strong>PG Profile Settings</strong><small>Update PG photo and information</small></button>
+        <button type="button" class="admin-glass-tile" onclick="showAdminPage('notifications')"><span class="admin-tile-icon">♧</span><strong>Send Notification</strong><small>Send an update to registered devices</small></button>
         <button type="button" class="admin-glass-tile" onclick="showAdminPage('history')"><span class="admin-tile-icon">◴</span><strong>Daily Schedule</strong><small>View today's morning and evening plan</small></button>
         <button type="button" class="admin-glass-tile" onclick="showAdminPage('settings')"><span class="admin-tile-icon">⚙</span><strong>App Settings</strong><small>Theme and application controls</small></button>
       </div>
@@ -494,9 +467,27 @@ body.light-mode .pg-dashboard-hero{background:linear-gradient(135deg,rgba(219,23
 
     <section class="admin-subpage hidden" id="adminPagePG">
       <button type="button" class="admin-back-button" onclick="showAdminPage('home')">← Back to Dashboard</button>
-      <div class="admin-page-heading"><span class="admin-eyebrow">RESIDENCE DETAILS</span><h2>PG Profile Settings</h2><p class="muted">Update PG information and photo below.</p></div>
-      <p class="muted">Use the PG Profile section on the dashboard below to edit details.</p>
-      <button type="button" onclick="document.getElementById('pgConfigurationCenter').scrollIntoView({behavior:'smooth',block:'start'})">Open PG Profile Editor</button>
+      <div class="admin-page-heading"><span class="admin-eyebrow">RESIDENCE DETAILS</span><h2>PG Profile Settings</h2><p class="muted">Manage the PG name, address, contact number and PG cover photo.</p></div>
+      <div class="card" style="background:rgba(255,255,255,.045);border:1px solid rgba(148,163,184,.25);backdrop-filter:blur(18px);">
+        <h3>PG Photo &amp; Details</h3>
+        <p class="muted">The PG photo and information are visible to logged-in residents. Only Admin can update them.</p>
+        <button type="button" onclick="openPGProfileEditor()">Open PG Profile Editor</button>
+      </div>
+    </section>
+
+    <section class="admin-subpage hidden" id="adminPageNotifications">
+      <button type="button" class="admin-back-button" onclick="showAdminPage('home')">← Back to Dashboard</button>
+      <div class="admin-page-heading"><span class="admin-eyebrow">RESIDENT ANNOUNCEMENTS</span><h2>Send Notification</h2><p class="muted">Send an announcement to devices that have enabled notifications.</p></div>
+      <div class="card" style="background:linear-gradient(145deg,rgba(30,64,175,.22),rgba(15,23,42,.55));border:1px solid rgba(147,197,253,.3);backdrop-filter:blur(20px);box-shadow:0 18px 45px rgba(0,0,0,.2);">
+        <h3>♧ New PG Announcement</h3>
+        <label for="adminNotificationTitle">Notification Title</label>
+        <input id="adminNotificationTitle" type="text" maxlength="80" placeholder="Example: Important PG Notice">
+        <label for="adminNotificationBody">Message</label>
+        <textarea id="adminNotificationBody" rows="4" maxlength="500" placeholder="Write your announcement for all residents..."></textarea>
+        <button type="button" onclick="sendAdminNotification()">Send Notification</button>
+        <p id="adminNotificationStatus" class="status" aria-live="polite"></p>
+        <p class="muted" style="font-size:12px">Only devices where the resident has enabled notifications and registered a token can receive this message.</p>
+      </div>
     </section>
 
     <section class="admin-subpage hidden" id="adminPageHistory">
@@ -543,7 +534,7 @@ body.light-mode .pg-dashboard-hero{background:linear-gradient(135deg,rgba(219,23
       </div>
       <div id="pgProfileAdminEditor" class="hidden pg-admin-editor">
         <details class="pg-edit-details" id="pgEditDetails">
-          <summary>⚙️ Edit PG details &amp; upload PG photo</summary>
+          <summary>⚙️ PG Profile Settings — Edit details &amp; update PG photo</summary>
           <div class="pg-edit-fields">
             <label for="pgNameInput">PG Name</label>
             <input id="pgNameInput" type="text" maxlength="100" placeholder="Enter PG name">
@@ -611,13 +602,12 @@ function showMemberPage(page){
   const header=document.getElementById("dashboardHeader");
   if(home) home.classList.toggle("hidden",page!=="home");
   if(header) header.classList.add("admin-shared-header-hidden");
-  const targets={profile:"memberProfileCard",schedule:"memberSchedulePage",bathroom:"bathroomLiveCard",notifications:"memberNotificationsPage",messages:"memberMessagesPage",pg:"pgConfigurationCenter",history:"memberBathroomHistoryPage"};
-  const ids=["memberProfileCard","memberSchedulePage","bathroomLiveCard","memberNotificationsPage","memberBathroomHistoryPage","memberMessagesPage","pgConfigurationCenter"];
+  const targets={profile:"memberProfileCard",schedule:"memberSchedulePage",bathroom:"bathroomLiveCard",notifications:"bathroomLiveCard",messages:"memberMessagesPage",pg:"pgConfigurationCenter",history:"bathroomLiveCard"};
+  const ids=["memberProfileCard","memberSchedulePage","bathroomLiveCard","memberMessagesPage","pgConfigurationCenter"];
   ids.forEach(id=>{const el=document.getElementById(id);if(el) el.classList.toggle("hidden",page==="home" || targets[page]!==id);});
   if(page==="messages") loadMyContactMessages();
-  if(page==="bathroom" || page==="history") setupBathroomFeatures();
-  if(page==="notifications") { const status=document.getElementById("pushStatus"); if(status && "Notification" in window) status.textContent=Notification.permission==="granted"?"Notifications are allowed on this device.":"Notifications are not enabled on this device yet."; }
-  if(page==="schedule") {loadSession("morning","morningSchedule");loadSession("evening","eveningSchedule");}
+  if(page==="bathroom" || page==="notifications" || page==="history") setupBathroomFeatures();
+  if(page==="schedule" || page==="history"){loadSession("morning","morningSchedule");loadSession("evening","eveningSchedule");}
   window.scrollTo({top:0,behavior:"smooth"});
 }
 
@@ -626,7 +616,7 @@ function showAdminPage(page){
   if(!currentIsAdmin) return;
   const home=document.getElementById("adminHomePage");
   if(home) home.classList.toggle("hidden",page!=="home");
-  const pages={members:"adminPageMembers",registrations:"adminPageRegistrations",schedule:"adminPageSchedule",messages:"adminPageMessages",pg:"adminPagePG",history:"adminPageHistory",settings:"adminPageSettings"};
+  const pages={members:"adminPageMembers",registrations:"adminPageRegistrations",schedule:"adminPageSchedule",messages:"adminPageMessages",pg:"adminPagePG",notifications:"adminPageNotifications",history:"adminPageHistory",settings:"adminPageSettings"};
   Object.entries(pages).forEach(([key,id])=>{
     const el=document.getElementById(id);
     if(el) el.classList.toggle("hidden",page!==key);
@@ -639,6 +629,15 @@ function showAdminPage(page){
     if(pg) pg.scrollIntoView({behavior:"smooth",block:"start"});
   }
   window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function openPGProfileEditor(){
+  if(!currentIsAdmin)return;
+  const pg=document.getElementById("pgConfigurationCenter");
+  const details=document.getElementById("pgEditDetails");
+  if(pg)pg.classList.remove("hidden");
+  if(details)details.open=true;
+  if(pg)pg.scrollIntoView({behavior:"smooth",block:"start"});
 }
 
  // SUPABASE CONFIGURATION
@@ -1089,31 +1088,40 @@ async function sendBathroomPush(eventType,session){
   try{
     const {data:{session:authSession}}=await db.auth.getSession();
     if(!authSession)return;
-
-    // The deployed bathroom-push Edge Function expects title and body.
-    // Keep the event/session fields as additional context for future routing.
-    const isEntry = eventType === "entered";
-    const title = isEntry ? "Bathroom is in use" : "Bathroom is available";
-    const message = isEntry
-      ? "A PG member has started using the bathroom."
-      : "The bathroom is now available.";
-
+    const isEntry=eventType==="entered";
+    const title=isEntry?"Bathroom is in use":"Bathroom is available";
+    const message=isEntry?"A PG member has started using the bathroom.":"The bathroom is now available.";
     const response=await fetch(SUPABASE_URL+"/functions/v1/bathroom-push",{
       method:"POST",
-      headers:{
-        "Content-Type":"application/json",
-        "Authorization":"Bearer "+authSession.access_token,
-        "apikey":SUPABASE_KEY
-      },
+      headers:{"Content-Type":"application/json","Authorization":"Bearer "+authSession.access_token,"apikey":SUPABASE_KEY},
       body:JSON.stringify({title:title,body:message,event:eventType,session_id:session})
     });
-    if(!response.ok){
-      const responseBody=await response.text();
-      console.warn("Push dispatch not ready:",responseBody);
-    }
-  }catch(err){
-    console.warn("Push dispatch error:",err);
-  }
+    if(!response.ok){const body=await response.text();console.warn("Push dispatch not ready:",body);}
+  }catch(err){console.warn("Push dispatch error:",err);}
+}
+
+async function sendAdminNotification(){
+  const status=document.getElementById("adminNotificationStatus");
+  const title=document.getElementById("adminNotificationTitle").value.trim();
+  const message=document.getElementById("adminNotificationBody").value.trim();
+  if(!currentUser||!currentIsAdmin){status.textContent="Only Admin can send announcements.";return;}
+  if(!title||!message){status.textContent="Please enter both a title and a message.";return;}
+  const button=document.querySelector('#adminPageNotifications button[onclick="sendAdminNotification()"]');
+  button.disabled=true;status.textContent="Sending notification...";
+  try{
+    const {data:{session:authSession}}=await db.auth.getSession();
+    if(!authSession)throw new Error("Your login session has expired. Please login again.");
+    const response=await fetch(SUPABASE_URL+"/functions/v1/bathroom-push",{
+      method:"POST",
+      headers:{"Content-Type":"application/json","Authorization":"Bearer "+authSession.access_token,"apikey":SUPABASE_KEY},
+      body:JSON.stringify({title:title,body:message,event:"admin_announcement"})
+    });
+    const result=await response.json().catch(()=>({}));
+    if(!response.ok||result.success===false)throw new Error(result.error||"Notification request failed. Please check the Edge Function.");
+    status.textContent=result.total===0?"No registered devices found. Residents must enable notifications first.":"Notification request completed: "+(result.sent??0)+" of "+(result.total??0)+" registered device(s) accepted the message.";
+    if(Number(result.sent)>0){document.getElementById("adminNotificationTitle").value="";document.getElementById("adminNotificationBody").value="";}
+  }catch(err){status.textContent="Could not send notification: "+(err.message||String(err));}
+  finally{button.disabled=false;}
 }
 
 function handlePendingBathroomAction(){
@@ -1738,28 +1746,17 @@ async function loadPGProfile(){
     return;
   }
   const profile=data||{};
-  const pgName=profile.pg_name||"Your PG Name";
-  const pgAddress=profile.address||"PG address will appear here.";
-  document.getElementById("pgProfileName").textContent=pgName;
-  document.getElementById("pgProfileAddress").textContent=pgAddress;
-  ["memberDashboardPGName","adminDashboardPGName"].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent=pgName;});
-  ["memberDashboardPGAddress","adminDashboardPGAddress"].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent=pgAddress;});
+  document.getElementById("pgProfileName").textContent=profile.pg_name||"Your PG Name";
+  document.getElementById("pgProfileAddress").textContent=profile.address||"PG address will appear here.";
   document.getElementById("pgProfileContact").textContent=profile.contact_number?"Contact: "+profile.contact_number:"Contact number will appear here.";
   const photo=document.getElementById("pgProfilePhoto");
   const placeholder=document.getElementById("pgPhotoPlaceholder");
-  const dashboardPhotos=[
-    {img:document.getElementById("memberDashboardPGPhoto"),placeholder:document.getElementById("memberDashboardPGPlaceholder")},
-    {img:document.getElementById("adminDashboardPGPhoto"),placeholder:document.getElementById("adminDashboardPGPlaceholder")}
-  ];
   if(profile.photo_url){
-    const versionedPhotoUrl=profile.photo_url+(profile.photo_url.includes("?")?"&":"?")+"v="+encodeURIComponent(profile.updated_at||Date.now());
     photo.onerror=()=>{photo.style.display="none";if(placeholder)placeholder.style.display="grid";};
     photo.onload=()=>{photo.style.display="block";if(placeholder)placeholder.style.display="none";};
-    photo.src=versionedPhotoUrl;
-    dashboardPhotos.forEach(({img,placeholder:ph})=>{if(!img)return;img.onload=()=>{img.classList.remove("hidden");if(ph)ph.classList.add("hidden");};img.onerror=()=>{img.classList.add("hidden");if(ph)ph.classList.remove("hidden");};img.src=versionedPhotoUrl;});
+    photo.src=profile.photo_url+(profile.photo_url.includes("?")?"&":"?")+"v="+encodeURIComponent(profile.updated_at||Date.now());
   }else{
     photo.removeAttribute("src");photo.style.display="none";if(placeholder)placeholder.style.display="grid";
-    dashboardPhotos.forEach(({img,placeholder:ph})=>{if(img){img.removeAttribute("src");img.classList.add("hidden");}if(ph)ph.classList.remove("hidden");});
   }
   if(currentIsAdmin){
     document.getElementById("pgNameInput").value=profile.pg_name||"";
