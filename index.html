@@ -131,6 +131,15 @@ body.light-mode .admin-welcome-card{background:linear-gradient(135deg,rgba(219,2
 body.light-mode .member-welcome-card{background:linear-gradient(135deg,rgba(219,234,254,.95),rgba(237,233,254,.9))}body.light-mode .member-glass-tile{color:#172033;background:linear-gradient(145deg,rgba(219,234,254,.9),rgba(255,255,255,.94));border-color:rgba(100,116,139,.25)}body.light-mode .member-glass-tile small{color:#64748b}body.light-mode .member-tile-icon{color:#1d4ed8;background:rgba(59,130,246,.12)}
 @media(max-width:480px){.member-tile-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.member-glass-tile{min-height:132px;padding:13px 11px;border-radius:16px}.member-glass-tile strong{font-size:12px}.member-glass-tile small{font-size:10px}.member-welcome-card{padding:17px}.member-welcome-card h2{font-size:22px}}
 
+
+/* Shared PG photo hero shown on both dashboards */
+.pg-dashboard-hero{display:flex;align-items:center;justify-content:center;gap:16px;text-align:left;max-width:520px;margin:0 auto 20px;padding:14px 22px;border:1px solid rgba(148,163,184,.28);border-radius:20px;background:linear-gradient(135deg,rgba(14,165,233,.13),rgba(124,58,237,.13),rgba(15,23,42,.32));backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 12px 32px rgba(0,0,0,.17)}
+.pg-dashboard-hero-photo{width:76px;height:76px;flex:0 0 76px;border-radius:16px;object-fit:cover;border:2px solid rgba(147,197,253,.65);background:rgba(96,165,250,.12)}
+.pg-dashboard-hero-placeholder{width:76px;height:76px;flex:0 0 76px;display:grid;place-items:center;border-radius:16px;border:1px solid rgba(147,197,253,.35);background:rgba(96,165,250,.12);font-size:34px;color:#93c5fd}
+.pg-dashboard-hero-copy{min-width:0}.pg-dashboard-hero-copy span{font-size:10px;letter-spacing:2px;font-weight:800;color:#93c5fd}.pg-dashboard-hero-copy h3{font-size:18px;margin:5px 0 3px;overflow-wrap:anywhere}.pg-dashboard-hero-copy p{font-size:12px;color:var(--muted);margin:0;line-height:1.45}
+body.light-mode .pg-dashboard-hero{background:linear-gradient(135deg,rgba(219,234,254,.9),rgba(237,233,254,.85));border-color:rgba(100,116,139,.25)}
+@media(max-width:480px){.pg-dashboard-hero{padding:12px 14px;gap:12px;margin-bottom:14px}.pg-dashboard-hero-photo,.pg-dashboard-hero-placeholder{width:64px;height:64px;flex-basis:64px;border-radius:13px}.pg-dashboard-hero-copy h3{font-size:16px}}
+
 </style>
 </head>
 <body>
@@ -201,6 +210,11 @@ body.light-mode .member-welcome-card{background:linear-gradient(135deg,rgba(219,
     <div class="member-welcome-card">
       <div><span class="member-eyebrow">SMART PG TIMEMATE</span><h2>Member Dashboard</h2><p id="memberHomeWelcome" class="muted">Welcome to your personal space.</p></div>
       <div class="member-home-actions"><button type="button" class="secondary" onclick="toggleTheme()">☀️ Theme</button><button type="button" class="danger" onclick="logout()">Logout</button></div>
+    </div>
+    <div class="pg-dashboard-hero" aria-label="PG identity">
+      <img id="memberDashboardPGPhoto" class="pg-dashboard-hero-photo hidden" alt="PG photo">
+      <div id="memberDashboardPGPlaceholder" class="pg-dashboard-hero-placeholder">⌂</div>
+      <div class="pg-dashboard-hero-copy"><span>YOUR RESIDENCE</span><h3 id="memberDashboardPGName">Smart PG</h3><p id="memberDashboardPGAddress">Welcome to your PG community</p></div>
     </div>
     <div class="member-tile-grid">
       <button type="button" class="member-glass-tile" onclick="showMemberPage('profile')"><span class="member-tile-icon">♙</span><strong>My Profile</strong><small>Your personal details and photo</small></button>
@@ -289,14 +303,23 @@ body.light-mode .member-welcome-card{background:linear-gradient(135deg,rgba(219,
         <button class="secondary" onclick="adminFinishBathroomUse()">Mark Exit</button>
       </div>
     </div>
-    <hr>
-    <h3>Today's Bathroom History</h3>
-    <div id="bathroomHistory" class="muted">Loading today's history...</div>
-    <hr>
-    <h3>Phone Notifications</h3>
-    <p class="muted">Enable notifications once on this device to receive bathroom updates.</p>
+  </div>
+
+  <!-- MEMBER NOTIFICATIONS PAGE -->
+  <div class="card hidden member-page-card" id="memberNotificationsPage">
+    <button type="button" class="member-back-button" onclick="showMemberPage('home')">← Back to Dashboard</button>
+    <h2>Phone Notifications</h2>
+    <p class="muted">Enable notifications on this device to receive bathroom updates, even when you are not checking the app.</p>
     <button class="secondary" onclick="enablePushNotifications()">Enable Notifications</button>
     <p id="pushStatus" class="status" aria-live="polite"></p>
+  </div>
+
+  <!-- MEMBER BATHROOM HISTORY PAGE -->
+  <div class="card hidden member-page-card" id="memberBathroomHistoryPage">
+    <button type="button" class="member-back-button" onclick="showMemberPage('home')">← Back to Dashboard</button>
+    <h2>Bathroom History</h2>
+    <p class="muted">Today's recorded bathroom entry and exit activity.</p>
+    <div id="bathroomHistory" class="muted">Loading today's history...</div>
   </div>
 
   <!-- MEMBER MESSAGES PAGE -->
@@ -334,6 +357,11 @@ body.light-mode .member-welcome-card{background:linear-gradient(135deg,rgba(219,
       <div class="admin-welcome-card">
         <div><span class="admin-eyebrow">SMART PG TIMEMATE</span><h2>Admin Dashboard</h2><p class="muted">Manage your PG from one place.</p></div>
         <div class="admin-home-actions"><button type="button" class="secondary" id="themeToggle" onclick="toggleTheme()">☀️ Light Mode</button><button type="button" class="danger" onclick="logout()">Logout</button></div>
+      </div>
+      <div class="pg-dashboard-hero" aria-label="PG identity">
+        <img id="adminDashboardPGPhoto" class="pg-dashboard-hero-photo hidden" alt="PG photo">
+        <div id="adminDashboardPGPlaceholder" class="pg-dashboard-hero-placeholder">⌂</div>
+        <div class="pg-dashboard-hero-copy"><span>YOUR RESIDENCE</span><h3 id="adminDashboardPGName">Smart PG</h3><p id="adminDashboardPGAddress">Manage your PG community</p></div>
       </div>
       <div class="admin-tile-grid">
         <button type="button" class="admin-glass-tile" onclick="showAdminPage('members')"><span class="admin-tile-icon">♙</span><strong>Member Management</strong><small>Add, view and manage residents</small></button>
@@ -583,12 +611,13 @@ function showMemberPage(page){
   const header=document.getElementById("dashboardHeader");
   if(home) home.classList.toggle("hidden",page!=="home");
   if(header) header.classList.add("admin-shared-header-hidden");
-  const targets={profile:"memberProfileCard",schedule:"memberSchedulePage",bathroom:"bathroomLiveCard",notifications:"bathroomLiveCard",messages:"memberMessagesPage",pg:"pgConfigurationCenter",history:"bathroomLiveCard"};
-  const ids=["memberProfileCard","memberSchedulePage","bathroomLiveCard","memberMessagesPage","pgConfigurationCenter"];
+  const targets={profile:"memberProfileCard",schedule:"memberSchedulePage",bathroom:"bathroomLiveCard",notifications:"memberNotificationsPage",messages:"memberMessagesPage",pg:"pgConfigurationCenter",history:"memberBathroomHistoryPage"};
+  const ids=["memberProfileCard","memberSchedulePage","bathroomLiveCard","memberNotificationsPage","memberBathroomHistoryPage","memberMessagesPage","pgConfigurationCenter"];
   ids.forEach(id=>{const el=document.getElementById(id);if(el) el.classList.toggle("hidden",page==="home" || targets[page]!==id);});
   if(page==="messages") loadMyContactMessages();
-  if(page==="bathroom" || page==="notifications" || page==="history") setupBathroomFeatures();
-  if(page==="schedule" || page==="history"){loadSession("morning","morningSchedule");loadSession("evening","eveningSchedule");}
+  if(page==="bathroom" || page==="history") setupBathroomFeatures();
+  if(page==="notifications") { const status=document.getElementById("pushStatus"); if(status && "Notification" in window) status.textContent=Notification.permission==="granted"?"Notifications are allowed on this device.":"Notifications are not enabled on this device yet."; }
+  if(page==="schedule") {loadSession("morning","morningSchedule");loadSession("evening","eveningSchedule");}
   window.scrollTo({top:0,behavior:"smooth"});
 }
 
@@ -1687,17 +1716,28 @@ async function loadPGProfile(){
     return;
   }
   const profile=data||{};
-  document.getElementById("pgProfileName").textContent=profile.pg_name||"Your PG Name";
-  document.getElementById("pgProfileAddress").textContent=profile.address||"PG address will appear here.";
+  const pgName=profile.pg_name||"Your PG Name";
+  const pgAddress=profile.address||"PG address will appear here.";
+  document.getElementById("pgProfileName").textContent=pgName;
+  document.getElementById("pgProfileAddress").textContent=pgAddress;
+  ["memberDashboardPGName","adminDashboardPGName"].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent=pgName;});
+  ["memberDashboardPGAddress","adminDashboardPGAddress"].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent=pgAddress;});
   document.getElementById("pgProfileContact").textContent=profile.contact_number?"Contact: "+profile.contact_number:"Contact number will appear here.";
   const photo=document.getElementById("pgProfilePhoto");
   const placeholder=document.getElementById("pgPhotoPlaceholder");
+  const dashboardPhotos=[
+    {img:document.getElementById("memberDashboardPGPhoto"),placeholder:document.getElementById("memberDashboardPGPlaceholder")},
+    {img:document.getElementById("adminDashboardPGPhoto"),placeholder:document.getElementById("adminDashboardPGPlaceholder")}
+  ];
   if(profile.photo_url){
+    const versionedPhotoUrl=profile.photo_url+(profile.photo_url.includes("?")?"&":"?")+"v="+encodeURIComponent(profile.updated_at||Date.now());
     photo.onerror=()=>{photo.style.display="none";if(placeholder)placeholder.style.display="grid";};
     photo.onload=()=>{photo.style.display="block";if(placeholder)placeholder.style.display="none";};
-    photo.src=profile.photo_url+(profile.photo_url.includes("?")?"&":"?")+"v="+encodeURIComponent(profile.updated_at||Date.now());
+    photo.src=versionedPhotoUrl;
+    dashboardPhotos.forEach(({img,placeholder:ph})=>{if(!img)return;img.onload=()=>{img.classList.remove("hidden");if(ph)ph.classList.add("hidden");};img.onerror=()=>{img.classList.add("hidden");if(ph)ph.classList.remove("hidden");};img.src=versionedPhotoUrl;});
   }else{
     photo.removeAttribute("src");photo.style.display="none";if(placeholder)placeholder.style.display="grid";
+    dashboardPhotos.forEach(({img,placeholder:ph})=>{if(img){img.removeAttribute("src");img.classList.add("hidden");}if(ph)ph.classList.remove("hidden");});
   }
   if(currentIsAdmin){
     document.getElementById("pgNameInput").value=profile.pg_name||"";
