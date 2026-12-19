@@ -1,4 +1,4 @@
- <!DOCTYPE html>
+  <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -1750,11 +1750,12 @@ async function setMemberActive(memberId,active,memberName){
   await loadDashboard();
 }
 
-// PG PROFILE: stored in Supabase table pg_profile and Storage bucket pg-assets
+// PG PROFILE: pg_profile.id is UUID, so use one stable UUID for the single PG record.
+const PG_PROFILE_ROW_ID = "00000000-0000-4000-8000-000000000001";
 async function loadPGProfile(){
   const editor=document.getElementById("pgProfileAdminEditor");
   if(editor) editor.classList.toggle("hidden",!currentIsAdmin);
-  const {data,error}=await db.from("pg_profile").select("id,pg_name,address,contact_number,photo_url,updated_at").eq("id",1).maybeSingle();
+  const {data,error}=await db.from("pg_profile").select("id,pg_name,address,contact_number,photo_url,updated_at").eq("id",PG_PROFILE_ROW_ID).maybeSingle();
   if(error){
     document.getElementById("pgProfileStatus")?.replaceChildren(document.createTextNode("PG Profile setup is pending. Please run the PG Profile SQL and create the pg-assets storage bucket in Supabase. Details: "+error.message));
     return;
@@ -1810,7 +1811,7 @@ async function savePGProfile(){
       const {data:urlData}=db.storage.from("pg-assets").getPublicUrl(path);
       photoUrl=urlData.publicUrl;
     }
-    const payload={id:1,pg_name:pgName,address,contact_number:contact,photo_url:photoUrl,updated_at:new Date().toISOString()};
+    const payload={id:PG_PROFILE_ROW_ID,pg_name:pgName,address,contact_number:contact,photo_url:photoUrl,updated_at:new Date().toISOString()};
     const {error}=await db.from("pg_profile").upsert(payload,{onConflict:"id"});
     if(error)throw new Error("PG details could not be saved: "+error.message+". Check pg_profile table policies in Supabase.");
     status.textContent="PG Profile saved successfully.";
@@ -1820,6 +1821,7 @@ async function savePGProfile(){
     status.textContent="Could not save PG Profile: "+(err.message||String(err));
   }finally{if(saveButton)saveButton.disabled=false;}
 }
+
 
 // LOAD DASHBOARD SETTINGS AND BOTH SESSIONS
 async function loadDashboard(){
